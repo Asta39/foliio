@@ -66,6 +66,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -465,15 +466,23 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
             val left = timeLeft?.takeIf { options.showTimeLeft && ready != null }?.let {
                 " · " + if (it <= 1) "1 min left in chapter" else "$it min left in chapter"
             }.orEmpty()
-            Text(
-                if (pdf != null) "${pdfPage + 1} of ${pdf.document.pageCount}" else "${(progress * 100).roundToInt()}%$left",
-                color = inkColor.copy(alpha = 0.6f),
-                style = Folio.type.footnote,
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .padding(bottom = 12.dp)
-                    .then(if (isPdf) Modifier.clip(CircleShape).background(pdfGap.copy(alpha = 0.94f)).padding(horizontal = 14.dp, vertical = 6.dp) else Modifier),
-            )
+            // In Scroll mode the text runs on behind the progress line, so a band of page colour
+            // fades in above it and covers it down to the screen's edge, like the top controls.
+            Box(
+                Modifier
+                    .then(if (isPdf) Modifier else Modifier.fillMaxWidth().background(Brush.verticalGradient(0f to pageColor.copy(alpha = 0f), 0.42f to pageColor, 1f to pageColor))),
+                contentAlignment = Alignment.BottomCenter,
+            ) {
+                Text(
+                    if (pdf != null) "${pdfPage + 1} of ${pdf.document.pageCount}" else "${(progress * 100).roundToInt()}%$left",
+                    color = inkColor.copy(alpha = 0.6f),
+                    style = Folio.type.footnote,
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(top = if (isPdf) 0.dp else 40.dp, bottom = 12.dp)
+                        .then(if (isPdf) Modifier.clip(CircleShape).background(pdfGap.copy(alpha = 0.94f)).padding(horizontal = 14.dp, vertical = 6.dp) else Modifier),
+                )
+            }
         }
 
         // Settings → Reading → Show Time and Battery: in the top margin while the controls are away.
