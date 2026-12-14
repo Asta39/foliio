@@ -34,9 +34,9 @@ android {
             "RELEASES_URL",
             "\"https://api.github.com/repos/Asta39/foliio/releases?per_page=30\"",
         )
-        // Project Gutenberg requires apps to send a contact address in their User-Agent.
-        // Set this to the project's website or support address before release.
-        buildConfigField("String", "CONTACT_URL", "\"\"")
+        // Project Gutenberg asks apps to send a way to reach the developer in their User-Agent.
+        // The repository's page (and its issues) is that contact.
+        buildConfigField("String", "CONTACT_URL", "\"https://github.com/Asta39/foliio\"")
     }
 
     buildFeatures {

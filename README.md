@@ -85,7 +85,7 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
    ```
    Both files are ignored by git. Without `keystore.properties`, release builds fall back to the debug key. Check a build's signer with `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
 2. **Package name.** The app is called Folio. Its applicationId is `app.folio`; Google Play needs it to be unique, so change it in `app/build.gradle.kts` if it's taken.
-3. **Contact address.** Set `CONTACT_URL` in `app/build.gradle.kts`. Project Gutenberg asks apps to identify themselves in the User-Agent.
+3. **Contact address.** `CONTACT_URL` in `app/build.gradle.kts` is this repository's page, sent in the User-Agent (`Folio/0.1.0 (Android; +https://github.com/Asta39/foliio)`), because Project Gutenberg asks apps to identify themselves.
 4. **Catalog URL.** `CATALOG_URL` points at this repository's `catalog-latest` release. Push to GitHub and run the *Weekly catalog* workflow once so that release exists; until then the app keeps the catalog bundled with it.
 5. **Bundled catalog.** `app/src/main/assets/catalog/starter.sqlite` is a full build from 13 December 2026: 78,518 Gutenberg books (all languages) and 12,043 linked LibriVox recordings. It is 72 MB on the phone and about 21 MB inside the APK. Rebuild it before each release so a fresh install starts current:
    ```bash
@@ -99,7 +99,7 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
    * Build with the release key (`./gradlew :app:assembleRelease`) and check the signer.
    * Create a release tagged `v` + `versionName` (for example `v0.2.0`), mark it Latest, write the notes people will see in Settings, and attach the APK.
    
-   Folio offers only releases tagged like a version with an APK attached. It skips drafts, pre-releases and the `catalog-latest` snapshot. That snapshot is currently GitHub's "Latest" release because it's the only one; the first app release should take that over.
+   Folio offers only releases tagged like a version with an APK attached. It skips drafts, pre-releases and the `catalog-latest` snapshot. Stores such as Orion Store and Obtainium read the release marked Latest, so that must always be the newest app release; the weekly catalog job created its release with `--latest=false` and only uploads to it afterwards, so it never takes Latest back.
 
 ## Content rules
 
