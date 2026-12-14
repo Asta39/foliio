@@ -42,7 +42,6 @@ class FolioApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
-        android.webkit.WebView.setWebContentsDebuggingEnabled(true) // TEMP-DEBUG: remove before commit
         container = AppContainer(this)
         registerActivityLifecycleCallbacks(container.foregroundTracker)
         CatalogUpdateWorker.schedule(this)

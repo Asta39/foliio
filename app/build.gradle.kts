@@ -146,8 +146,10 @@ dependencies {
  *   In Scroll mode Readium scrolls a place (a sentence being read aloud, a search hit) to the very
  *   top of the screen, under the toolbar. Folio leaves the page alone when the place is already in
  *   the readable part of the screen, and otherwise brings it to about a quarter of the way down.
- *   It also scales the place's position by the text-size zoom on <body>, as Readium's own
- *   highlight code does; Readium's version doesn't, so with larger text it stopped short.
+ *   Readium turns the offset into pixels with Compose's density, which AdaptiveScale enlarges, so
+ *   the script divides by the same scale (layoutScale, worked out from the window the same way);
+ *   otherwise every jump overshot by that much and the sentence ended up above the screen.
+ *   AdaptiveScaleScriptTest keeps the two in step.
  */
 abstract class PatchReadiumCss : DefaultTask() {
     @get:InputFiles abstract val readiumAar: ConfigurableFileCollection
