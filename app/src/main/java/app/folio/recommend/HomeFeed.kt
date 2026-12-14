@@ -110,7 +110,8 @@ class HomeFeed(
                 val id = e.catalogId ?: continue
                 val kind = when (e.type) {
                     EventType.FINISHED -> Kind.FINISHED
-                    EventType.READ_MINUTES -> Kind.READ_TIME
+                    // Listening to a book says as much about taste as reading it.
+                    EventType.READ_MINUTES, EventType.LISTEN_MINUTES -> Kind.READ_TIME
                     EventType.OPENED -> Kind.STARTED
                     EventType.WANT_TO_READ -> Kind.WANT_TO_READ
                     EventType.MORE_LIKE_THIS -> Kind.MORE_LIKE_THIS

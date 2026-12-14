@@ -25,7 +25,7 @@ class ReadingGoalsTest {
     )
 
     private fun summary(vararg events: ReadingEvent, settings: GoalSettings = GoalSettings(dailyMinutes = 10)) =
-        goalSummary(events.toList(), settings, today, zone)
+        goalSummary(events.toList(), settings, today, zone = zone)
 
     @Test fun sittingsOnTheSameDayAddUp() {
         val s = summary(read(today, 4.0, 8), read(today, 7.5, 21))
@@ -59,7 +59,7 @@ class ReadingGoalsTest {
 
     @Test fun weekRunsMondayToSunday() {
         val wednesday = LocalDate.of(2026, 12, 16)
-        val s = goalSummary(listOf(read(LocalDate.of(2026, 12, 14), 10.0)), GoalSettings(dailyMinutes = 10), wednesday, zone)
+        val s = goalSummary(listOf(read(LocalDate.of(2026, 12, 14), 10.0)), GoalSettings(dailyMinutes = 10), wednesday, zone = zone)
         assertEquals(7, s.week.size)
         assertEquals(LocalDate.of(2026, 12, 14), s.week.first().date)
         assertEquals(LocalDate.of(2026, 12, 20), s.week.last().date)

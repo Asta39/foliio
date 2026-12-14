@@ -47,9 +47,19 @@ import app.folio.ui.components.GlassTabBar
 import app.folio.ui.components.LocalSharedTransitionScope
 import app.folio.ui.components.Tab
 import app.folio.ui.home.HomeScreen
+import app.folio.ui.home.HomeTop
+import app.folio.goals.FinishedBookSheet
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.folio.ui.settings.SettingsScreen
+import androidx.activity.compose.LocalActivity
+import androidx.compose.runtime.DisposableEffect
+import androidx.core.view.WindowCompat
 import app.folio.ui.library.LibraryScreen
 import app.folio.ui.search.SearchScreen
 import app.folio.ui.search.ShelfScreen
+import app.folio.ui.settings.VoicesScreen
+import app.folio.ui.sources.OnlineBookScreen
+import app.folio.ui.sources.SourceScreen
 import app.folio.ui.theme.Folio
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -65,6 +75,12 @@ sealed interface Route {
     data class Reader(val libraryBookId: Long, val sharedKey: String = "book-$libraryBookId", val cover: String? = null) : Route
     data class Shelf(val tag: String) : Route
     data class Listen(val catalogId: Int) : Route
+    data object Settings : Route
+    data object Voices : Route
+    /** One of the other free libraries' lists, by [app.folio.data.sources.BookSource] id. */
+    data class Source(val sourceId: String) : Route
+    /** A book from another free library, carried whole as [app.folio.data.sources.OnlineBook.toJson]. */
+    data class OnlineBook(val json: String) : Route
 }
 
 /** Writes the back stack as plain values (a tag and its fields per route) for the saved state. */
@@ -79,6 +95,10 @@ internal fun routeToList(route: Route): List<Any?> = when (route) {
     is Route.Reader -> listOf("reader", route.libraryBookId, route.sharedKey, route.cover)
     is Route.Shelf -> listOf("shelf", route.tag)
     is Route.Listen -> listOf("listen", route.catalogId)
+    Route.Settings -> listOf("settings")
+    Route.Voices -> listOf("voices")
+    is Route.Source -> listOf("source", route.sourceId)
+    is Route.OnlineBook -> listOf("online", route.json)
 }
 
 internal fun routeFromList(saved: List<Any?>): Route? = when (saved.firstOrNull()) {
@@ -87,6 +107,10 @@ internal fun routeFromList(saved: List<Any?>): Route? = when (saved.firstOrNull(
     "reader" -> Route.Reader(saved[1] as Long, saved[2] as String, saved[3] as String?)
     "shelf" -> Route.Shelf(saved[1] as String)
     "listen" -> Route.Listen(saved[1] as Int)
+    "settings" -> Route.Settings
+    "voices" -> Route.Voices
+    "source" -> Route.Source(saved[1] as String)
+    "online" -> Route.OnlineBook(saved[1] as String)
     else -> null
 }
 
@@ -100,6 +124,10 @@ class Navigator(private val backStack: MutableList<Route>) {
     fun openListen(catalogId: Int) {
         if (backStack.lastOrNull() != Route.Listen(catalogId)) backStack += Route.Listen(catalogId)
     }
+    fun openSettings() { if (backStack.lastOrNull() != Route.Settings) backStack += Route.Settings }
+    fun openVoices() { if (backStack.lastOrNull() != Route.Voices) backStack += Route.Voices }
+    fun openSource(source: app.folio.data.sources.BookSource) { backStack += Route.Source(source.id) }
+    fun openOnlineBook(book: app.folio.data.sources.OnlineBook) { backStack += Route.OnlineBook(book.toJson()) }
     fun back() { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
 }
 
@@ -144,12 +172,33 @@ fun FolioRoot(pendingOpen: Long? = null, openPlayer: Int = 0) {
                     entry<Route.Listen> { route ->
                         ListenScreen(route.catalogId, navigator)
                     }
+                    entry<Route.Settings> {
+                        SettingsScreen(navigator)
+                    }
+                    entry<Route.Voices> {
+                        VoicesScreen(navigator)
+                    }
+                    entry<Route.Source> { route ->
+                        SourceScreen(route.sourceId, navigator)
+                    }
+                    entry<Route.OnlineBook> { route ->
+                        OnlineBookScreen(route.json, navigator)
+                    }
                     entry<Route.Reader>(metadata = ReaderTransition) { route ->
                         ReaderScreen(route.libraryBookId, route.sharedKey, route.cover, navigator)
                     }
                 },
             )
         }
+    }
+
+    // "You finished": once the book is closed, never over its last page.
+    val goals = appContainer().goals
+    val finished by goals.finished.collectAsStateWithLifecycle()
+    val goalSummary by goals.summary.collectAsStateWithLifecycle()
+    val book = finished
+    if (book != null && backStack.lastOrNull() !is Route.Reader) {
+        FinishedBookSheet(book, goalSummary, onDismiss = goals::dismissFinished)
     }
 }
 
@@ -168,16 +217,27 @@ private val ReaderTransition: Map<String, Any> = run {
 @Composable
 private fun TabsScreen(tab: Tab, onTab: (Tab) -> Unit, navigator: Navigator) {
     val hazeState = rememberHazeState()
+    var homeTop by remember { mutableStateOf(HomeTop()) }
+    val top = if (tab == Tab.Home) homeTop else HomeTop()
+    // Light status icons while the Home banner's photo is behind them; otherwise the theme's own.
+    val activity = LocalActivity.current
+    val dark = Folio.isDark
+    DisposableEffect(activity, top.photoUnderBar, dark) {
+        val controller = activity?.let { WindowCompat.getInsetsController(it.window, it.window.decorView) }
+        controller?.isAppearanceLightStatusBars = !dark && !top.photoUnderBar
+        onDispose { controller?.isAppearanceLightStatusBars = !dark }
+    }
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().hazeSource(hazeState)) {
             when (tab) {
-                Tab.Home -> HomeScreen(navigator, onBrowseLibrary = { onTab(Tab.Library) })
+                Tab.Home -> HomeScreen(navigator, onBrowseLibrary = { onTab(Tab.Library) }, onTopChange = { homeTop = it })
                 Tab.Library -> LibraryScreen(navigator, onBrowse = { onTab(Tab.Home) })
                 Tab.Search -> SearchScreen(navigator)
             }
         }
         // Scroll edge: content fades out under the status bar instead of colliding with the clock.
-        Box(
+        // Not over the Home banner, which is meant to run up behind it.
+        if (!top.bannerUnderBar) Box(
             Modifier
                 .fillMaxWidth()
                 .windowInsetsTopHeight(WindowInsets.statusBars)

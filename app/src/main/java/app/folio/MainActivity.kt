@@ -1,7 +1,13 @@
 package app.folio
 
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.folio.settings.Appearance
 import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -31,13 +37,45 @@ class MainActivity : ComponentActivity() {
         // Keep the same key after a rotation, so the saved back stack (and the open book) comes back.
         else openedBook = savedInstanceState.getLong(STATE_OPENED_BOOK, -1L).takeIf { it >= 0 }
         setContent {
+            val appearance by (application as FolioApp).container.settings.appearance.collectAsStateWithLifecycle()
+            val dark = when (appearance) {
+                Appearance.Light -> false
+                Appearance.Dark -> true
+                Appearance.System -> isSystemInDarkTheme()
+            }
+            // Status and navigation bar icons follow Folio's appearance, not just the phone's.
+            LaunchedEffect(dark) {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !dark
+                    isAppearanceLightNavigationBars = !dark
+                }
+            }
             AdaptiveScale {
-                FolioTheme {
+                FolioTheme(darkTheme = dark) {
                     // Re-key on an opened file so the back stack starts with the library under the book.
                     key(openedBook) { FolioRoot(pendingOpen = openedBook, openPlayer = openPlayer) }
                 }
             }
         }
+    }
+
+    /**
+     * Settings → Reading → Volume Buttons Turn Pages: an open book takes the volume keys, unless
+     * an audiobook is playing (then they're for the volume, as usual).
+     */
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        val keys = pageKeysFor(keyCode) ?: return super.onKeyDown(keyCode, event)
+        if (event.repeatCount == 0) keys(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+        return true
+    }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        if (pageKeysFor(keyCode) != null) true else super.onKeyUp(keyCode, event)
+
+    private fun pageKeysFor(keyCode: Int): ((Boolean) -> Boolean)? {
+        if (keyCode != KeyEvent.KEYCODE_VOLUME_DOWN && keyCode != KeyEvent.KEYCODE_VOLUME_UP) return null
+        val container = (application as FolioApp).container
+        return container.pageKeys?.takeIf { !container.audio.state.value.playing }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

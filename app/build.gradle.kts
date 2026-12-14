@@ -1,3 +1,5 @@
+import java.util.Properties
+import java.util.zip.ZipFile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -46,10 +48,30 @@ android {
         resources.excludes.add("META-INF/*")
     }
 
+    // A release keystore is described in keystore.properties (never committed). Without one,
+    // release builds are signed with the debug key so they can still be installed to test speed.
+    val keystore = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { f ->
+        Properties().apply { f.inputStream().use { load(it) } }
+    }
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storePassword = keystore.getProperty("storePassword")
+                keyAlias = keystore.getProperty("keyAlias")
+                keyPassword = keystore.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            // R8 removes unused code and optimises the rest; with the baseline profile this is
+            // most of the difference between smooth and stuttering scrolling in Compose.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 }
@@ -111,4 +133,78 @@ dependencies {
     implementation(libs.media3.session)
 
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)
 }
+
+/**
+ * Two fixes to Readium's web files, taken from the Readium version in use and served as app assets
+ * at the same paths, which Android picks over the library's copies. Generated rather than copied
+ * into the repo, so a Readium update can't leave Folio with old files.
+ *
+ * - src/main/readium-css/folio-after.css is appended to Readium CSS's ReadiumCSS-after.css.
+ * - src/main/readium-css/folio-scroll-offset.js replaces the reflowable script's getOffsetForRect.
+ *   In Scroll mode Readium scrolls a place (a sentence being read aloud, a search hit) to the very
+ *   top of the screen, under the toolbar. Folio leaves the page alone when the place is already in
+ *   the readable part of the screen, and otherwise brings it to about a quarter of the way down.
+ *   It also scales the place's position by the text-size zoom on <body>, as Readium's own
+ *   highlight code does; Readium's version doesn't, so with larger text it stopped short.
+ */
+abstract class PatchReadiumCss : DefaultTask() {
+    @get:InputFiles abstract val readiumAar: ConfigurableFileCollection
+    @get:InputFile abstract val patch: RegularFileProperty
+    @get:InputFile abstract val scrollOffset: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun run() {
+        val out = outputDir.get().asFile.apply { deleteRecursively(); mkdirs() }
+        val fix = patch.get().asFile.readText()
+        val prefix = "assets/readium/navigator/web/internals/generated/readium-css/"
+        var patched = 0
+        readiumAar.files.forEach { aar ->
+            ZipFile(aar).use { zip ->
+                zip.entries().asSequence()
+                    .filter { it.name.startsWith(prefix) && it.name.endsWith("/ReadiumCSS-after.css") || it.name == prefix + "ReadiumCSS-after.css" }
+                    .forEach { entry ->
+                        val css = zip.getInputStream(entry).bufferedReader().readText()
+                        File(out, entry.name.removePrefix("assets/")).apply { parentFile.mkdirs() }.writeText(css + "\n" + fix)
+                        patched++
+                    }
+            }
+        }
+        check(patched > 0) { "ReadiumCSS-after.css not found in ${readiumAar.files}: check patchReadiumCss for this Readium version." }
+
+        val script = "assets/readium/navigator/web/internals/generated/reflowable-injectable-script.js"
+        val original = "getOffsetForRect(t,e){return e?t.top+window.scrollY:t.left+window.scrollX}"
+        val replacement = scrollOffset.get().asFile.readText().trim()
+        var scripts = 0
+        readiumAar.files.forEach { aar ->
+            ZipFile(aar).use { zip ->
+                val entry = zip.getEntry(script) ?: return@use
+                val js = zip.getInputStream(entry).bufferedReader().readText()
+                check(js.split(original).size == 2) { "getOffsetForRect changed in this Readium version: check patchReadiumCss." }
+                File(out, script.removePrefix("assets/")).apply { parentFile.mkdirs() }.writeText(js.replace(original, replacement))
+                scripts++
+            }
+        }
+        check(scripts > 0) { "$script not found in ${readiumAar.files}: check patchReadiumCss for this Readium version." }
+    }
+}
+
+val patchReadiumCss = tasks.register<PatchReadiumCss>("patchReadiumCss") {
+    readiumAar.from(
+        configurations.detachedConfiguration(
+            dependencies.create("org.readium.kotlin-toolkit:readium-navigator-web-internals:${libs.versions.readium.get()}@aar"),
+        ),
+    )
+    patch.set(layout.projectDirectory.file("src/main/readium-css/folio-after.css"))
+    scrollOffset.set(layout.projectDirectory.file("src/main/readium-css/folio-scroll-offset.js"))
+    outputDir.set(layout.buildDirectory.dir("generated/readium-css"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(patchReadiumCss, PatchReadiumCss::outputDir)
+    }
+}
+

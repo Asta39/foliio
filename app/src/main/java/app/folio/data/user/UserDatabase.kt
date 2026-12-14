@@ -16,7 +16,7 @@ import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
 
 /** A book the reader owns a file for: imported from the device or downloaded from a catalog. */
-@Entity(tableName = "library_book", indices = [Index("catalogId", unique = true)])
+@Entity(tableName = "library_book", indices = [Index("catalogId", unique = true), Index("sourceUrl")])
 data class LibraryBook(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
@@ -25,7 +25,10 @@ data class LibraryBook(
     val filePath: String,
     /** Absolute path of the extracted cover image, if the book has one. */
     val coverPath: String?,
-    /** "import" for files the reader added, otherwise the catalog the file came from ("gutenberg"). */
+    /**
+     * "import" for files the reader added, otherwise the library the file came from: "gutenberg",
+     * or a [app.folio.data.sources.BookSource] id such as "wikisource".
+     */
     val source: String,
     /** Project Gutenberg number when the book came from the catalog. */
     val catalogId: Int?,
@@ -36,6 +39,8 @@ data class LibraryBook(
     /** 0..1 through the whole book. */
     val progression: Double = 0.0,
     val finishedAt: Long? = null,
+    /** Where a book from another free library was downloaded from, so it can be fetched again. */
+    val sourceUrl: String? = null,
 ) {
     /** PDFs are stored as .pdf and read page by page; everything else is an EPUB. */
     val isPdf: Boolean get() = filePath.endsWith(".pdf", ignoreCase = true)
@@ -58,6 +63,8 @@ data class ReadingEvent(
 object EventType {
     const val OPENED = "opened"
     const val READ_MINUTES = "read_minutes"
+    /** Audiobook listening time, for reading goals. */
+    const val LISTEN_MINUTES = "listen_minutes"
     const val FINISHED = "finished"
     const val WANT_TO_READ = "want_to_read"
     const val MORE_LIKE_THIS = "more_like_this"
@@ -195,6 +202,12 @@ interface LibraryDao {
     @Query("SELECT * FROM library_book WHERE catalogId = :catalogId")
     fun observeByCatalogId(catalogId: Int): Flow<LibraryBook?>
 
+    @Query("SELECT * FROM library_book WHERE sourceUrl = :url LIMIT 1")
+    suspend fun bySourceUrl(url: String): LibraryBook?
+
+    @Query("SELECT * FROM library_book WHERE sourceUrl = :url LIMIT 1")
+    fun observeBySourceUrl(url: String): Flow<LibraryBook?>
+
     @Query("SELECT * FROM library_book")
     suspend fun all(): List<LibraryBook>
 
@@ -234,6 +247,9 @@ interface EventDao {
     @Query("DELETE FROM reading_event WHERE type = :type AND catalogId = :catalogId")
     suspend fun deleteFor(type: String, catalogId: Int)
 
+    @Query("SELECT * FROM reading_event ORDER BY at")
+    suspend fun all(): List<ReadingEvent>
+
     /** "Reset recommendations": forget the signals but keep the library and reading positions. */
     @Query("DELETE FROM reading_event")
     suspend fun clear()
@@ -241,7 +257,7 @@ interface EventDao {
 
 @Database(
     entities = [LibraryBook::class, ReadingEvent::class, Bookmark::class, Highlight::class, BookCollection::class, CollectionEntry::class],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class UserDatabase : RoomDatabase() {
@@ -253,8 +269,16 @@ abstract class UserDatabase : RoomDatabase() {
     companion object {
         fun create(context: Context): UserDatabase =
             Room.databaseBuilder(context, UserDatabase::class.java, "user.db")
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
+
+        /** Version 3 records where books from the other free libraries came from. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `library_book` ADD COLUMN `sourceUrl` TEXT")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_library_book_sourceUrl` ON `library_book` (`sourceUrl`)")
+            }
+        }
 
         /** Version 2 adds bookmarks, highlights and collections. Existing books and progress are kept. */
         val MIGRATION_1_2 = object : Migration(1, 2) {

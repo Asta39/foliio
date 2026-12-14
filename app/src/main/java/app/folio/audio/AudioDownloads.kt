@@ -100,6 +100,16 @@ class AudioDownloads(private val app: Application) {
         changes.value++
     }
 
+    /** Space taken by every downloaded recording, for Settings. */
+    fun totalBytes(): Long = root.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+
+    /** Settings → Remove All Downloads: stops any download and deletes every recording. */
+    fun removeAll() {
+        root.listFiles()?.forEach { dir -> dir.name.toIntOrNull()?.let(::cancel) }
+        root.deleteRecursively()
+        changes.value++
+    }
+
     internal fun notifyChanged() { changes.value++ }
 
     companion object {

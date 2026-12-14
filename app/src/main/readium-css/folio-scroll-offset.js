@@ -1,0 +1,1 @@
+getOffsetForRect(t,e){if(!e)return t.left+window.scrollX;var z=document.body.currentCSSZoom||1,h=window.innerHeight,y=window.scrollY,top=t.top*z;if(top>=h*0.16&&top<=h*0.70)return y;return Math.max(0,y+top-h*0.24)}

@@ -2,6 +2,7 @@
 
 package app.folio.reader
 
+import app.folio.settings.Appearance
 import android.app.Application
 import android.content.SharedPreferences
 import android.content.res.Configuration
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import app.folio.data.user.Bookmark
 import app.folio.data.user.Highlight
+import org.readium.r2.shared.publication.services.positionsByReadingOrder
 import org.readium.r2.shared.publication.services.search.isSearchable
 import org.readium.r2.shared.publication.services.search.search
 import org.readium.r2.shared.publication.Link
@@ -80,6 +82,19 @@ enum class LineSpacing(val label: String, val value: Double) { Tight("Tight", 1.
 /** Side margins, as Readium's margin factor (1 is its default). */
 enum class Margins(val label: String, val value: Double) { Narrow("Narrow", 0.5), Normal("Normal", 1.0), Wide("Wide", 1.8) }
 
+/**
+ * Scroll mode lets text run nearly edge to edge, as there's no page to frame it: Normal comes to
+ * about 22dp a side (Narrow 11dp, Wide 40dp). The line cap is raised so it doesn't bind on a phone,
+ * but still stops lines growing past about 80 characters on a tablet. This relies on Folio's
+ * Readium CSS fix (src/main/readium-css/folio-after.css): without it Readium narrows scrolled text
+ * by the font size.
+ */
+internal const val SCROLL_MARGINS = 1.25
+internal const val SCROLL_MAX_LINE_LENGTH = 1.5
+
+/** Readium's margin factor for this setting. */
+internal fun Margins.factor(scroll: Boolean): Double = value * if (scroll) SCROLL_MARGINS else 1.0
+
 data class ReaderAppearance(
     val theme: ReaderTheme = ReaderTheme.Original,
     val font: ReaderFont = ReaderFont.Book,
@@ -106,7 +121,9 @@ data class ReaderAppearance(
         textAlign = if (justify) TextAlign.JUSTIFY else TextAlign.START,
         hyphens = true,
         lineHeight = lineSpacing.value,
-        minMargins = margins.value,
+        // Scrolling text has no page edge to frame it, so it takes more of the width.
+        minMargins = margins.factor(scroll),
+        maximalLineLength = if (scroll) SCROLL_MAX_LINE_LENGTH else null,
         fontFamily = font.family,
         fontSize = fontScale * textScale,
         scroll = scroll,
@@ -208,7 +225,7 @@ class ReaderViewModel(
                     override fun onStopRequested() = stopReadAloud()
                 },
                 initialLocator = lastLocator?.let { publication.readAloudStart(it) },
-                initialPreferences = AndroidTtsPreferences(speed = speed),
+                initialPreferences = ttsPreferences(speed),
             ).getOrElse { return@launch failReadAloud("Read Aloud isn't available. Check that a text-to-speech engine is installed in Android's settings.") }
             tts = navigator
             navigator.play()
@@ -240,9 +257,13 @@ class ReaderViewModel(
         val current = _readAloud.value ?: return
         val next = ReadAloud.SPEEDS.firstOrNull { it > current.speed + 0.01 } ?: ReadAloud.SPEEDS.first()
         container.readerPrefs.edit { putFloat("ttsSpeed", next.toFloat()) }
-        tts?.submitPreferences(AndroidTtsPreferences(speed = next))
+        tts?.submitPreferences(ttsPreferences(next))
         _readAloud.update { it?.copy(speed = next) }
     }
+
+    /** Speed, and the voice chosen for each language in Settings → Read Aloud → Voice. */
+    private fun ttsPreferences(speed: Double) =
+        AndroidTtsPreferences(speed = speed, voices = ReadAloudVoices.forReadium(container.readerPrefs))
 
     fun stopReadAloud() {
         ttsJob?.cancel()
@@ -275,14 +296,33 @@ class ReaderViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     private var searchJob: Job? = null
     private var activeSince: Long? = null
+    /** Time on screen not yet saved as a sitting. */
     private var activeMillis = 0L
+    /** All time on screen since the book opened, for the reading pace. */
+    private var activeTotal = 0L
+    private var liveJob: Job? = null
+
+    private val _timeLeft = MutableStateFlow<Int?>(null)
+    /** Minutes left in this chapter at the reader's own pace, once that's been measured. */
+    val timeLeftInChapter: StateFlow<Int?> = _timeLeft.asStateFlow()
+    /** Where each reading-order file starts, as a fraction of the book. */
+    private var chapterStarts: List<Double>? = null
+    /** Fraction of this book read per minute on screen, smoothed; saved per book. */
+    private var pace = container.readerPrefs.getFloat("pace-$bookId", 0f).toDouble()
+    private var paceSamples = container.readerPrefs.getInt("paceSamples-$bookId", 0)
+    private var paceAnchor: Pair<Double, Long>? = null
     private var finishedRecorded = false
 
     private val openedAt = SystemClock.uptimeMillis()
 
+    /** Whether Folio is dark: Settings → Appearance, or the phone when that's set to System. */
     private val systemDark: Boolean
-        get() = (application.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
+        get() = when (container.settings.appearance.value) {
+            Appearance.Light -> false
+            Appearance.Dark -> true
+            Appearance.System -> (application.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                Configuration.UI_MODE_NIGHT_YES
+        }
 
     /** The page is a WebView sized by the device density, so it needs the same scale as the app. */
     private val textScale: Double
@@ -327,6 +367,11 @@ class ReaderViewModel(
         // Creating the page's WebView is heavy main-thread work. Let the cover finish growing
         // first, or the zoom stalls halfway and then jumps.
         _contents.value = flatten(publication.tableOfContents, 0)
+        viewModelScope.launch(Dispatchers.Default) {
+            chapterStarts = runCatching {
+                publication.positionsByReadingOrder().map { it.firstOrNull()?.locations?.totalProgression ?: 0.0 }
+            }.getOrNull()
+        }
         delay(ZOOM_MILLIS - (SystemClock.uptimeMillis() - openedAt))
         _state.value = ReaderUiState.Ready(book, publication, rendition)
     }
@@ -557,7 +602,7 @@ class ReaderViewModel(
             container.db.library().savePosition(book.id, JSONObject().put("page", page).toString(), progression)
             if (page >= count - 1 && !finishedRecorded) {
                 finishedRecorded = true
-                container.books.markFinished(book)
+                if (container.books.markFinished(book)) container.goals.celebrate(book)
             }
         }
     }
@@ -570,11 +615,13 @@ class ReaderViewModel(
         val book = book ?: return
         val progression = location.totalProgression.value
         lastLocator = location.toLocator()
+        measurePace(progression)
+        _timeLeft.value = timeLeft(location, progression)
         viewModelScope.launch {
             container.db.library().savePosition(book.id, location.toLocator().toJSON().toString(), progression)
             if (progression >= 0.98 && !finishedRecorded) {
                 finishedRecorded = true
-                container.books.markFinished(book)
+                if (container.books.markFinished(book)) container.goals.celebrate(book)
             }
         }
     }
@@ -586,7 +633,7 @@ class ReaderViewModel(
             container.db.library().savePosition(book.id, location.toLocator().toJSON().toString(), progression)
             if (progression >= 0.98 && !finishedRecorded) {
                 finishedRecorded = true
-                container.books.markFinished(book)
+                if (container.books.markFinished(book)) container.goals.celebrate(book)
             }
         }
     }
@@ -603,14 +650,69 @@ class ReaderViewModel(
         (state.value as? ReaderUiState.Ready)?.rendition?.controller?.preferences = preferences()
     }
 
+    private fun activeNow(): Long = activeTotal + (activeSince?.let { System.currentTimeMillis() - it } ?: 0L)
+
+    /**
+     * Learns how fast this book is read from ordinary page turns: small steps forward a few seconds
+     * to ten minutes apart. Jumps (contents, search, going back) only move the starting point.
+     */
+    private fun measurePace(progression: Double) {
+        val now = activeNow()
+        val anchor = paceAnchor
+        if (anchor == null) { paceAnchor = progression to now; return }
+        val step = progression - anchor.first
+        val minutes = (now - anchor.second) / 60_000.0
+        when {
+            step <= 0 || step >= 0.02 || minutes > 10 -> paceAnchor = progression to now
+            minutes < 0.05 -> Unit // a few seconds: keep collecting
+            else -> {
+                val sample = step / minutes
+                pace = if (paceSamples == 0) sample else pace * 0.85 + sample * 0.15
+                paceSamples++
+                paceAnchor = progression to now
+            }
+        }
+    }
+
+    private fun timeLeft(location: ReflowableWebLocation, progression: Double): Int? {
+        if (paceSamples < 3 || pace <= 0) return null
+        val publication = (state.value as? ReaderUiState.Ready)?.publication ?: return null
+        val starts = chapterStarts ?: return null
+        val here = location.href.toString().substringBefore('#')
+        val index = publication.readingOrder.indexOfFirst { it.url().toString().substringBefore('#') == here }.takeIf { it >= 0 } ?: return null
+        val end = starts.getOrNull(index + 1) ?: 1.0
+        val minutes = (end - progression).coerceAtLeast(0.0) / pace
+        return if (minutes > 600) null else kotlin.math.ceil(minutes).toInt()
+    }
+
     /** Count only time the book is on screen. */
     fun resume() {
         if (activeSince == null) activeSince = System.currentTimeMillis()
+        // The goals ring moves while reading, before the sitting is saved.
+        liveJob?.cancel()
+        liveJob = viewModelScope.launch {
+            while (true) {
+                delay(15_000)
+                val since = activeSince ?: break
+                val book = book ?: continue
+                container.goals.setLiveReading((activeMillis + System.currentTimeMillis() - since) / 60_000.0, book.isPdf)
+            }
+        }
     }
 
     fun pause() {
-        activeSince?.let { activeMillis += System.currentTimeMillis() - it }
+        liveJob?.cancel()
+        activeSince?.let {
+            val elapsed = System.currentTimeMillis() - it
+            activeMillis += elapsed
+            activeTotal += elapsed
+        }
         activeSince = null
+        container.goals.setLiveReading(0.0, false)
+        container.readerPrefs.edit {
+            putFloat("pace-$bookId", pace.toFloat())
+            putInt("paceSamples-$bookId", paceSamples)
+        }
         flushSession()
         // The position was saved as pages turned; let the home-screen widget catch up.
         container.appScope.launch {

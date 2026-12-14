@@ -140,7 +140,9 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
         importing.value = false
     }
 
-    fun markFinished(book: LibraryBook) = viewModelScope.launch { container.books.markFinished(book) }
+    fun markFinished(book: LibraryBook) = viewModelScope.launch {
+        if (container.books.markFinished(book)) container.goals.celebrate(book)
+    }
     fun remove(book: LibraryBook) = viewModelScope.launch { container.books.remove(book) }
 }
 
@@ -220,7 +222,7 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
             }
         }
 
-        items(books, key = { it.id }) { book ->
+        items(books, key = { it.id }, contentType = { "book" }) { book ->
             LibraryCell(
                 book = book,
                 current = current,

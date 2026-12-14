@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<title>OAPEN Library</title>
+<link href="https://library.oapen.org" rel="alternate"/>
+<subtitle>The OAPEN digital repository system captures, stores, indexes,
+    preserves, and distributes digital research material.
+  </subtitle>
+<id xmlns="http://apache.org/cocoon/i18n/2.1">https://library.oapen.org</id>
+<updated>2026-12-14T15:09:10Z</updated>
+<dc:date>2026-12-14T15:09:10Z</dc:date>
+<opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+<opensearch:totalResults>44021</opensearch:totalResults>
+<opensearch:startIndex>1</opensearch:startIndex>
+<opensearch:Query role="request" searchTerms="history" startPage="1"/>
+<entry>
+<title>Knowing an Empire</title>
+<link href="https://library.oapen.org/handle/20.500.12657/104120" rel="alternate"/>
+<author>
+<name/>
+</author>
+<id>https://library.oapen.org/handle/20.500.12657/104120</id>
+<updated>2025-07-14T09:08:47Z</updated>
+<published>2025-01-01T00:00:00Z</published>
+<summary type="text">Knowing an Empire
+Cooley, Mackenzie; Wu, Huiyi
+Revealing dynamic dialogues between early modern China and Latin America through a new methodology
+</summary>
+<dc:date>2025-01-01T00:00:00Z</dc:date>
+</entry><entry>
+<title>Routledge Handbook on the Sciences in Islamicate Societies</title>
+<link href="https://library.oapen.org/handle/20.500.12657/60679" rel="alternate"/>
+<author>
+<name/>
+</author>
+<id>https://library.oapen.org/handle/20.500.12657/60679</id>
+<updated>2026-11-01T18:11:24Z</updated>
+<published>2022-01-01T00:00:00Z</published>
+<summary type="text">Routledge Handbook on the Sciences in Islamicate Societies
+Brentjes, Sonja; Barker, Peter; Brentjes, Rana
+History of Science and Technology, Intellectual History, Medieval History, Religious History, Social and Cultural History, World/International History
+</summary>
+<dc:date>2022-01-01T00:00:00Z</dc:date>
+</entry><entry>
+<title>The Routledge History of Death since 1800</title>
+<link href="https://library.oapen.org/handle/20.500.12657/43002" rel="alternate"/>
+<author>
+<name/>
+</author>
+<id>https://library.oapen.org/handle/20.500.12657/43002</id>
+<updated>2026-11-01T18:39:37Z</updated>
+<published>2021-01-01T00:00:00Z</published>
+<summary type="text">The Routledge History of Death since 1800
+Stearns, Peter
+</summary>
+<dc:date>2021-01-01T00:00:00Z</dc:date>
+</entry><entry>
+<title>Untitled</title>
+<link xmlns="http://apache.org/cocoon/i18n/2.1" href="https://library.oapen.org/handle/20.500.12657/8816" rel="alternate"/>
+<author>
+<name/>
+</author>
+<id>https://library.oapen.org/handle/20.500.12657/8816</id>
+<updated>2025-01-18T15:35:10Z</updated>
+</entry><entry>
+<title>The Art of a Corporation</title>
+<link href="https://library.oapen.org/handle/20.500.12657/62012" rel="alternate"/>
+<author>
+<name>Howes, Jennifer</name>
+</author>
+<id>https://library.oapen.org/handle/20.500.12657/62012</id>
+<updated>2026-11-01T16:33:37Z</updated>
+<published>2023-01-01T00:00:00Z</published>
+<summary type="text">The Art of a Corporation
+Howes, Jennifer
+The Art of a Corporation is a comprehensive study of artworks that were commissioned and collected by the East India Company from the early 17th to the mid-19th century. These items range from oil paintings on canvas and marble statuary, to sandstone Buddhas and metal figurines of Hindu deities. The book takes a chronological approach and focuses on provenance to show that objects are valuable primary resources for understanding the East India Company’s history. The artworks illustrate how one of the longest surviving multinational corporations in the western world changed over its three-century history and provide a powerful visual account of its perpetually reinvented image.  &#13;
+This book is a must read for scholars and researchers of art history, colonial art, colonial studies, British history, economic history, business history, South Asian history, post-colonial studies and cultural studies.
+</summary>
+<dc:date>2023-01-01T00:00:00Z</dc:date>
+</entry></feed>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="static/style.xsl"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-12-14T15:17:57Z</responseDate><request verb="GetRecord" identifier="oai:library.oapen.org:20.500.12657/104120" metadataPrefix="xoai">https://library.oapen.org/oai/request</request><GetRecord><record><header><identifier>oai:library.oapen.org:20.500.12657/104120</identifier><datestamp>2025-08-12T00:00:00Z</datestamp><setSpec>com_20.500.12657_5</setSpec><setSpec>col_20.500.12657_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="editor">
+<element name="none">
+<field name="value">Cooley, Mackenzie</field>
+<field name="authority">e8b40376-d241-478b-8233-d2bca618276d</field>
+<field name="value">Wu, Huiyi</field>
+<field name="authority">09c24fda-789e-47a6-917f-0fccf899c366</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2025-07-14T09:06:12Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2025-07-14T09:06:12Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2025</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="uri">
+<element name="none">
+<field name="value">https://library.oapen.org/handle/20.500.12657/104120</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="en_US">
+<field name="value">Revealing dynamic dialogues between early modern China and Latin America through a new methodology</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="en_US">
+<field name="originalValue">English</field>
+<field name="value">eng</field>
+</element>
+</element>
+<element name="relation">
+<element name="ispartofseries">
+<element name="en_US">
+<field name="value">ASIANetwork Books</field>
+</element>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::N History and Archaeology::NH History</field>
+<field name="value">thema EDItEUR::N History and Archaeology::NH History::NHF Asian history</field>
+<field name="value">thema EDItEUR::N History and Archaeology::NH History::NHD European history</field>
+</element>
+</element>
+<element name="other">
+<element name="en_US">
+<field name="value">Chinese Empire, Spanish Empire, Bureaucratic Science, Imperial Science, Local Knowledge, Colonialism, Global History, Late Imperial China, Comparative History, Early Modern Spanish Empire, Relaciones geográficas, local gazetteers, resource management, Age of Encounters, digital humanities, anthropology, Spanish history, Chinese history, imperialism, epistemology, imperial epistemology, systems of knowledge, Space, Nature, People</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="en_US">
+<field name="value">Knowing an Empire</field>
+</element>
+<element name="alternative">
+<element name="en_US">
+<field name="value">Early Modern Chinese and Spanish Worlds in Dialogue</field>
+</element>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="en_US">
+<field name="value">10.3998/mpub.14587972</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="en_US">
+<field name="value">ef2222a7-42fd-4619-af89-7b20915b4b05</field>
+<field name="authority">ef2222a7-42fd-4619-af89-7b20915b4b05</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="en_US">
+<field name="value">9781643150765</field>
+</element>
+</element>
+</element>
+<element name="pages">
+<element name="en_US">
+<field name="value">600</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">ORIGINAL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9781643150772.epub</field>
+<field name="originalName">9781643150772.epub</field>
+<field name="description"/>
+<field name="format">application/epub+zip</field>
+<field name="size">23861799</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/1/9781643150772.epub</field>
+<field name="checksum">ce6bd740f0d7299f6ae055046841f479</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="dctitle">9781643150772.epub</field>
+<field name="oapenrelationisbn">9781643150772</field>
+<field name="rightsuri">https://creativecommons.org/licenses/by-nc-nd/4.0/</field>
+<field name="rights">CC-BY-NC-ND</field>
+</element>
+</element>
+</element>
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9781643150772.epub.jpg</field>
+<field name="originalName">9781643150772.epub.jpg</field>
+<field name="description"/>
+<field name="format">image/jpeg</field>
+<field name="size">16194</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/2/9781643150772.epub.jpg</field>
+<field name="checksum">1695e94518d4c22b3cbdf9d4151c4418</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">2</field>
+<field name="dctitle">9781643150772.epub.jpg</field>
+<field name="rightsuri">All rights reserved</field>
+<field name="rights">All rights reserved</field>
+</element>
+</element>
+</element>
+<element name="bundle">
+<field name="name">EXPORT</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9d1a1e33-948f-41bb-8b8a-40863deaf7be.marc.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">5861</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/3/9d1a1e33-948f-41bb-8b8a-40863deaf7be.marc.xml</field>
+<field name="checksum">293b0a565c2f1207fc0154e0a1330834</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">3</field>
+<field name="dctitle">9d1a1e33-948f-41bb-8b8a-40863deaf7be.marc.xml</field>
+</element>
+<element name="bitstream">
+<field name="name">9d1a1e33-948f-41bb-8b8a-40863deaf7be.onix_3.0.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">5062</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/4/9d1a1e33-948f-41bb-8b8a-40863deaf7be.onix_3.0.xml</field>
+<field name="checksum">d2cd06bfe43d44d50907e83dc096b17d</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">4</field>
+<field name="dctitle">9d1a1e33-948f-41bb-8b8a-40863deaf7be.onix_3.0.xml</field>
+</element>
+<element name="bitstream">
+<field name="name">9d1a1e33-948f-41bb-8b8a-40863deaf7be.ris</field>
+<field name="format">application/octet-stream</field>
+<field name="size">831</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/5/9d1a1e33-948f-41bb-8b8a-40863deaf7be.ris</field>
+<field name="checksum">d12e01a64f8f238c2a99446d79b7e0cb</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">5</field>
+<field name="dctitle">9d1a1e33-948f-41bb-8b8a-40863deaf7be.ris</field>
+</element>
+<element name="bitstream">
+<field name="name">9d1a1e33-948f-41bb-8b8a-40863deaf7be.tsv</field>
+<field name="format">application/octet-stream</field>
+<field name="size">434</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/104120/-1/9d1a1e33-948f-41bb-8b8a-40863deaf7be.tsv</field>
+<field name="checksum">7b6cb9929d3a189887fa4d8f2b251dfc</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">-1</field>
+<field name="dctitle">9d1a1e33-948f-41bb-8b8a-40863deaf7be.tsv</field>
+</element>
+</element>
+</element>
+</element>
+<element name="others">
+<field name="uuid">9d1a1e33-948f-41bb-8b8a-40863deaf7be</field>
+<field name="handle">20.500.12657/104120</field>
+<field name="identifier">oai:library.oapen.org:20.500.12657/104120</field>
+<field name="lastModifyDate">2025-07-14 09:08:47.264</field>
+</element>
+<element name="repository">
+<field name="name">OAPEN Library</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">ef2222a7-42fd-4619-af89-7b20915b4b05</field>
+<field name="handle">20.500.12657/22320</field>
+<element name="publisher.name">
+<field name="value">Lever Press</field>
+</element>
+</element>
+</element>
+<element name="fieldsWithParentData"/>
+</metadata></metadata></record></GetRecord></OAI-PMH>

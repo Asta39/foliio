@@ -40,6 +40,8 @@ class PdfDocument private constructor(
                 Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also { bitmap ->
                     bitmap.eraseColor(Color.WHITE) // PDFs assume paper; transparent pages would show the theme through
                     page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    // Upload to the GPU now, off the main thread, so the first frame showing it doesn't stall.
+                    bitmap.prepareToDraw()
                 }
             }
         }

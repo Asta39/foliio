@@ -1,5 +1,11 @@
 package app.folio.reader
 
+import app.folio.goals.GoalMoment
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.semantics.liveRegion
 import android.app.Application
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
@@ -10,7 +16,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -148,7 +153,15 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
     /** The selected word or phrase shown in the Look Up sheet. */
     var lookUp by remember { mutableStateOf<String?>(null) }
     val readAloud by vm.readAloud.collectAsStateWithLifecycle()
+    val options by container.readerOptions.collectAsStateWithLifecycle()
+    val timeLeft by vm.timeLeftInChapter.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    // Settings → Reading → Keep Screen On, for as long as the book is open.
+    val rootView = LocalView.current
+    DisposableEffect(rootView, options.keepScreenOn) {
+        rootView.keepScreenOn = options.keepScreenOn
+        onDispose { rootView.keepScreenOn = false }
+    }
     val scope = rememberCoroutineScope()
     val pdfDocument = (state as? ReaderUiState.PdfReady)?.document
     val pdfList = remember(pdfDocument) { LazyListState((state as? ReaderUiState.PdfReady)?.startPage ?: 0) }
@@ -156,7 +169,7 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.resume() }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { vm.pause() }
-    val systemDark = isSystemInDarkTheme()
+    val systemDark = Folio.isDark
     val shown = appearance.resolved(systemDark)
     LaunchedEffect(systemDark) { vm.applyPreferences() }
     ImmersiveSystemBars(hidden = !chromeVisible, darkContent = !shown.theme.isDark)
@@ -190,7 +203,14 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                 searchHit = search.current?.locator,
                 speaking = readAloud?.sentence,
                 speakingMark = readAloud?.mark,
-                turns = PageTurns(curl = appearance.curl && !appearance.scroll, paper = pageColor, hideChrome = hideChromeForTurn),
+                turns = PageTurns(
+                    curl = appearance.curl && !appearance.scroll,
+                    paper = pageColor,
+                    hideChrome = hideChromeForTurn,
+                    scroll = appearance.scroll,
+                    eitherSideForward = options.tapEitherSideForward,
+                    volumeKeys = options.volumeKeys && readAloud == null,
+                ),
                 onToggleChrome = { chromeVisible = !chromeVisible },
                 onLocation = vm::onLocation,
                 onSelection = { action, text, locator ->
@@ -209,7 +229,13 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                 highlights = highlights,
                 searchHit = search.current?.locator,
                 background = pageColor,
-                turns = PageTurns(curl = appearance.curl, paper = pageColor, hideChrome = hideChromeForTurn),
+                turns = PageTurns(
+                    curl = appearance.curl,
+                    paper = pageColor,
+                    hideChrome = hideChromeForTurn,
+                    eitherSideForward = options.tapEitherSideForward,
+                    volumeKeys = options.volumeKeys,
+                ),
                 onToggleChrome = { chromeVisible = !chromeVisible },
                 onLocation = vm::onFixedLocation,
                 onSelection = { action, text, locator ->
@@ -292,7 +318,8 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
         val isPdf = pdf != null || coverBook?.isPdf == true
         // PDF pages are white whatever the theme, so the controls need their own backing to stay legible.
         val pdfGap = if (shown.theme.isDark) Color(0xFF1C1C1E) else Color(0xFFE5E5EA)
-        val chromeBacking = if (isPdf) Modifier.background(pdfGap.copy(alpha = 0.94f)) else Modifier
+        // In Scroll mode the text runs up behind the controls, so they need a backing of their own.
+        val chromeBacking = if (isPdf) Modifier.background(pdfGap.copy(alpha = 0.94f)) else Modifier.background(pageColor)
         val epubLocation = ready?.rendition?.controller?.location
         val fixedLocation = fixed?.rendition?.controller?.location
         val epubLocator = epubLocation?.toLocator() ?: fixedLocation?.toLocator()
@@ -326,13 +353,17 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
             )
         }
         if (searching && showResults) {
-            PdfSearchResults(
-                search = search,
-                ink = inkColor,
-                background = if (isPdf) pdfGap else pageColor,
-                onPick = { vm.selectResult(it); showResults = false },
-                modifier = Modifier.padding(top = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() } + 52.dp),
-            )
+            val resultsBackground = if (isPdf) pdfGap else pageColor
+            // Covers the page from the very top, so no text shows above the list or around the bar.
+            Box(Modifier.fillMaxSize().background(resultsBackground)) {
+                PdfSearchResults(
+                    search = search,
+                    ink = inkColor,
+                    background = resultsBackground,
+                    onPick = { vm.selectResult(it); showResults = false },
+                    modifier = Modifier.padding(top = with(LocalDensity.current) { WindowInsets.statusBars.getTop(this).toDp() } + 52.dp),
+                )
+            }
         }
         AnimatedVisibility(chromeVisible && searching, enter = fadeIn(), exit = chromeExit, modifier = Modifier.align(Alignment.TopCenter)) {
             PdfSearchBar(
@@ -431,8 +462,11 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
         }
         AnimatedVisibility(chromeVisible && !stepping && opened, enter = fadeIn(), exit = chromeExit, modifier = Modifier.align(Alignment.BottomCenter)) {
             val progress = epubProgression
+            val left = timeLeft?.takeIf { options.showTimeLeft && ready != null }?.let {
+                " · " + if (it <= 1) "1 min left in chapter" else "$it min left in chapter"
+            }.orEmpty()
             Text(
-                if (pdf != null) "${pdfPage + 1} of ${pdf.document.pageCount}" else "${(progress * 100).roundToInt()}%",
+                if (pdf != null) "${pdfPage + 1} of ${pdf.document.pageCount}" else "${(progress * 100).roundToInt()}%$left",
                 color = inkColor.copy(alpha = 0.6f),
                 style = Folio.type.footnote,
                 modifier = Modifier
@@ -441,6 +475,73 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                     .then(if (isPdf) Modifier.clip(CircleShape).background(pdfGap.copy(alpha = 0.94f)).padding(horizontal = 14.dp, vertical = 6.dp) else Modifier),
             )
         }
+
+        // Settings → Reading → Show Time and Battery: in the top margin while the controls are away.
+        if (options.showClock && opened && !chromeVisible && !searching) {
+            ReadingClock(
+                ink = inkColor.copy(alpha = 0.5f),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
+                    .padding(top = 14.dp)
+                    .then(if (isPdf) Modifier.clip(CircleShape).background(pdfGap.copy(alpha = 0.94f)).padding(horizontal = 12.dp, vertical = 4.dp) else Modifier),
+            )
+        }
+
+        // A met goal or a record, said once and quietly: a small note and a light tap, no confetti.
+        var goalNote by remember { mutableStateOf<String?>(null) }
+        var lastNote by remember { mutableStateOf("") }
+        LaunchedEffect(Unit) {
+            container.goals.moments.collect { moment ->
+                lastNote = when (moment) {
+                    is GoalMoment.DailyGoal -> when {
+                        moment.record -> "New record: ${moment.streak} days in a row"
+                        moment.streak > 1 -> "Daily goal met · ${moment.streak}-day streak"
+                        else -> "Daily goal met"
+                    }
+                    is GoalMoment.YearGoal -> "${moment.books} books in ${moment.year} · goal reached"
+                }
+                goalNote = lastNote
+                rootView.performHapticFeedback(
+                    if (android.os.Build.VERSION.SDK_INT >= 30) android.view.HapticFeedbackConstants.CONFIRM else android.view.HapticFeedbackConstants.CONTEXT_CLICK,
+                )
+                delay(4_000)
+                goalNote = null
+            }
+        }
+        AnimatedVisibility(
+            goalNote != null,
+            enter = fadeIn() + slideInVertically { -it },
+            exit = fadeOut(),
+            modifier = Modifier.align(Alignment.TopCenter),
+        ) {
+            Text(
+                lastNote,
+                color = pageColor,
+                style = Folio.type.footnote.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
+                modifier = Modifier
+                    .statusBarsPadding()
+                    .padding(top = if (chromeVisible) 60.dp else 12.dp)
+                    .clip(CircleShape)
+                    .background(inkColor.copy(alpha = 0.88f))
+                    .padding(horizontal = 16.dp, vertical = 9.dp)
+                    .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite },
+            )
+        }
+    }
+
+    // Volume buttons in a PDF scroll a page at a time (EPUBs turn in TurnablePages).
+    val pdfCount = pdfDocument?.pageCount ?: 0
+    DisposableEffect(pdfDocument, options.volumeKeys) {
+        val keys: ((Boolean) -> Boolean)? = if (pdfDocument != null && options.volumeKeys) { forward ->
+            scope.launch {
+                val next = (pdfList.firstVisibleItemIndex + if (forward) 1 else -1).coerceIn(0, (pdfCount - 1).coerceAtLeast(0))
+                pdfList.animateScrollToItem(next)
+            }
+            true
+        } else null
+        if (keys != null) container.pageKeys = keys
+        onDispose { if (keys != null && container.pageKeys === keys) container.pageKeys = null }
     }
 
     if (showContents) {
@@ -593,8 +694,53 @@ private fun Rendition(
     }
 }
 
-/** How pages turn: [curl] or Readium's slide, the [paper] colour for the back of a curling page. */
-private class PageTurns(val curl: Boolean, val paper: Color, val hideChrome: suspend () -> Unit)
+/**
+ * How pages turn: [curl] or Readium's slide, the [paper] colour for the back of a curling page.
+ * [eitherSideForward]: a tap on the left turns forward too (one-handed reading). [volumeKeys]: the
+ * volume buttons turn pages.
+ */
+private class PageTurns(
+    val curl: Boolean,
+    val paper: Color,
+    val hideChrome: suspend () -> Unit,
+    val scroll: Boolean = false,
+    val eitherSideForward: Boolean = false,
+    val volumeKeys: Boolean = false,
+)
+
+/** The time and battery, small, for reading with the status bar hidden. */
+@Composable
+private fun ReadingClock(ink: Color, modifier: Modifier) {
+    val context = LocalContext.current
+    var time by remember { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        val format = android.text.format.DateFormat.getTimeFormat(context) // the phone's 12- or 24-hour setting
+        while (true) {
+            time = format.format(java.util.Date())
+            delay(10_000)
+        }
+    }
+    var battery by remember { mutableStateOf<Int?>(null) }
+    DisposableEffect(context) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, intent: android.content.Intent) {
+                val level = intent.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1)
+                val scale = intent.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100)
+                battery = if (level >= 0 && scale > 0) level * 100 / scale else null
+            }
+        }
+        val filter = android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
+        androidx.core.content.ContextCompat.registerReceiver(context, receiver, filter, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+            ?.let { receiver.onReceive(context, it) }
+        onDispose { context.unregisterReceiver(receiver) }
+    }
+    Text(
+        listOfNotNull(time.takeIf { it.isNotEmpty() }, battery?.let { "$it%" }).joinToString("  ·  "),
+        color = ink,
+        style = Folio.type.caption,
+        modifier = modifier.semantics { contentDescription = "Time $time" + (battery?.let { ", battery $it percent" } ?: "") },
+    )
+}
 
 /**
  * Page turning for both kinds of EPUB. Taps on the left and right fifths turn the page, a tap in
@@ -609,6 +755,8 @@ private fun TurnablePages(
 ) {
     val view = LocalView.current
     val window = remember(view) { view.context.findActivity()?.window }
+    val container = appContainer()
+    val scope = rememberCoroutineScope()
     val curl = rememberPageCurlState(
         window = window,
         move = { d -> if (d == TurnDirection.Forward) controller?.moveForward() else controller?.moveBackward() },
@@ -621,16 +769,34 @@ private fun TurnablePages(
     }
     val slide = controller?.let { defaultInputListener(controller = it, fallbackListener = fallback) } ?: fallback
     val curling = turns.curl && controller != null
-    val listener = if (!curling) slide else object : InputListener {
-        override fun onTap(event: TapEvent, context: TapContext) {
-            val x = event.offset.x
-            val width = context.viewport.width
-            when {
-                x < width * 0.2f -> if (controller.canMoveBackward) curl.turn(TurnDirection.Backward)
-                x > width * 0.8f -> if (controller.canMoveForward) curl.turn(TurnDirection.Forward)
-                else -> onToggleChrome()
+    fun canTurn(d: TurnDirection) = if (d == TurnDirection.Forward) controller?.canMoveForward == true else controller?.canMoveBackward == true
+    fun turn(d: TurnDirection) {
+        if (!canTurn(d)) return
+        if (curling) curl.turn(d) else scope.launch { if (d == TurnDirection.Forward) controller?.moveForward() else controller?.moveBackward() }
+    }
+    val leftTap = if (turns.eitherSideForward) TurnDirection.Forward else TurnDirection.Backward
+    val listener = when {
+        curling || (turns.eitherSideForward && !turns.scroll && controller != null) -> object : InputListener by slide {
+            override fun onTap(event: TapEvent, context: TapContext) {
+                val x = event.offset.x
+                val width = context.viewport.width
+                when {
+                    x < width * 0.2f -> turn(leftTap)
+                    x > width * 0.8f -> turn(TurnDirection.Forward)
+                    else -> onToggleChrome()
+                }
             }
         }
+        else -> slide
+    }
+    // Settings → Reading → Volume Buttons Turn Pages: down goes forward, up goes back.
+    DisposableEffect(controller, curling, turns.volumeKeys, turns.scroll) {
+        val keys: ((Boolean) -> Boolean)? = if (turns.volumeKeys && controller != null && !turns.scroll) { forward ->
+            turn(if (forward) TurnDirection.Forward else TurnDirection.Backward)
+            true
+        } else null
+        if (keys != null) container.pageKeys = keys
+        onDispose { if (keys != null && container.pageKeys === keys) container.pageKeys = null }
     }
     PageCurlHost(
         state = curl.takeIf { curling },
@@ -957,7 +1123,7 @@ private fun ThemeSwatch(theme: ReaderTheme, selected: Boolean, modifier: Modifie
 @Composable
 private fun ImmersiveSystemBars(hidden: Boolean, darkContent: Boolean) {
     val activity = LocalActivity.current ?: return
-    val appIsLight = !isSystemInDarkTheme()
+    val appIsLight = !Folio.isDark
     DisposableEffect(hidden, darkContent) {
         val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
         controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE

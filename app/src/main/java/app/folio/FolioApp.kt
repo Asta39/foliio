@@ -1,5 +1,19 @@
 package app.folio
 
+import app.folio.data.sources.OnlineSources
+import androidx.core.content.edit
+import android.app.Activity
+import android.os.Bundle
+import app.folio.data.user.EventType
+import app.folio.data.user.ReadingEvent
+import app.folio.goals.CoachingWorker
+import app.folio.goals.Goals
+import app.folio.reader.ReaderOptions
+import app.folio.settings.AppSettings
+import androidx.work.ExistingWorkPolicy
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import android.app.Application
 import app.folio.audio.AudioDownloads
 import app.folio.audio.AudioPlayer
@@ -28,8 +42,11 @@ class FolioApp : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        android.webkit.WebView.setWebContentsDebuggingEnabled(true) // TEMP-DEBUG: remove before commit
         container = AppContainer(this)
+        registerActivityLifecycleCallbacks(container.foregroundTracker)
         CatalogUpdateWorker.schedule(this)
+        container.goals.settings.value.let { if (it.enabled && it.coaching) CoachingWorker.schedule(this, on = true, ExistingWorkPolicy.KEEP) }
         container.appScope.launch { LibraryRestoreWorker.scheduleIfNeeded(this@FolioApp) }
     }
 
@@ -60,9 +77,9 @@ class AppContainer(app: Application) {
     val catalog = CatalogStore(app)
     val readium = ReadiumServices(app)
     val books = BookRepository(app, db, readium)
+    /** The free libraries besides Project Gutenberg: Standard Ebooks, Wikisource, Unglue.it, OAPEN. */
+    val sources = OnlineSources()
     val readerPrefs = app.getSharedPreferences("reader", Application.MODE_PRIVATE)
-    /** Reading goal targets. */
-    val goalPrefs = app.getSharedPreferences("goals", Application.MODE_PRIVATE)
     /** "Reset recommendations" time: the recommender ignores signals from before it. */
     val recommendPrefs = app.getSharedPreferences("recommend", Application.MODE_PRIVATE)
     val homeFeed = HomeFeed(catalog, db, resetAt = { recommendPrefs.getLong("resetAt", 0L) })
@@ -70,4 +87,86 @@ class AppContainer(app: Application) {
     val audio = AudioPlayer(app, audioDownloads)
     /** LibriVox chapter lists, cached so a started audiobook opens offline. */
     val audioCacheDir = java.io.File(app.filesDir, "audio")
+    /** Appearance, the Home banner and downloads. */
+    val settings = AppSettings(app)
+
+    /** Started activities; while any is, Folio is on screen. */
+    private var started = 0
+    val isForeground: Boolean get() = started > 0
+    val foregroundTracker = object : Application.ActivityLifecycleCallbacks {
+        override fun onActivityStarted(activity: Activity) { started++ }
+        override fun onActivityStopped(activity: Activity) { started = (started - 1).coerceAtLeast(0) }
+        override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+        override fun onActivityResumed(activity: Activity) = Unit
+        override fun onActivityPaused(activity: Activity) = Unit
+        override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+        override fun onActivityDestroyed(activity: Activity) = Unit
+    }
+
+    val goals = Goals(app, db, appScope, isForeground = { isForeground })
+
+    private val _readerOptions = MutableStateFlow(ReaderOptions.load(readerPrefs))
+    /** Settings → Reading. */
+    val readerOptions: StateFlow<ReaderOptions> = _readerOptions.asStateFlow()
+
+    fun setReaderOptions(options: ReaderOptions) {
+        options.save(readerPrefs)
+        _readerOptions.value = options
+    }
+
+    /**
+     * Set by the open book while "Volume Buttons Turn Pages" is on; MainActivity sends the keys here.
+     * Returns whether the key was used.
+     */
+    @Volatile var pageKeys: ((forward: Boolean) -> Boolean)? = null
+
+    init {
+        // Listening counts toward goals as it plays, and is saved like a reading sitting.
+        audio.onListened = { book, minutes, saved ->
+            if (saved) {
+                goals.setLiveListening(0.0)
+                appScope.launch { books.record(EventType.LISTEN_MINUTES, book.catalogId, value = minutes) }
+            } else {
+                goals.setLiveListening(minutes)
+            }
+        }
+        // A recording played to its end counts as a finished book, as in Apple Books.
+        audio.onFinished = { book ->
+            appScope.launch {
+                db.events().insert(ReadingEvent(catalogId = book.catalogId, libraryBookId = null, type = EventType.FINISHED, at = System.currentTimeMillis()))
+            }
+        }
+    }
+
+    /**
+     * Settings → Reset Preferences: appearance, Home banner, download and reader settings (theme,
+     * font, size, spacing, margins, justification, page turns, taps, volume buttons, screen),
+     * Read Aloud and audiobook speeds, and goal targets and switches go back to how they were on
+     * first launch. Books, reading positions, highlights, notes, bookmarks, collections,
+     * downloads, reading history, streaks and rest days are untouched.
+     */
+    fun resetPreferences() {
+        settings.reset()
+        readerPrefs.edit { clear() }
+        _readerOptions.value = ReaderOptions()
+        goals.resetSettings()
+        audio.setSpeed(1f)
+    }
+
+    /** Settings → Reset Recommendations: start afresh without deleting history (goals keep it). */
+    fun resetRecommendations() {
+        val now = System.currentTimeMillis()
+        recommendPrefs.edit { putLong("resetAt", now) }
+        _recommendationsResetAt.value = now
+    }
+
+    private val _recommendationsResetAt = MutableStateFlow(recommendPrefs.getLong("resetAt", 0L))
+    /** Home rebuilds its shelves when this changes. */
+    val recommendationsResetAt: StateFlow<Long> = _recommendationsResetAt.asStateFlow()
+
+    /** Settings → Clear Reading History: every reading and listening record, for goals and recommendations alike. */
+    suspend fun clearReadingHistory() {
+        db.events().clear()
+        goals.clearData()
+    }
 }

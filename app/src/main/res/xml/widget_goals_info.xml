@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Redrawn whenever reading time changes, and every 30 minutes so a new day shows. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_goals_description"
+    android:initialLayout="@layout/widget_goals"
+    android:minWidth="160dp"
+    android:minHeight="140dp"
+    android:minResizeWidth="150dp"
+    android:minResizeHeight="130dp"
+    android:previewLayout="@layout/widget_goals_preview"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />
