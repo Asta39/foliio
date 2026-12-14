@@ -28,6 +28,12 @@ android {
             "CATALOG_URL",
             "\"https://github.com/Asta39/foliio/releases/download/catalog-latest/catalog.sqlite.gz\"",
         )
+        // Settings → Updates looks here for a newer Folio: releases tagged vX.Y.Z with an APK.
+        buildConfigField(
+            "String",
+            "RELEASES_URL",
+            "\"https://api.github.com/repos/Asta39/foliio/releases?per_page=30\"",
+        )
         // Project Gutenberg requires apps to send a contact address in their User-Agent.
         // Set this to the project's website or support address before release.
         buildConfigField("String", "CONTACT_URL", "\"\"")

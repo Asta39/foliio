@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the share folder in the cache is ever handed to another app. -->
+<!-- Only these cache folders are ever handed to another app: pictures to share, and a
+     downloaded Folio update to Android's installer. -->
 <paths>
     <cache-path name="share" path="share/" />
+    <cache-path name="updates" path="updates/" />
 </paths>
