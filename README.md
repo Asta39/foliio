@@ -1,171 +1,146 @@
-# Folio
+<p align="center">
+  <img src="docs/images/icon.png" width="112" height="112" alt="Folio app icon">
+</p>
 
-An Android reading app with the calm, cover-led feel of Apple Books. Everything runs on the phone: the free catalog ships as an SQLite file, recommendations are worked out on the device, and books download straight from their source when the reader taps **Get**. There is no backend.
+<h1 align="center">Folio</h1>
 
-## Stack
+<p align="center">
+  A calm, free reading app for Android.<br>
+  Classic books and audiobooks, plus your own EPUBs and PDFs, with no account, no ads and no tracking.
+</p>
 
-| Part | Choice |
+<p align="center">
+  <a href="https://github.com/Asta39/foliio/releases/latest"><img src="https://img.shields.io/github/v/release/Asta39/foliio?sort=semver&amp;display_name=tag&amp;label=release&amp;color=e8743b" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&amp;logoColor=white" alt="Android 8.0 or later">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7f52ff?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-UI-4285f4?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
+</p>
+
+<p align="center">
+  <a href="https://github.com/Asta39/foliio/releases/latest"><b>Download</b></a> ·
+  <a href="https://asta39.github.io/foliio/"><b>Website</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#build-from-source">Build</a> ·
+  <a href="docs/DEVELOPMENT.md">Developer guide</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.webp" width="860" alt="Folio on five phones: reader settings, a Frankenstein cover, the Home screen, the Dracula audiobook player and a highlighted passage">
+</p>
+
+## Why Folio
+
+Most free reading apps feel like file browsers. Folio puts the covers first and keeps everything else quiet, so it feels like a bookshop shelf rather than a folder of downloads.
+
+* **78,518 Project Gutenberg books ship with the app.** Browsing and search work offline, and a book downloads the moment you tap **Get**.
+* **12,043 LibriVox audiobooks**, plus four more free libraries: Standard Ebooks, Wikisource, Unglue.it and OAPEN.
+* **Everything stays on your phone.** Recommendations are worked out on the device. There's no Folio server, no account and no analytics.
+
+## Features
+
+**Reading**
+* Page curl, slide or continuous scroll, with themes (Original, Paper, Calm, Night), fonts, line spacing, margins and justified text
+* Highlights in five colours, notes, bookmarks, and search inside books, with highlights exportable as Markdown
+* Look Up any word (definitions from Wiktionary)
+* EPUB, fixed-layout EPUB (picture books, comics) with two-page spreads in landscape, and PDF
+
+**Listening**
+* LibriVox audiobooks with chapters, 0.75–2× speed, a sleep timer, and lock-screen and notification controls
+* Download a whole audiobook to listen offline
+* Read Aloud reads any reflowable EPUB with your phone's text-to-speech voices and highlights each sentence as it goes
+
+**Your library**
+* **For You** recommendations learned from what you read and finish, never sent anywhere
+* Collections, Want to Read, and "Open with" for EPUBs and PDFs from any app
+* Reading goals with daily minutes, streaks, rest days, a yearly books goal and **Your Year in Reading**
+* Home-screen widgets for Continue Reading and Reading Goals
+* Light, Dark or System appearance, and an optional photo banner on Home
+* Your library, places and highlights move to a new phone with Android's own backup
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/screens/home.jpg" width="260" alt="Home screen with Continue, Reading Goals and For You"><br><sub><b>Home</b></sub></td>
+    <td align="center"><img src="docs/images/screens/book.jpg" width="260" alt="Dracula's book page with Get and the LibriVox audiobook"><br><sub><b>Book page</b></sub></td>
+    <td align="center"><img src="docs/images/screens/search.jpg" width="260" alt="Search results for Dracula"><br><sub><b>Search</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/screens/highlights.jpg" width="260" alt="Selected text with Highlight, Note, Look Up, Copy and Share"><br><sub><b>Highlights and Look Up</b></sub></td>
+    <td align="center"><img src="docs/images/screens/themes.jpg" width="260" alt="Themes and Settings sheet in the reader"><br><sub><b>Themes and settings</b></sub></td>
+    <td align="center"><img src="docs/images/screens/night.jpg" width="260" alt="Reader on a dark page"><br><sub><b>Night reading</b></sub></td>
+  </tr>
+</table>
+
+## Install
+
+1. Download **`Folio-<version>.apk`** from the [latest release](https://github.com/Asta39/foliio/releases/latest).
+2. Open it on your phone. Android asks once to allow installs from your browser or file manager.
+
+Folio needs Android 8.0 or later. Searching and highlighting PDFs needs Android 15 or later.
+
+**Updates.** Settings → Updates checks this repository's releases when you tap it, then downloads and installs the new version over the old one, keeping your library. App stores that read GitHub releases, such as Obtainium and Orion Store, work too: point them at `https://github.com/Asta39/foliio`.
+
+**Verify the download.** Every release is signed with the same key. Its SHA-256 certificate fingerprint is:
+
+```
+A0:3F:E5:5D:6F:5A:6A:F6:0A:F0:5B:FA:42:B1:61:EF:6C:AE:E4:25:71:46:5A:1C:4A:2F:5A:D9:55:0B:A1:5C
+```
+
+Check it with `apksigner verify --print-certs Folio-<version>.apk`, which prints the same digest in lower case without colons. Android won't install an update signed with a different key, so a copy from somewhere else can't replace this one.
+
+## Where the books come from
+
+Folio only offers books that are in the public domain or openly licensed, from libraries that allow apps to download them.
+
+| Library | What it offers | Rights |
+|---|---|---|
+| [Project Gutenberg](https://www.gutenberg.org) | 78,518 books, built into the app's catalog | Public domain in the United States; check your local law |
+| [LibriVox](https://librivox.org) | 12,043 audiobooks, read by volunteers and streamed from the Internet Archive | Public domain |
+| [Standard Ebooks](https://standardebooks.org) | Newest releases of their carefully produced editions | Public domain |
+| [Wikisource](https://en.wikisource.org) | About 700 complete, proofread works, plus search | Public domain texts; formatting CC BY-SA |
+| [Unglue.it](https://unglue.it) | Popular free EPUBs | Creative Commons, shown on each book |
+| [OAPEN](https://www.oapen.org) | Open-access academic books, by search | Open licences, shown on each book |
+
+Nothing is sent to a library until you open it or search it. The Gutenberg catalog refreshes weekly from this repository's [catalog snapshot](https://github.com/Asta39/foliio/releases/tag/catalog-latest).
+
+## Privacy
+
+Folio has no backend. It connects only to the libraries above when you browse, listen or download, to Wiktionary when you use Look Up, and to GitHub for the weekly catalog refresh and when you check for updates. Your library, highlights, reading history and recommendations never leave your phone, except in Android's own backup if you have it switched on.
+
+## Build from source
+
+Requirements: JDK 17 or later, Android SDK Platform 37.2 (`sdkmanager "platforms;android-37.2"`).
+
+```bash
+git clone https://github.com/Asta39/foliio.git
+cd foliio
+./gradlew :app:assembleDebug        # debug build
+./gradlew :app:testDebugUnitTest    # unit tests
+```
+
+| | |
 |---|---|
-| UI | Kotlin, Jetpack Compose (own components, not the Material look) |
-| Navigation | Navigation 3, shared-element cover → book zoom, predictive back |
-| Glass | Haze 2 (real blur on Android 12+, tinted fallback below) |
-| Reader | Readium Kotlin toolkit 3.4 (Compose reflowable and fixed-layout EPUB renderers); PDFs with Android's built-in `PdfRenderer` (no extra library) |
-| Images | Coil 3, AndroidX Palette for cover-tinted cards |
-| Data | Room (library, reading signals), read-only SQLite (catalog, FTS4 search) |
-| Updates | WorkManager, weekly catalog download |
-| Audio | Media3 ExoPlayer + MediaSession (LibriVox streams); Readium TTS navigator over Android's text-to-speech for Read Aloud |
-| Widget | `AppWidgetProvider` with RemoteViews (no Glance dependency) |
+| UI | Kotlin 2.5, Jetpack Compose with Folio's own components, Navigation 3 |
+| Reader | [Readium Kotlin toolkit](https://github.com/readium/kotlin-toolkit) 3.4 for EPUB; Android's `PdfRenderer` for PDF |
+| Audio | Media3 ExoPlayer and MediaSession |
+| Data | Room for your library; a read-only SQLite catalog with full-text search |
+| Images | Coil 3, AndroidX Palette, Haze for blur |
 
-Min SDK 26, target/compile SDK 37. AGP 9.5 with built-in Kotlin 2.5, Gradle 9.9.
+The [developer guide](docs/DEVELOPMENT.md) covers the project layout, release builds and signing, how each feature works, the rules for adding book sources, and notes on working around Readium.
 
-## Layout
+## Known limitations
 
-```
-app/src/main/java/app/folio/
-  FolioApp.kt              app container, Coil setup, schedules the catalog and library-restore workers
-  MainActivity.kt          edge-to-edge, "Open with" EPUB and PDF handling (a file already in the library opens that copy)
-  audio/                   LibriVox feed parser, playback service, player controller
-  data/
-    catalog/               offline catalog (CatalogStore), weekly update worker
-    books/                 import from Files, download from Gutenberg and the other libraries, Readium parsing, restore after backup
-    sources/               the other free libraries: feed parsers (SourceFeeds, unit tested) and fetching (OnlineSources)
-    user/                  Room: library_book, reading_event, bookmark, highlight, collections
-  recommend/
-    Recommender.kt         pure-Kotlin recommender (unit tested)
-    HomeFeed.kt            turns stored events into Home shelves
-  goals/                   reading goals and streaks (pure logic, unit tested) and their Home card
-  reader/                  Readium reader, themes, appearance, contents, search, highlights,
-                           Read Aloud (ReadAloudText.kt), Look Up (LookUp.kt)
-  widget/                  Continue Reading home-screen widget
-  ui/                      theme, tab bar, Home, Library, Search, book page, Listen
-design/icon/                     app icon artwork (PNG, 2048/1024/512)
-tools/catalog/build_catalog.py   builds the catalog SQLite
-.github/workflows/catalog.yml    runs it weekly, publishes a release asset
-```
+* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. Its voices are the ones your phone's text-to-speech engine has.
+* PDF search and highlighting need Android 15 or later.
+* Books you imported yourself aren't in Google's cloud backup, so after restoring to a new phone you import them again.
 
-## Build and run
+The full list is in the [developer guide](docs/DEVELOPMENT.md#known-gaps).
 
-```bash
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
-```
+## Contributing
 
-Needs Android SDK Platform 37.2 (`sdkmanager "platforms;android-37.2"`), because the current Compose release requires it.
+Bug reports and ideas are welcome in [Issues](https://github.com/Asta39/foliio/issues). For a pull request, read the [developer guide](docs/DEVELOPMENT.md) first. New book sources must be public domain or openly licensed, and must allow apps to download from them.
 
-### Judge speed on a release build
+## Acknowledgements
 
-Debug builds are much slower than what people will get: Compose runs unoptimised, and nothing is compiled ahead of time. To feel how Folio really scrolls, install a release build:
-
-```bash
-./gradlew :app:assembleRelease
-adb install -r app/build/outputs/apk/release/app-release.apk
-adb shell cmd package compile -f -m speed-profile app.folio
-```
-
-The last line compiles the app with its baseline profile straight away, as Google Play does at install; otherwise Android does it in the background some time later. Release builds are signed with the release key when `keystore.properties` exists (see below), and Android won't let a build signed with one key update an app signed with another. To try a release build on a phone that has a debug-signed Folio, without wiping its library, sign it with the debug key: `./gradlew :app:assembleRelease -PdebugSigned`.
-
-What keeps scrolling smooth:
-* **R8** shrinks and optimises release builds (`isMinifyEnabled`, `isShrinkResources`).
-* **Baseline profile.** `app/src/main/baseline-prof.txt` lists Folio's own code, Coil and Haze for compiling at install; Compose and the other AndroidX libraries bring their own.
-* **Covers** use Coil's `AsyncImage`. `SubcomposeAsyncImage` builds a second composition per cover, which made long shelves and grids drop frames.
-* **List keys and content types** on Home, Library and Search, so a shelf scrolling into view reuses one that scrolled out.
-* **Page curl** reuses one screen-sized buffer and moves the copy to the GPU on a background thread before the turn starts.
-* **PDF pages** are uploaded to the GPU as soon as they're rendered, off the main thread.
-
-Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from about 6% (debug) to about 1% (release), and the slowest 1% of frames from about 50 ms to 25 ms.
-
-## Before the first release
-
-1. **Signing key.** Folio ships to open-source stores such as Orion Store, not Google Play, so the release key signs the APK people install: every update must be signed with it, and losing it means people have to uninstall to update. The key is `~/keystores/folio-release.jks` (alias `folio`, RSA 4096, valid 30 years); its password is in `~/keystores/folio-release-PASSWORD.txt`. Back both up somewhere other than this Mac. `keystore.properties` in the project folder points Gradle at it:
-   ```properties
-   storeFile=/Users/ianlove/keystores/folio-release.jks
-   storePassword=…
-   keyAlias=folio
-   keyPassword=…
-   ```
-   Both files are ignored by git. Without `keystore.properties`, release builds fall back to the debug key. Check a build's signer with `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
-2. **Package name.** The app is called Folio. Its applicationId is `app.folio`; Google Play needs it to be unique, so change it in `app/build.gradle.kts` if it's taken.
-3. **Contact address.** `CONTACT_URL` in `app/build.gradle.kts` is this repository's page, sent in the User-Agent (`Folio/0.1.0 (Android; +https://github.com/Asta39/foliio)`), because Project Gutenberg asks apps to identify themselves.
-4. **Catalog URL.** `CATALOG_URL` points at this repository's `catalog-latest` release. Push to GitHub and run the *Weekly catalog* workflow once so that release exists; until then the app keeps the catalog bundled with it.
-5. **Bundled catalog.** `app/src/main/assets/catalog/starter.sqlite` is a full build from 13 December 2026: 78,518 Gutenberg books (all languages) and 12,043 linked LibriVox recordings. It is 72 MB on the phone and about 21 MB inside the APK. Rebuild it before each release so a fresh install starts current:
-   ```bash
-   python3 tools/catalog/build_catalog.py --fetch --librivox --out app/src/main/assets/catalog/starter.sqlite
-   ```
-   That downloads Gutenberg's offline catalog (about 6 MB) and RDF archive (about 127 MB), and pages through the LibriVox API (about 10 minutes). An app update replaces the phone's copy only when the bundled one is newer.
-6. **Fonts.** Apple's SF Pro and New York are licensed for Apple platforms only. Add open-licensed fonts to `res/font` and point `ui/theme/Type.kt` at them (suggested: Inter for UI, Source Serif 4 for headings, Literata for reading; all SIL OFL).
-7. **App icon.** The artwork is in `design/icon/` (generated in Magnific; 1024 px for stores, 512 px for Google Play). The launcher icon is the artwork as the adaptive icon's background layer; the old outline drawing stays as the monochrome layer for Android 13's themed icons. Use the 512 px PNG as the Play Store icon.
-8. **Publishing a version.** Settings → Updates and stores such as Orion Store read this repository's GitHub releases. For each version:
-   * Raise `versionCode` and `versionName` in `app/build.gradle.kts`. Android only installs an update with a higher `versionCode`.
-   * Build with the release key (`./gradlew :app:assembleRelease`) and check the signer.
-   * Create a release tagged `v` + `versionName` (for example `v0.2.0`), mark it Latest, write the notes people will see in Settings, and attach the APK.
-   
-   Folio offers only releases tagged like a version with an APK attached. It skips drafts, pre-releases and the `catalog-latest` snapshot. Stores such as Orion Store and Obtainium read the release marked Latest, so that must always be the newest app release; the weekly catalog job created its release with `--latest=false` and only uploads to it afterwards, so it never takes Latest back.
-
-## Content rules
-
-* **Project Gutenberg** books are public domain in the United States. Readers elsewhere must check their local law (the book page says so). Keep Gutenberg's licence text in the files as downloaded; if you ever strip it, remove all Gutenberg trademarks too. Downloads are user-initiated, one book at a time, and the catalog comes from Gutenberg's offline files rather than crawling the site.
-* **LibriVox** recordings are public domain. The player streams the MP3s that LibriVox's RSS feed points to (hosted by the Internet Archive) and credits the volunteer readers on the player screen. Feeds are cached for 30 days; audio is streamed, not downloaded.
-* **Other free libraries** (Search → Free Libraries, `data/sources/`, `ui/sources/`). Each one is public domain or openly licensed and lets apps download without an account. Nothing is sent to them until the reader opens one or taps "Search Wikisource and OAPEN". A downloaded book records its download address (`library_book.sourceUrl`, database version 3), so it downloads again after a restore like a Gutenberg book.
-  * **Standard Ebooks**: only the New Releases Atom feed (about 15 books). Their full OPDS feed is for Patrons Circle members, corporate sponsors and some open-source projects, and their site bans IPs that crawl it, so don't scrape. To offer the whole catalogue, ask them for feed access for Folio.
-  * **Wikisource** (English): the list is WS Export's "Ready for export" OPDS (about 700 complete, proofread books); search is the MediaWiki API, keeping whole works with an author in their header. EPUBs are built on request by WS Export, which can take a while for long books (the download timeout is 90 s). Texts are public domain; Wikisource's formatting is CC BY-SA.
-  * **Unglue.it**: the popular free EPUBs OPDS feed, 10 per page. Browse only: their OPDS search ignores the query and the title search times out. Each book shows its Creative Commons licence.
-  * **OAPEN**: search by OpenSearch, then each book's OAI-PMH record (xoai) for its file, licence and cover. Their REST API refuses requests from apps. Some records have no file, only a page; those offer "Read on OAPEN".
-  * **Left out:** DPLA's Open Bookshelf (its server no longer exists), StoryWeaver (downloads need a signed-in account) and African Storybook (its download pages fail on their server as of December 2026). Revisit the last two if that changes.
-* Never add sources that distribute books without the rights to do so.
-
-## Recommendations
-
-`Recommender.kt` learns from finished books, reading time, Want to Read, "More Like This", "Not Interested" and abandoned books, with a 90-day half-life. It builds a taste profile from authors, subjects, bookshelves, language and era, and fills **For You** roughly 7 personal : 2 popular : 1 exploration, at most 2 books per author. Trending, Browse and Search keep the rest of the catalog in view. Settings → Privacy has *Reset Recommendations*. Nothing leaves the phone.
-
-## Reading and listening features
-
-* **Highlights and notes.** Select text and pick Highlight, Note, Copy or Share. Five colours. Tap a highlight to change its colour, add a note, copy, share or delete it. In PDFs, press and hold a word to select it, then drag the blue handles (selections snap to whole words); this uses the system's PDF text layer, so it needs Android 15 or later.
-* **Updates.** Settings → Updates shows the version and checks this repository's GitHub releases when tapped (never on its own). A newer version downloads, Folio checks it's Folio, newer, and signed with the same key, then hands it to Android's installer, which updates in place and keeps the library. Android asks once to allow Folio to install apps (`AppUpdates.kt`).
-* **Export highlights.** The Highlights tab's Export menu offers Share…, Save as File… and Copy All. The export is Markdown: the book's title and author, then highlights in reading order under chapter (or page) headings, with notes and dates (`HighlightExport.kt`).
-* **Bookmarks** (EPUB and PDF). The bookmark button in the reader's top bar marks the page you're on; a ribbon shows on bookmarked pages while the controls are hidden.
-* **Contents sheet** has tabs: Contents, Bookmarks and Highlights (EPUB) or Contents, Pages, Bookmarks and Highlights (PDF).
-* **Fixed-layout EPUBs** (picture books, comics, cookbooks) open with Readium's fixed-layout renderer, a page at a time as the publisher laid them out. Highlights, notes, bookmarks, search and contents work as in other books; the Aa sheet is hidden because the type can't change.
-* **Page curl.** Tapping the left or right fifth of the page, or swiping sideways, turns it with a paper curl: the page lifts from the corner, its print shows faintly through the back, and it casts a shadow. A swipe follows the finger and springs back if let go early. The reader's controls are hidden first so they aren't caught in the turning page. Aa sheet → Page Curl switches back to Readium's slide; Scrolling View turns it off. The pages are WebViews, which can't be bent, so the turn works on a copy of the screen (`PageCurl.kt`). It applies to EPUBs; PDFs scroll.
-* **Search inside books.** EPUBs use Readium's search; PDFs use the system's text search (Android 15 or later). Results show the chapter or page, and the reader steps through matches.
-* **Collections.** Library has a chip row (All Books, your collections, + New Collection). Add a book from its ••• menu; rename or delete collections from the Library menu.
-* **Audiobook player.** On a book page with a LibriVox recording, Listen opens the player. Behind the cover, title and progress bar is a blurred wash of the cover's own colours (`ui/listen/CoverWash.kt`: the cover shrunk to 12 × 18 px, saturated, stretched and blurred), fading into the page colour just above the controls. Behind the text the page colour is laid over it as thickly as that cover needs for 5.5:1 contrast (`veilFor`, unit tested). The player has chapters, 15 s back / 30 s forward, speed 0.75–2×, sleep timer (minutes or end of chapter), a mini player above the tab bar, and lock-screen and notification controls. Position is saved per audiobook.
-* **Offline audiobooks.** The download button on the player saves every chapter to the phone (the dialog shows the size, estimated at 64 kbps since LibriVox doesn't publish sizes, and an "Only over Wi-Fi" switch, on by default). It runs as a WorkManager job with a progress notification and a Cancel action, so it carries on when you leave the app, and retries if the network drops. Saved chapters play from the phone, with or without a connection; a tick marks them in the chapter list. The button's menu pauses or removes the download (`AudioDownloads.kt`).
-
-* **Reader settings.** The Aa sheet has line spacing (Tight, Normal, Loose), margins (Narrow, Normal, Wide) and Justify Text, alongside the theme, font and size. They're remembered for every book.
-* **Two-page spreads.** Fixed-layout books (picture books, comics) show two pages side by side whenever the window is wider than it is tall: in landscape, and on tablets and unfolded foldables. Turning the phone switches between one page and two.
-* **Look Up.** Select a word and pick Look Up (EPUB and PDF) for its definition: part of speech, numbered meanings and examples from Wiktionary's REST API, with Search the Web below. Wiktionary's content is CC BY-SA 4.0; the sheet credits it, as the licence requires. Offline, the sheet says so.
-* **Read Aloud.** The speaker button in a reflowable EPUB's top bar reads the book with Android's own text-to-speech, starting from the page on screen. The sentence being read is highlighted, and the page turns as the voice moves on. A small player at the bottom has back and forward a sentence, pause, speed (0.75–2×, remembered) and stop. Starting it pauses any audiobook. Readium reads the text; `ReadAloudText.kt` finds each sentence in the page's own text so the highlight lands exactly (see the notes in that file).
-* **Reading goals and streaks.** Home has a Reading Goals card: a ring for today's minutes against a daily target (5 minutes to start), the current streak and your best ("Best: 12 days"), this week's days, and books finished this year against a yearly goal (3 to start). Tap it to change either goal, take a **Rest Day** (2 a week) or **Pause Goals** for up to 3 months; rest and paused days carry a streak over without adding to it. Reading and audiobook listening both count (each can be switched off), and the ring moves while you read, not only afterwards. Meeting the day's goal while reading shows a small note and a light haptic; finishing a book shows one **You finished** sheet once it's closed. On Mondays Home shows **Your Week in Reading**, and from December 1 to January 7 **Your Year in Reading** with a shareable card. A 2×2 **goals widget** mirrors the card. Two opt-in notifications (Goal Completion, Coaching at 7:30 pm) never badge the icon. Logic is in `goals/ReadingGoals.kt` (pure, unit tested); the engine is `goals/Goals.kt`. Why each piece works the way it does: `docs/reading-motivation.md`.
-* **Home-screen widget.** *Continue Reading* (4 × 2) shows the cover, title, author and progress of the book you read last and haven't finished. Tapping it opens the book at your place. It updates when you leave the reader.
-* **Settings** (Home → ••• → Settings):
-  * **Appearance:** Light, Dark or System. Folio's theme, its system bars and the reader's Original page colour all follow the choice. On Android 12 and later the system is told too, so the launch screen matches.
-  * **Home Banner:** a photo chosen with the system photo picker (no permission needed). Folio keeps an upright copy, at most 2048 px on its long side. On Home it runs from behind the status bar to just above the first heading and fades into the page colour, so it suits Light and Dark. The Home title sits on the faded part, and the status icons turn light while the photo is behind them.
-  * **Reading Goals and Notifications:** goals on/off, Count Audiobook Listening, Include PDFs, Goal Completion and Coaching (Android asks for notification permission only when one is switched on), and Clear Reading Goals Data.
-  * **Reading:** Page Turns (Curl, Slide, Scroll), Tap Either Side to Turn Forward, Volume Buttons Turn Pages, Keep Screen On, Show Time and Battery, Show Time Left in Chapter (from your own pace in each book).
-  * **Read Aloud:** speed, and **Voice** (`ui/settings/VoicesScreen.kt`): the phone's text-to-speech voices per language, grouped by region, with a sample when one is tapped. Voices are downloaded in the engine's own screen, and the list refreshes on return. The choice is kept per language (`ReadAloudVoices`) and handed to Readium, which falls back from "en-GB" to "en".
-  * **Scroll mode margins:** text runs to about 22dp from the edges (Narrow 11dp, Wide 40dp). Readium 3.4 divides the line length by the font size, which current WebViews don't undo, so Folio appends one rule to Readium CSS at build time (`src/main/readium-css/folio-after.css`, `patchReadiumCss` in `app/build.gradle.kts`). The patch is regenerated from whichever Readium version is in use.
-  * **Audiobooks and Storage:** Download on Wi-Fi Only, downloaded audiobooks' size with Remove All Downloads, and the cover cache with Clear Cover Cache.
-  * **Privacy:** Reset Recommendations (moved here from Home's ••• menu) and Clear Reading History.
-  * **Reset Preferences:** every setting above goes back to its default. Books, places, highlights, history, streaks and rest days stay (`AppContainer.resetPreferences`).
-* **Backup and moving to a new phone.** Folio uses Android's own backup, with rules in `res/xml/data_extraction_rules.xml` (Android 12+) and `backup_rules.xml` (older):
-  * *Google cloud backup* keeps the library, places, highlights, notes, bookmarks, collections, reading history, goals and settings (about 0.5 MB). Android skips any app over 25 MB, so books, covers and audiobooks stay out. After a restore, Project Gutenberg books, books from the other free libraries, and their covers download again by themselves on Wi-Fi (`LibraryRestoreWorker`), and opening one first downloads it on the spot. Files you imported yourself can't be fetched again: opening one says to import it again.
-  * *Copying to a new phone* with a cable or over Wi-Fi during setup also brings the books, covers and downloaded audiobooks.
-  * The catalog is never backed up; it comes with the app and refreshes weekly.
-
-Database version 2 adds the bookmark, highlight and collection tables; `MIGRATION_1_2` keeps existing libraries.
-
-Ideas for making people want to read more, and what Apple does, are in [docs/reading-motivation.md](docs/reading-motivation.md).
-
-### Notes on Readium 3.4
-
-* **Older WebViews.** Readium 3.4's page scripts use `currentCSSZoom`, which Chromium has only from version 128. On older Android System WebViews, selecting text failed. Folio adds a small script to each chapter that supplies it (`injectZoomPolyfill` in `Books.kt`). Readium ignores the `onCreatePublication` hook given to `PublicationOpener`'s constructor; only the one passed to `open()` runs, which is where Folio adds it.
-* **Read Aloud locations.** Readium's sentence locators don't fit the page as written: their CSS selectors come from an HTML parse of XHTML chapters, and their surrounding text has whitespace collapsed. Folio places each sentence itself. A `goTo` to a locator without highlight text only reaches the paragraph's first line, so Folio always includes it.
-
-## Known gaps
-
-* PDF text selection and search need Android 15 or later. On older phones PDFs can be read and bookmarked, but not searched or highlighted.
-* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. Its voice and languages are whatever text-to-speech engine the phone has.
-* On Android System WebView older than 128, with a text size other than 100%, highlights (including Read Aloud's) sit a little to the side on pages after a chapter's first. Phones that update WebView through Google Play are well past 128.
-* Imported books aren't in Google's cloud backup (see above). Re-importing one after a restore adds it as a new book rather than reattaching its old highlights.
-* Look Up in fixed-layout books hasn't been checked on a device.
-* The Home banner is always centred; there's no way yet to choose which part of a photo shows.
+Folio stands on the work of [Project Gutenberg](https://www.gutenberg.org), the [LibriVox](https://librivox.org) volunteers, the [Internet Archive](https://archive.org), [Standard Ebooks](https://standardebooks.org), [Wikisource](https://wikisource.org), [Unglue.it](https://unglue.it), [OAPEN](https://www.oapen.org), [Wiktionary](https://www.wiktionary.org) and the [Readium](https://readium.org) project.

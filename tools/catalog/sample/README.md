@@ -15,4 +15,4 @@ python3 tools/catalog/build_catalog.py --csv tools/catalog/sample/pg_catalog_sam
   --out /tmp/sample-catalog.sqlite
 ```
 
-The bundled catalog is a full build (`--fetch --librivox`); see the main README.
+The bundled catalog is a full build (`--fetch --librivox`); see [docs/DEVELOPMENT.md](../../../docs/DEVELOPMENT.md).
