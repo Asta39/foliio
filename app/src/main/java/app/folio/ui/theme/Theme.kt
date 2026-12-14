@@ -56,11 +56,16 @@ private val Dark = FolioColors(
 
 val LocalFolioColors = staticCompositionLocalOf { Light }
 
+/** Whether Folio is drawing dark, which may differ from the phone when Settings → Appearance is set. */
+val LocalFolioDark = staticCompositionLocalOf { false }
+
 object Folio {
     val colors: FolioColors
         @Composable get() = LocalFolioColors.current
     val type: FolioType
         @Composable get() = LocalFolioType.current
+    val isDark: Boolean
+        @Composable get() = LocalFolioDark.current
 }
 
 @Composable
@@ -99,6 +104,7 @@ fun FolioTheme(
     CompositionLocalProvider(
         LocalFolioColors provides colors,
         LocalFolioType provides FolioTypeScale,
+        LocalFolioDark provides darkTheme,
     ) {
         MaterialTheme(colorScheme = scheme, content = content)
     }

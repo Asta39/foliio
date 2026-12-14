@@ -1,5 +1,6 @@
 package app.folio.reader
 
+import android.graphics.Bitmap
 import androidx.core.graphics.createBitmap
 import android.os.Handler
 import android.os.Looper
@@ -45,6 +46,8 @@ import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -141,25 +144,45 @@ fun rememberPageCurlState(
     val state = remember { PageCurlState(scope) }
     val latestMove by rememberUpdatedState(move)
     val latestPrepare by rememberUpdatedState(prepare)
-    state.capture = { window?.let { captureWindow(it) } }
+    val buffer = remember { CaptureBuffer() }
+    state.capture = { window?.let { captureWindow(it, buffer) } }
     state.move = { latestMove(it) }
     state.prepare = { latestPrepare() }
     return state
 }
 
-/** A copy of what's on screen now. Null if the system can't provide one. */
-private suspend fun captureWindow(window: Window): ImageBitmap? {
+/** One screen-sized buffer, reused for every turn: a new 10 MB bitmap each time set off garbage collection mid-turn. */
+private class CaptureBuffer {
+    var bitmap: Bitmap? = null
+    fun sized(width: Int, height: Int): Bitmap =
+        bitmap?.takeIf { it.width == width && it.height == height && !it.isRecycled }
+            ?: createBitmap(width, height).also { bitmap = it }
+}
+
+/**
+ * A copy of what's on screen now, already on the GPU. Null if the system can't provide one.
+ *
+ * The copy is turned into a hardware bitmap on a background thread. Drawn as an ordinary bitmap,
+ * the first frame of the turn would have to upload all 10 MB of it, and that frame came late.
+ */
+private suspend fun captureWindow(window: Window, buffer: CaptureBuffer): ImageBitmap? {
     val view = window.decorView
     if (view.width == 0 || view.height == 0) return null
-    val bitmap = createBitmap(view.width, view.height)
-    return suspendCancellableCoroutine { cont ->
+    val bitmap = buffer.sized(view.width, view.height)
+    val copied = suspendCancellableCoroutine { cont ->
         runCatching {
             PixelCopy.request(window, bitmap, { result ->
-                if (cont.isActive) cont.resume(if (result == PixelCopy.SUCCESS) bitmap.asImageBitmap() else null)
+                if (cont.isActive) cont.resume(result == PixelCopy.SUCCESS)
             }, Handler(Looper.getMainLooper()))
-        }.onFailure { if (cont.isActive) cont.resume(null) }
+        }.onFailure { if (cont.isActive) cont.resume(false) }
     }
+    if (!copied) return null
+    val onGpu = withContext(Dispatchers.Default) { bitmap.copy(Bitmap.Config.HARDWARE, false) }
+    return (onGpu ?: bitmap.also { it.prepareToDraw() }).asImageBitmap()
 }
+
+/** The page's print showing faintly through the back of the turning sheet. */
+private val showThrough = android.graphics.Paint().apply { alpha = 26; isFilterBitmap = true }
 
 /**
  * Wraps the page: horizontal swipes turn it with the curl (following the finger) instead of
@@ -324,8 +347,7 @@ private fun DrawScope.drawCurl(picture: ImageBitmap, progress: Float, direction:
                     setValues(floatArrayOf(a, b, k * n.x, b, d, k * n.y, 0f, 0f, 1f))
                     preScale(w / picture.width, h / picture.height)
                 }
-                val paint = android.graphics.Paint().apply { alpha = 26; isFilterBitmap = true }
-                canvas.nativeCanvas.drawBitmap(picture.asAndroidBitmap(), matrix, paint)
+                canvas.nativeCanvas.drawBitmap(picture.asAndroidBitmap(), matrix, showThrough)
             }
         }
         // Light catching the curve near the fold, falling away toward the sheet's edge.

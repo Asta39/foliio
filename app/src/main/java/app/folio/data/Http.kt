@@ -18,6 +18,23 @@ object Http {
         "Folio/${BuildConfig.VERSION_NAME} (Android" +
             (if (BuildConfig.CONTACT_URL.isNotBlank()) "; +${BuildConfig.CONTACT_URL}" else "") + ")"
 
+    /** GET [url] and read the whole response, for the free libraries' feeds and search APIs. */
+    suspend fun <T> get(url: String, read: (java.io.InputStream) -> T): T = withContext(Dispatchers.IO) {
+        val connection = (URL(url).openConnection() as HttpURLConnection).apply {
+            setRequestProperty("User-Agent", userAgent)
+            connectTimeout = 15_000
+            readTimeout = 30_000
+            instanceFollowRedirects = true
+        }
+        try {
+            val code = connection.responseCode
+            if (code !in 200..299) throw java.io.IOException("HTTP $code for $url")
+            connection.inputStream.use(read)
+        } finally {
+            connection.disconnect()
+        }
+    }
+
     /**
      * Download [url] into [target] through a temporary file. Called only when the reader taps
      * Get (one book at a time, like a browser) or by the weekly catalog worker.
@@ -27,7 +44,8 @@ object Http {
         val connection = (URL(url).openConnection() as HttpURLConnection).apply {
             setRequestProperty("User-Agent", userAgent)
             connectTimeout = 15_000
-            readTimeout = 30_000
+            // Wikisource builds a book's EPUB when it's asked for, which can take a while.
+            readTimeout = 90_000
             instanceFollowRedirects = true
         }
         try {

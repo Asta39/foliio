@@ -12,6 +12,7 @@ class RouteSaveTest {
             Route.Reader(8L),
             Route.Shelf("science-fiction"),
             Route.Listen(84),
+            Route.Settings,
         )
         routes.forEach { assertEquals(it, routeFromList(routeToList(it))) }
     }

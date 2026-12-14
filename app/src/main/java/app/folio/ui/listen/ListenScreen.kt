@@ -40,7 +40,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -128,9 +132,22 @@ fun ListenScreen(catalogId: Int, navigator: Navigator) {
     val player = container.audio
     val audio by player.state.collectAsStateWithLifecycle()
     val uri = LocalUriHandler.current
+    val density = LocalDensity.current
+    // Where the playback controls start, from the top of the screen: the cover wash ends there.
+    var screenTop by remember { mutableFloatStateOf(0f) }
+    var controlsTop by remember { mutableFloatStateOf(0f) }
+    var textTop by remember { mutableFloatStateOf(0f) }
 
+    Box(Modifier.fillMaxSize().background(Folio.colors.background).onGloballyPositioned { screenTop = it.positionInWindow().y }) {
+    if (controlsTop > screenTop) {
+        CoverWash(
+            info?.coverUrl,
+            textTop = with(density) { (textTop - screenTop).coerceAtLeast(0f).toDp() },
+            modifier = Modifier.fillMaxWidth().height(with(density) { (controlsTop - screenTop).toDp() }),
+        )
+    }
     Column(
-        Modifier.fillMaxSize().background(Folio.colors.background).statusBarsPadding().navigationBarsPadding(),
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -182,7 +199,7 @@ fun ListenScreen(catalogId: Int, navigator: Navigator) {
             )
         }
 
-        Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 28.dp).onGloballyPositioned { textTop = it.positionInWindow().y }) {
             Text(book.title, style = Folio.type.title3.copy(fontFamily = SerifDisplay), color = Folio.colors.label, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(book.author, style = Folio.type.subheadline, color = Folio.colors.secondaryLabel, maxLines = 1)
             val downloads = container.audioDownloads
@@ -237,7 +254,7 @@ fun ListenScreen(catalogId: Int, navigator: Navigator) {
 
         Spacer(Modifier.height(8.dp))
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 20.dp).onGloballyPositioned { controlsTop = it.positionInWindow().y },
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -291,6 +308,7 @@ fun ListenScreen(catalogId: Int, navigator: Navigator) {
             ChapterSheet(book, index, savedHere.downloaded, onPick = { i -> chaptersOpen = false; vm.recordListen(); if (live) player.goToChapter(i) else player.play(book, i, 0) }, onDismiss = { chaptersOpen = false })
         }
     }
+    }
 }
 
 /** The line under the author while a download is queued, running or done. */
@@ -318,6 +336,8 @@ private fun megabytes(bytes: Long) = if (bytes >= 1_000_000_000) "%.1f GB".forma
  */
 @Composable
 private fun DownloadControl(book: AudioBookInfo, rssUrl: String, downloads: AudioDownloads, player: AudioPlayer) {
+    // Settings → Audiobooks and Storage → Download on Wi-Fi Only.
+    val wifiOnlyDefault by appContainer().settings.wifiOnly.collectAsStateWithLifecycle()
     val status by remember(book.audiobookId) { downloads.status(book.audiobookId, book.chapters) }
         .collectAsStateWithLifecycle(DownloadStatus(total = book.chapters.size))
     var confirm by remember { mutableStateOf(false) }
@@ -376,7 +396,7 @@ private fun DownloadControl(book: AudioBookInfo, rssUrl: String, downloads: Audi
     }
 
     if (confirm) {
-        var wifiOnly by remember { mutableStateOf(true) }
+        var wifiOnly by remember { mutableStateOf(wifiOnlyDefault) }
         val left = book.chapters.filterIndexed { i, _ -> i !in status.downloaded }
         AlertDialog(
             onDismissRequest = { confirm = false },

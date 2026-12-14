@@ -7,6 +7,7 @@ import android.provider.OpenableColumns
 import app.folio.data.Http
 import app.folio.data.catalog.gutenbergEpubUrl
 import app.folio.data.catalog.CatalogBook
+import app.folio.data.sources.OnlineBook
 import app.folio.data.user.EventType
 import app.folio.data.user.LibraryBook
 import app.folio.data.user.ReadingEvent
@@ -152,7 +153,14 @@ class BookRepository(
     }
 
     /** PDFs keep the file's name as their title; the first page becomes the cover. */
-    private suspend fun addPdf(file: File, name: String, title: String): LibraryBook {
+    private suspend fun addPdf(
+        file: File,
+        name: String,
+        title: String,
+        author: String = "",
+        source: String = "import",
+        sourceUrl: String? = null,
+    ): LibraryBook {
         val document = withContext(Dispatchers.IO) {
             runCatching { PdfDocument.open(file) }.getOrElse {
                 file.delete()
@@ -177,12 +185,13 @@ class BookRepository(
             }
             val book = LibraryBook(
                 title = title,
-                author = "",
+                author = author,
                 filePath = file.path,
                 coverPath = coverPath,
-                source = "import",
+                source = source,
                 catalogId = null,
                 addedAt = System.currentTimeMillis(),
+                sourceUrl = sourceUrl,
             )
             return book.copy(id = db.library().insert(book))
         } finally {
@@ -199,6 +208,29 @@ class BookRepository(
         addFile(file, name, source = "gutenberg", catalogId = book.id, fallbackTitle = book.title, fallbackAuthor = book.author)
     }
 
+    /**
+     * Download a book from one of the other free libraries (user-initiated) and add it. The format
+     * is read from the file itself: some libraries label PDFs and EPUBs loosely.
+     */
+    suspend fun download(book: OnlineBook, onProgress: (Float) -> Unit): Result<LibraryBook> = runCatching {
+        val url = requireNotNull(book.fileUrl) { "This book has no file to download." }
+        db.library().bySourceUrl(url)?.let { return@runCatching it }
+        val name = book.source.id + "-" + sha1(url).take(16)
+        val part = File(booksDir, "$name.download")
+        try {
+            Http.download(url, part, onProgress)
+            if (isPdf(part)) {
+                val file = File(booksDir, "$name.pdf").also { part.renameTo(it) }
+                addPdf(file, name, book.title, book.author, source = book.source.id, sourceUrl = url)
+            } else {
+                val file = File(booksDir, "$name.epub").also { part.renameTo(it) }
+                addFile(file, name, source = book.source.id, catalogId = null, fallbackTitle = book.title, fallbackAuthor = book.author, sourceUrl = url)
+            }
+        } finally {
+            part.delete()
+        }
+    }
+
     private suspend fun addFile(
         file: File,
         name: String,
@@ -206,6 +238,7 @@ class BookRepository(
         catalogId: Int?,
         fallbackTitle: String?,
         fallbackAuthor: String,
+        sourceUrl: String? = null,
     ): LibraryBook {
         val publication = readium.open(file).getOrElse {
             file.delete()
@@ -226,6 +259,7 @@ class BookRepository(
             source = source,
             catalogId = catalogId,
             addedAt = System.currentTimeMillis(),
+            sourceUrl = sourceUrl,
         )
         publication.close() // metadata is all we need here; the reader opens its own copy
         val id = db.library().insert(book)
@@ -243,18 +277,22 @@ class BookRepository(
     /**
      * [book] with its file and cover in place, fetching them again if they're missing, as after a
      * restore on a new phone: books and covers are left out of Android's cloud backup, which allows
-     * only 25 MB. A Project Gutenberg book downloads again; a file the reader imported can't, so
-     * that fails with a message saying so.
+     * only 25 MB. A book from Project Gutenberg or another free library downloads again; a file the
+     * reader imported can't, so that fails with a message saying so.
      */
     suspend fun ensureFile(book: LibraryBook): Result<LibraryBook> = runCatching {
         val file = fileOf(book) ?: run {
             val catalogId = book.catalogId
-            require(book.source == "gutenberg" && catalogId != null) {
+            val url = when {
+                book.source == "gutenberg" && catalogId != null -> gutenbergEpubUrl(catalogId)
+                else -> book.sourceUrl
+            }
+            requireNotNull(url) {
                 "This book's file isn't on this phone. Files you import aren't part of Android's cloud backup, so import it again from where you keep it."
             }
             val target = File(booksDir, File(book.filePath).name)
             try {
-                Http.download(gutenbergEpubUrl(catalogId), target)
+                Http.download(url, target)
             } catch (e: java.io.IOException) {
                 target.delete()
                 throw java.io.IOException("Couldn't download this book again. Check your connection and try again.", e)
@@ -269,7 +307,7 @@ class BookRepository(
         }
     }
 
-    /** Books with something [ensureFile] can put back: a Gutenberg book's file, or any cover. */
+    /** Books with something [ensureFile] can put back: a downloaded book's file, or any cover. */
     suspend fun needingRepair(): List<LibraryBook> = withContext(Dispatchers.IO) {
         db.library().all().filter { book ->
             needsRepair(book, fileHere = fileOf(book) != null, coverHere = book.coverPath?.let { File(it).isFile } == true)
@@ -300,11 +338,12 @@ class BookRepository(
         book.coverPath?.let { File(it).delete() }
     }
 
-    suspend fun markFinished(book: LibraryBook) {
+    /** @return true the first time: a book already finished isn't finished again. */
+    suspend fun markFinished(book: LibraryBook): Boolean {
         val now = System.currentTimeMillis()
-        if (db.library().markFinished(book.id, now) > 0) {
-            db.events().insert(ReadingEvent(catalogId = book.catalogId, libraryBookId = book.id, type = EventType.FINISHED, at = now))
-        }
+        if (db.library().markFinished(book.id, now) == 0) return false
+        db.events().insert(ReadingEvent(catalogId = book.catalogId, libraryBookId = book.id, type = EventType.FINISHED, at = now))
+        return true
     }
 
     suspend fun record(type: String, catalogId: Int?, libraryBookId: Long? = null, value: Double = 1.0) {
@@ -344,8 +383,11 @@ private fun java.io.InputStream.readFully(buffer: ByteArray): Int {
 }
 
 /**
- * Whether there's something to put back for [book]: a Project Gutenberg book whose file is
- * missing (it can be downloaded again), or a book whose file is here but whose cover isn't.
+ * Whether there's something to put back for [book]: a downloaded book whose file is missing (it
+ * can be downloaded again), or a book whose file is here but whose cover isn't.
  */
 internal fun needsRepair(book: LibraryBook, fileHere: Boolean, coverHere: Boolean): Boolean =
-    if (fileHere) !coverHere else book.source == "gutenberg" && book.catalogId != null
+    if (fileHere) !coverHere else (book.source == "gutenberg" && book.catalogId != null) || book.sourceUrl != null
+
+private fun sha1(text: String): String =
+    java.security.MessageDigest.getInstance("SHA-1").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }

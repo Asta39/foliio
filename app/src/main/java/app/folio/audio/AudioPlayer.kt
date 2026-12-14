@@ -3,6 +3,7 @@ package app.folio.audio
 import android.app.Application
 import android.content.ComponentName
 import android.net.Uri
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.media3.common.MediaItem
@@ -65,6 +66,16 @@ class AudioPlayer(private val app: Application, private val downloads: AudioDown
     private var controller: MediaController? = null
     private var ticker: Job? = null
     private var sleepJob: Job? = null
+
+    /**
+     * Listening time for reading goals: called with the running total as it plays (saved = false),
+     * and once it's due to be recorded (saved = true): on pause, and every 10 minutes of a long listen.
+     */
+    var onListened: ((book: AudioBookInfo, minutes: Double, saved: Boolean) -> Unit)? = null
+    /** A recording played through its last chapter. */
+    var onFinished: ((book: AudioBookInfo) -> Unit)? = null
+    private var listeningSince: Long? = null
+    private var listenedMillis = 0L
 
     private val _state = MutableStateFlow(AudioState(speed = prefs.getFloat("speed", 1f)))
     val state: StateFlow<AudioState> = _state.asStateFlow()
@@ -215,12 +226,23 @@ class AudioPlayer(private val app: Application, private val downloads: AudioDown
     private val listener = object : Player.Listener {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(playing = isPlaying) }
-            if (isPlaying) startTicker() else { ticker?.cancel(); refresh(); saveNow() }
+            if (isPlaying) {
+                listeningSince = SystemClock.elapsedRealtime()
+                startTicker()
+            } else {
+                ticker?.cancel(); refresh(); saveNow()
+                stopListening()
+            }
         }
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             _state.update { it.copy(buffering = playbackState == Player.STATE_BUFFERING) }
-            if (playbackState == Player.STATE_ENDED) saveNow()
+            if (playbackState == Player.STATE_ENDED) {
+                saveNow()
+                val s = _state.value
+                val book = s.book
+                if (book != null && s.index >= book.chapters.lastIndex) onFinished?.invoke(book)
+            }
         }
 
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
@@ -251,8 +273,31 @@ class AudioPlayer(private val app: Application, private val downloads: AudioDown
             while (isActive) {
                 refresh()
                 if (++n % 20 == 0) saveNow() // every 10 seconds
+                if (n % 30 == 0) reportListening() // every 15 seconds
                 delay(500)
             }
+        }
+    }
+
+    private fun listenedNow(): Long = listenedMillis + (listeningSince?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+
+    private fun reportListening() {
+        val book = _state.value.book ?: return
+        if (listenedNow() >= LISTEN_SAVE_MS) return stopListening(continuing = true)
+        onListened?.invoke(book, listenedNow() / 60_000.0, false)
+    }
+
+    /** Records the listening so far (half a minute or more; less waits for the next stretch). */
+    private fun stopListening(continuing: Boolean = false) {
+        val total = listenedNow()
+        listeningSince = if (continuing) SystemClock.elapsedRealtime() else null
+        val book = _state.value.book ?: return
+        if (total >= 30_000L) {
+            listenedMillis = 0
+            onListened?.invoke(book, total / 60_000.0, true)
+        } else {
+            listenedMillis = total
+            onListened?.invoke(book, 0.0, false)
         }
     }
 
@@ -295,5 +340,6 @@ class AudioPlayer(private val app: Application, private val downloads: AudioDown
     companion object {
         const val BACK_MS = 15_000L
         const val FORWARD_MS = 30_000L
+        private const val LISTEN_SAVE_MS = 10 * 60_000L
     }
 }

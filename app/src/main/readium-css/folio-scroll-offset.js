@@ -1,0 +1,1 @@
+getOffsetForRect(t,e){if(!e)return t.left+window.scrollX;var h=window.innerHeight,y=window.scrollY,m=Math.min(window.innerWidth,h),s=m>=600?1:Math.min(Math.max(m/411,1),1.4);if(t.top>=h*0.16&&t.top<=h*0.70)return y/s;return Math.max(0,y+t.top-h*0.24)/s}

@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
@@ -57,13 +58,16 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import app.folio.goals.GoalSettings
-import app.folio.goals.GoalSummary
 import app.folio.goals.GoalsSheet
+import app.folio.goals.LookBack
 import app.folio.goals.ReadingGoalsCard
-import app.folio.goals.goalSummary
+import app.folio.goals.WeekInReadingCard
+import app.folio.goals.YearInReadingCard
+import app.folio.goals.dueLookBack
+import app.folio.goals.weekInReading
+import app.folio.goals.yearInReading
 import java.time.LocalDate
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -72,6 +76,10 @@ import kotlin.math.roundToInt
 
 class HomeViewModel(private val container: AppContainer) : ViewModel() {
     val continueReading: StateFlow<List<LibraryBook>> = container.db.library().observeContinue()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    /** Every book in the library, for the Year in Reading covers. */
+    val library: StateFlow<List<LibraryBook>> = container.db.library().observeRecent()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _shelves = MutableStateFlow<HomeShelves?>(null)
@@ -86,31 +94,13 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
                 .collect { refresh() }
         }
         viewModelScope.launch { container.catalog.version.collect { if (it != null) refresh() } }
+        viewModelScope.launch { container.recommendationsResetAt.drop(1).collect { refresh() } }
     }
 
     private suspend fun refresh() {
         _shelves.value = runCatching { container.homeFeed.build() }.getOrNull() ?: _shelves.value
     }
 
-    /**
-     * Starts recommendations afresh without deleting history: reading time and finished books
-     * still count toward goals and streaks.
-     */
-    fun resetRecommendations() = viewModelScope.launch {
-        container.recommendPrefs.edit { putLong("resetAt", System.currentTimeMillis()) }
-        refresh()
-    }
-
-    private val goalSettings = MutableStateFlow(GoalSettings.load(container.goalPrefs))
-    val goals: StateFlow<Pair<GoalSettings, GoalSummary>?> =
-        combine(container.db.events().observeAll(), goalSettings) { events, settings ->
-            settings to goalSummary(events, settings, LocalDate.now())
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    fun setGoals(settings: GoalSettings) {
-        settings.save(container.goalPrefs)
-        goalSettings.value = settings
-    }
 
     private companion object {
         /** Signals that should change Home right away. Reading time and opens wait for the next day. */
@@ -119,33 +109,64 @@ class HomeViewModel(private val container: AppContainer) : ViewModel() {
 }
 
 @Composable
-fun HomeScreen(navigator: Navigator, onBrowseLibrary: () -> Unit) {
+fun HomeScreen(navigator: Navigator, onBrowseLibrary: () -> Unit, onTopChange: (HomeTop) -> Unit = {}) {
     val container = appContainer()
+    val banner by container.settings.banner.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    ReportHomeTop(listState, hasBanner = banner != null, onChange = onTopChange)
     val vm: HomeViewModel = viewModel { HomeViewModel(container) }
     val continueReading by vm.continueReading.collectAsStateWithLifecycle()
     val shelves by vm.shelves.collectAsStateWithLifecycle()
     var menu by remember { mutableStateOf(false) }
-    val goals by vm.goals.collectAsStateWithLifecycle()
+    val goals = container.goals
+    val goalSettings by goals.settings.collectAsStateWithLifecycle()
+    val summary by goals.summary.collectAsStateWithLifecycle()
+    val events by goals.events.collectAsStateWithLifecycle()
+    val breaks by goals.breaks.collectAsStateWithLifecycle()
+    val pdfIds by goals.pdfBookIds.collectAsStateWithLifecycle()
+    val seenLookBacks by goals.seenLookBacks.collectAsStateWithLifecycle()
+    val library by vm.library.collectAsStateWithLifecycle()
     var editGoals by remember { mutableStateOf(false) }
+    // The week or year look-back due today, if there was reading in it and it wasn't hidden.
+    val today = summary?.today
+    val lookBack = remember(today, seenLookBacks, events, goalSettings, breaks, pdfIds) {
+        val ev = events ?: return@remember null
+        if (today == null || !goalSettings.enabled) return@remember null
+        dueLookBack(today, seenLookBacks).firstNotNullOfOrNull { lb ->
+            when (lb) {
+                is LookBack.Year -> yearInReading(ev, goalSettings, lb.year, breaks, pdfIds.orEmpty()).takeIf { it.hasReading }?.let { lb to it }
+                is LookBack.Week -> weekInReading(ev, goalSettings, lb.start, breaks, pdfIds.orEmpty()).takeIf { it.hasReading }?.let { lb to it }
+            }
+        }
+    }
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 120.dp)) {
-        item {
-            LargeTitle("Home") {
-                Box {
-                    MoreButton({ menu = true }, "Home options")
-                    DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(
-                            text = { Text("Reset recommendations") },
-                            onClick = { menu = false; vm.resetRecommendations() },
-                        )
-                    }
+    val title: @Composable () -> Unit = {
+        LargeTitle("Home") {
+            Box {
+                MoreButton({ menu = true }, "Home options")
+                DropdownMenu(menu, onDismissRequest = { menu = false }) {
+                    DropdownMenuItem(
+                        text = { Text("Settings") },
+                        onClick = { menu = false; navigator.openSettings() },
+                    )
                 }
             }
         }
+    }
+
+    LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 120.dp)) {
+        // Keys keep each row's place and scroll position; content types let a shelf scrolling in
+        // reuse the composition of one that scrolled out instead of building it from scratch.
+        val photo = banner
+        if (photo != null) {
+            item(key = "banner", contentType = "banner") { HomeBanner(photo, listState, title) }
+        } else {
+            item(key = "title", contentType = "title") { title() }
+        }
 
         if (continueReading.isNotEmpty()) {
-            item { SectionHeader("Continue") }
-            item {
+            item(key = "continue-header", contentType = HEADER) { SectionHeader("Continue") }
+            item(key = "continue", contentType = "continue") {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -157,46 +178,61 @@ fun HomeScreen(navigator: Navigator, onBrowseLibrary: () -> Unit) {
             }
         }
 
-        goals?.let { (_, summary) ->
-            item { SectionHeader("Reading Goals") }
-            item { ReadingGoalsCard(summary, LocalDate.now(), onEdit = { editGoals = true }) }
+        val s0 = summary
+        if (goalSettings.enabled && s0 != null) {
+            item(key = "goals-header", contentType = HEADER) { SectionHeader("Reading Goals") }
+            item(key = "goals", contentType = "goals") { ReadingGoalsCard(s0, onEdit = { editGoals = true }) }
+            lookBack?.let { (lb, data) ->
+                item(key = "look-back", contentType = "look-back") {
+                    when (data) {
+                        is app.folio.goals.WeekInReading -> WeekInReadingCard(data, onDismiss = { goals.dismissLookBack(lb.id) })
+                        is app.folio.goals.YearInReading -> {
+                            val books = remember(data, library) {
+                                val byId = library.associateBy { it.id }
+                                data.books.mapNotNull { f -> f.libraryBookId?.let(byId::get) ?: library.firstOrNull { it.catalogId != null && it.catalogId == f.catalogId } }
+                            }
+                            YearInReadingCard(data, books, onDismiss = { goals.dismissLookBack(lb.id) })
+                        }
+                    }
+                }
+            }
         }
 
         val s = shelves
         if (s != null) {
-            item {
+            item(key = "for-you-header", contentType = HEADER) {
                 SectionHeader(
                     if (s.isPersonal) "For You" else "Start Here",
                     if (s.isPersonal) "Picked on this phone from what you read" else "Popular free classics to begin with",
                 )
             }
-            item {
-                CoverShelf(s.forYou.map { it.book }, onOpen = { navigator.openCatalogBook(it.id) }, caption = { book ->
-                    s.forYou.firstOrNull { it.book.id == book.id }?.reason?.label()
-                })
+            item(key = "for-you", contentType = SHELF) {
+                val books = remember(s.forYou) { s.forYou.map { it.book } }
+                val reasons = remember(s.forYou) { s.forYou.associate { it.book.id to it.reason.label() } }
+                CoverShelf(books, onOpen = { navigator.openCatalogBook(it.id) }, caption = { book -> reasons[book.id] })
             }
 
             s.becauseYouRead?.let { (title, books) ->
-                item { SectionHeader("Because you read", title) }
-                item { CoverShelf(books, onOpen = { navigator.openCatalogBook(it.id) }) }
+                item(key = "because-header", contentType = HEADER) { SectionHeader("Because you read", title) }
+                item(key = "because", contentType = SHELF) { CoverShelf(books, onOpen = { navigator.openCatalogBook(it.id) }) }
             }
 
             s.curated.forEach { (shelf, books) ->
-                item(key = "curated-${shelf.title}") { SectionHeader(shelf.title, shelf.subtitle) }
-                item(key = "curated-books-${shelf.title}") { CoverShelf(books, onOpen = { navigator.openCatalogBook(it.id) }) }
+                item(key = "curated-${shelf.title}", contentType = HEADER) { SectionHeader(shelf.title, shelf.subtitle) }
+                item(key = "curated-books-${shelf.title}", contentType = SHELF) { CoverShelf(books, onOpen = { navigator.openCatalogBook(it.id) }) }
             }
 
             if (s.trending.isNotEmpty()) {
-                item { SectionHeader("Trending This Week") }
-                item { CoverShelf(s.trending, onOpen = { navigator.openCatalogBook(it.id) }) }
+                item(key = "trending-header", contentType = HEADER) { SectionHeader("Trending This Week") }
+                item(key = "trending", contentType = SHELF) { CoverShelf(s.trending, onOpen = { navigator.openCatalogBook(it.id) }) }
             }
 
             if (s.browse.isNotEmpty()) {
-                item { SectionHeader("Browse") }
-                item { BrowseChips(s.browse, onOpen = navigator::openShelf) }
+                item(key = "browse-header", contentType = HEADER) { SectionHeader("Browse") }
+                item(key = "browse", contentType = "browse") { BrowseChips(s.browse, onOpen = navigator::openShelf) }
             }
 
-            item {
+            item(key = "privacy-note", contentType = "note") {
                 Text(
                     "Recommendations are worked out on this phone from your reading. Nothing is sent anywhere.",
                     style = Folio.type.footnote,
@@ -206,10 +242,22 @@ fun HomeScreen(navigator: Navigator, onBrowseLibrary: () -> Unit) {
             }
         }
     }
-    if (editGoals) goals?.let { (settings, summary) ->
-        GoalsSheet(settings, summary, onChange = vm::setGoals, onDismiss = { editGoals = false })
+    if (editGoals) summary?.let { s ->
+        GoalsSheet(
+            settings = goalSettings,
+            summary = s,
+            onChange = goals::setSettings,
+            onRest = goals::takeRestDay,
+            onUndoRest = goals::undoRestDay,
+            onPause = goals::pause,
+            onResume = goals::resume,
+            onDismiss = { editGoals = false },
+        )
     }
 }
+
+private const val HEADER = "header"
+private const val SHELF = "shelf"
 
 private fun Recommender.Reason.label(): String = when (this) {
     is Recommender.Reason.BecauseYouRead -> "Because you read $title"

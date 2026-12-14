@@ -9,4 +9,9 @@
     <string name="widget_preview_author">Jane Austen</string>
     <string name="widget_preview_percent">42%</string>
     <string name="widget_description">The book you\'re reading, with your progress. Tap to carry on.</string>
+    <string name="widget_goals_label">Reading Goals</string>
+    <string name="widget_goals_description">Today\'s reading, your streak and the week. Tap to open Folio.</string>
+    <string name="widget_goals_preview_minutes" translatable="false">5</string>
+    <string name="widget_goals_preview_status">Goal met</string>
+    <string name="widget_goals_preview_streak">6-day streak</string>
 </resources>

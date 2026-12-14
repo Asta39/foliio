@@ -109,7 +109,7 @@ fun CoverShelf(
         contentPadding = PaddingValues(horizontal = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        items(books, key = { it.id }) { book ->
+        items(books, key = { it.id }, contentType = { "cover" }) { book ->
             Column(
                 Modifier
                     .width(coverWidth)

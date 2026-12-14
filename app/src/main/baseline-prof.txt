@@ -1,0 +1,14 @@
+# Baseline profile: code Android compiles ahead of time at install, so it runs at full speed
+# from the first scroll instead of being interpreted until the JIT catches up.
+# Compose, Navigation and other AndroidX libraries ship their own profiles; this adds Folio's
+# own code and the libraries it draws every frame with that don't (Coil, Haze).
+# Wildcards: ** matches any run of characters, including package separators.
+
+HSPLapp/folio/**->**(**)**
+Lapp/folio/**;
+
+HSPLcoil3/**->**(**)**
+Lcoil3/**;
+
+HSPLdev/chrisbanes/haze/**->**(**)**
+Ldev/chrisbanes/haze/**;

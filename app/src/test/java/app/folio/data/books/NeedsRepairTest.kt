@@ -21,6 +21,12 @@ class NeedsRepairTest {
         assertTrue(needsRepair(gutenberg, fileHere = false, coverHere = false))
     }
 
+    @Test fun missingBookFromAnotherLibraryCanBeDownloadedAgain() {
+        val wikisource = imported.copy(source = "wikisource", sourceUrl = "https://ws-export.wmcloud.org/?format=epub&lang=en&page=Emma")
+        assertTrue(needsRepair(wikisource, fileHere = false, coverHere = false))
+        assertFalse(needsRepair(wikisource, fileHere = true, coverHere = true))
+    }
+
     @Test fun missingImportCantBeFetched() {
         assertFalse(needsRepair(imported, fileHere = false, coverHere = false))
     }

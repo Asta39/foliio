@@ -1,0 +1,1276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <feed xmlns:dcterms="http://purl.org/dc/terms/"
+      xmlns:opds="http://opds-spec.org/"
+      xmlns="http://www.w3.org/2005/Atom"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:schema="http://schema.org/"
+      xsi:noNamespaceSchemaLocation="http://www.kbcafe.com/rss/atom.xsd.xml"
+      xsi:schemaLocation="http://purl.org/dc/elements/1.1/ http://dublincore.org/schemas/xmls/qdc/2008/02/11/dc.xsd
+      http://purl.org/dc/terms/ http://dublincore.org/schemas/xmls/qdc/2008/02/11/dcterms.xsd">
+      <title>
+ Unglue.it eBooks available in format: epub - sorted by popular
+</title><id>
+ https://unglue.it/api/opds/epub/?order_by=popular
+</id><updated>
+ 2026-12-14T15:13:36.205064+00:00
+</updated><author>
+ <name>
+  unglue.it
+ </name>
+ <uri>
+  https://unglue.it
+ </uri>
+</author><link href="https://unglue.it/api/opds/epub/?order_by=popular" rel="start" title="First 10" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/?order_by=popular&amp;page=1" rel="next" title="Next 10" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/?order_by=popular" opds:activeFacet="true" opds:facetGroup="Order" rel="http://opds-spec.org/facet" title="Sorted by popularity" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/?order_by=newest" opds:facetGroup="Order" rel="http://opds-spec.org/facet" title="Sorted by newest" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by-nc-nd/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution-NonCommercial-NoDerivs" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by-nc-sa/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution-NonCommercial-ShareAlike" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by-nc/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution-NonCommercial" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by-nd/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution-NoDerivs" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by-sa/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution-ShareAlike" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/by/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Creative Commons Attribution" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/cc0/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: No Rights Reserved (CC0)" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/gdfl/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: GNU Free Documentation License" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/lal/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Licence Art Libre" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/opensource/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: OSI Approved License" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/pd-us/?order_by=popular" opds:facetGroup="License" rel="http://opds-spec.org/facet" title="license: Public Domain, US" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/doab/?order_by=popular" opds:facetGroup="Collection" rel="http://opds-spec.org/facet" title="indexed in DOAB" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/gtbg/?order_by=popular" opds:facetGroup="Collection" rel="http://opds-spec.org/facet" title="available in Project Gutenberg" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/-doab/?order_by=popular" opds:facetGroup="Collection" rel="http://opds-spec.org/facet" title="not in DOAB" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<link href="https://unglue.it/api/opds/epub/-gtbg/?order_by=popular" opds:facetGroup="Collection" rel="http://opds-spec.org/facet" title="not from Project Gutenberg" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+<entry>
+ <title>
+  So You Want to Be a Librarian
+ </title>
+ <id>
+  https://unglue.it/api/id/work/76348/
+ </id>
+ <updated>
+  2020-06-20T16:40:44
+ </updated>
+ <link dcterms:rights="CC BY-SA" href="https://unglue.it/download_ebook/249663/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/82/53/82532928e810f0efc5f2753cb1248278.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/60/54/6054f6ad467e45646e2ffa5be0f9045b.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2009-Octo
+ </dcterms:issued>
+ <author>
+  <name>
+   Lauren Pressley
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  "Provides information about librarianship as a career, including types of libraries, types of jobs within libraries, professional issues, and educational requirements"--Provided by publisher.
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780980200485
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781936117291
+ </dcterms:identifier>
+ <category term="College students">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.College%20students/?order_by=popular&amp;page=0" rel="related" title="College students" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Education">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Education/?order_by=popular&amp;page=0" rel="related" title="Education" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Information science">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Information%20science/?order_by=popular&amp;page=0" rel="related" title="Information science" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="library">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.library/?order_by=popular&amp;page=0" rel="related" title="library" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Nonfiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Nonfiction/?order_by=popular&amp;page=0" rel="related" title="Nonfiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Reference">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Reference/?order_by=popular&amp;page=0" rel="related" title="Reference" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Vocational guidance">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Vocational%20guidance/?order_by=popular&amp;page=0" rel="related" title="Vocational guidance" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Oral Literature in Africa
+ </title>
+ <id>
+  https://unglue.it/api/id/work/81835/
+ </id>
+ <updated>
+  2012-09-11T14:08:09
+ </updated>
+ <link dcterms:rights="CC BY" href="https://unglue.it/download_ebook/905/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/7c/60/7c6002af17d0477bbf435a47eabf6e42.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/20/41/20413852c99ed66eda27a33c4a08c4c4.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  1970-2012
+ </dcterms:issued>
+ <author>
+  <name>
+   Ruth Finnegan
+  </name>
+ </author>
+ <dcterms:publisher>
+  Open Book Publishers
+ </dcterms:publisher>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p&gt;Ruth Finnegan&amp;rsquo;s Oral Literature in Africa was first published in 1970, and since then has been widely praised as one of the most important books in its field. Based on years of fieldwork, the study traces the history of storytelling across the continent of Africa. This revised edition makes Finnegan&amp;rsquo;s ground-breaking research available to the next generation of scholars. It includes a new introduction, additional images and an updated bibliography, as well as its original chapters on poetry, prose, &amp;quot;drum language&amp;rdquo; and drama, and an overview of the social, linguistic and historical background of oral literature in Africa. This volume is complemented by original recordings of stories and songs from the Limba country (Sierra Leone), collected by Finnegan during her fieldwork in the late 1960s, which are freely accessible here. The book is available as a free pdf and ebook download thanks to the generous support of interested readers and organisations, who made donations using the crowd-funding website unglue.it. Oral Literature in Africa is part of the World Oral Literature Series published in conjunction with the World Oral Literature Project.&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780195724134
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780198151319
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780198151314
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780198151315
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924737
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924713
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924720
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924744
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924706
+ </dcterms:identifier>
+ <category term=" 20th century">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.%2020th%20century/?order_by=popular&amp;page=0" rel="related" title=" 20th century" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term=" anthropology">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.%20anthropology/?order_by=popular&amp;page=0" rel="related" title=" anthropology" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term=" Literary Criticism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.%20Literary%20Criticism/?order_by=popular&amp;page=0" rel="related" title=" Literary Criticism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Africa">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Africa/?order_by=popular&amp;page=0" rel="related" title="Africa" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="African culture">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.African%20culture/?order_by=popular&amp;page=0" rel="related" title="African culture" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="African Folk literature">
+ </category>
+ <category term="Children's literature, English">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Children%27s%20literature%2C%20English/?order_by=popular&amp;page=0" rel="related" title="Children's literature, English" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Drama">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Drama/?order_by=popular&amp;page=0" rel="related" title="Drama" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Drama / African">
+ </category>
+ <category term="Folk literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Folk%20literature/?order_by=popular&amp;page=0" rel="related" title="Folk literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Folk literature, African">
+ </category>
+ <category term="History">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.History/?order_by=popular&amp;page=0" rel="related" title="History" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="History and criticism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.History%20and%20criticism/?order_by=popular&amp;page=0" rel="related" title="History and criticism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Limba">
+ </category>
+ <category term="Limba people (Sierra Leone)">
+ </category>
+ <category term="Literary Criticism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Literary%20Criticism/?order_by=popular&amp;page=0" rel="related" title="Literary Criticism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Literary Criticism / African">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Literary%20Criticism%20/%20African/?order_by=popular&amp;page=0" rel="related" title="Literary Criticism / African" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Literature &amp; literary studies">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Literature%20%26%20literary%20studies/?order_by=popular&amp;page=0" rel="related" title="Literature &amp; literary studies" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Nonfiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Nonfiction/?order_by=popular&amp;page=0" rel="related" title="Nonfiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Oral literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Oral%20literature/?order_by=popular&amp;page=0" rel="related" title="Oral literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Oral tradition">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Oral%20tradition/?order_by=popular&amp;page=0" rel="related" title="Oral tradition" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Orality">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Orality/?order_by=popular&amp;page=0" rel="related" title="Orality" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Prose">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Prose/?order_by=popular&amp;page=0" rel="related" title="Prose" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Proverb">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Proverb/?order_by=popular&amp;page=0" rel="related" title="Proverb" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Sierra Leone">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Sierra%20Leone/?order_by=popular&amp;page=0" rel="related" title="Sierra Leone" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science/?order_by=popular&amp;page=0" rel="related" title="Social Science" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science / Anthropology">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science%20/%20Anthropology/?order_by=popular&amp;page=0" rel="related" title="Social Science / Anthropology" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science / Anthropology / Cultural">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science%20/%20Anthropology%20/%20Cultural/?order_by=popular&amp;page=0" rel="related" title="Social Science / Anthropology / Cultural" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Storytelling">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Storytelling/?order_by=popular&amp;page=0" rel="related" title="Storytelling" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="thema EDItEUR::D Biography, Literature and Literary studies">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.thema%20EDItEUR%3A%3AD%20Biography%2C%20Literature%20and%20Literary%20studies/?order_by=popular&amp;page=0" rel="related" title="thema EDItEUR::D Biography, Literature and Literary studies" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Unglue.it">
+ </category>
+ <category term="Unglued">
+ </category>
+ <category term="West Africa">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.West%20Africa/?order_by=popular&amp;page=0" rel="related" title="West Africa" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Yoruba people">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Yoruba%20people/?order_by=popular&amp;page=0" rel="related" title="Yoruba people" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category label="Adult/Advanced Reader" scheme="http://schema.org/typicalAgeRange" term="18-">
+ </category>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Warbreaker
+ </title>
+ <id>
+  https://unglue.it/api/id/work/7775/
+ </id>
+ <updated>
+  2019-06-18T10:55:52
+ </updated>
+ <link dcterms:rights="CC BY-NC-ND" href="https://unglue.it/download_ebook/238018/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://encrypted.google.com/books?id=Prj1iTmPJn4C&amp;printsec=frontcover&amp;img=1&amp;zoom=5" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://encrypted.google.com/books?id=Prj1iTmPJn4C&amp;printsec=frontcover&amp;img=1&amp;zoom=1" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2009-2011
+ </dcterms:issued>
+ <author>
+  <name>
+   Brandon Sanderson
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  After bursting onto the fantasy scene with his acclaimed debut novel, Elantris, and following up with his blockbuster Mistborn trilogy, Brandon Sanderson proves again that he is today’s leading master of what Tolkien called “secondary creation,” the invention of whole worlds, complete with magics and myths all their own.
+
+Warbreaker is the story of two sisters, who happen to be princesses, the God King one of them has to marry, the lesser god who doesn’t like his job, and the immortal who’s still trying to undo the mistakes he made hundreds of years ago.
+
+Their world is one in which those who die in glory return as gods to live confined to a pantheon in Hallandren’s capital city and where a power known as BioChromatic magic is based on an essence known as breath that can only be collected one unit at a time from individual people.
+
+By using breath and drawing upon the color in everyday objects, all manner of miracles and mischief can be accomplished. It will take considerable quantities of each to resolve all the challenges facing Vivenna and Siri, princesses of Idris; Susebron the God King; Lightsong, reluctant god of  bravery, and mysterious Vasher, the Warbreaker.
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780765360038
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780765320308
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780575097476
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780575097469
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9788466658874
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781429967945
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781938570216
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780765360045
+ </dcterms:identifier>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction / Fantasy">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%20/%20Fantasy/?order_by=popular&amp;page=0" rel="related" title="Fiction / Fantasy" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction / Fantasy / Epic">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%20/%20Fantasy%20/%20Epic/?order_by=popular&amp;page=0" rel="related" title="Fiction / Fantasy / Epic" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, fantasy, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20fantasy%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, fantasy, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Gods">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Gods/?order_by=popular&amp;page=0" rel="related" title="Gods" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Imaginary places">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Imaginary%20places/?order_by=popular&amp;page=0" rel="related" title="Imaginary places" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Imaginary places, fiction">
+ </category>
+ <category term="Magic">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Magic/?order_by=popular&amp;page=0" rel="related" title="Magic" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Princesses">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Princesses/?order_by=popular&amp;page=0" rel="related" title="Princesses" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Sisters">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Sisters/?order_by=popular&amp;page=0" rel="related" title="Sisters" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Sisters, fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Sisters%2C%20fiction/?order_by=popular&amp;page=0" rel="related" title="Sisters, fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Zero Sum Game
+ </title>
+ <id>
+  https://unglue.it/api/id/work/417357/
+ </id>
+ <updated>
+  2014-08-06T13:33:41
+ </updated>
+ <link dcterms:rights="CC BY-NC-SA" href="https://unglue.it/download_ebook/2241/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://encrypted.google.com/books?id=rW7ErQEACAAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=5" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://encrypted.google.com/books?id=rW7ErQEACAAJ&amp;printsec=frontcover&amp;img=1&amp;zoom=1" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2014
+ </dcterms:issued>
+ <author>
+  <name>
+   S. L. Huang
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p&gt;&lt;em&gt;&lt;strong&gt;Deadly. Mercenary. Superhuman. Not your ordinary math geek.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Cas Russell is good at math. Scary good.&lt;/p&gt;
+
+&lt;p&gt;The vector calculus blazing through her head lets her smash through armed men twice her size and dodge every bullet in a gunfight. She can take any job for the right price and shoot anyone who gets in her way.&lt;/p&gt;
+
+&lt;p&gt;As far as she knows, she&amp;rsquo;s the only person around with a superpower . . . but then Cas discovers someone with a power even more dangerous than her own. Someone who can reach directly into people&amp;rsquo;s minds and twist their brains into Moebius strips. Someone intent on becoming the world&amp;rsquo;s puppet master.&lt;/p&gt;
+
+&lt;p&gt;Someone who&amp;rsquo;s already warped Cas&amp;rsquo;s thoughts once before, with her none the wiser.&lt;/p&gt;
+
+&lt;p&gt;Cas should run. Going up against a psychic with a god complex isn&amp;rsquo;t exactly a rational move, and saving the world from a power-hungry telepath isn&amp;rsquo;t her responsibility. But she isn&amp;rsquo;t about to let anyone get away with violating her brain &amp;mdash; and besides, she&amp;rsquo;s got a small arsenal and some deadly mathematics on her side. There&amp;rsquo;s only one problem . . .&lt;/p&gt;
+
+&lt;p&gt;She doesn&amp;rsquo;t know which of her thoughts are her own anymore.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;ZERO SUM GAME is a speculative fiction thriller by an MIT math graduate.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780996070003
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780996070010
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780996070027
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781250180261
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780996070034
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9783453320000
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781250749895
+ </dcterms:identifier>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, fantasy, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20fantasy%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, fantasy, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, science fiction, action &amp; adventure">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20science%20fiction%2C%20action%20%26%20adventure/?order_by=popular&amp;page=0" rel="related" title="Fiction, science fiction, action &amp; adventure" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, science fiction, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20science%20fiction%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, science fiction, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, thrillers">
+ </category>
+ <category term="Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  23rd Century Romance
+ </title>
+ <id>
+  https://unglue.it/api/id/work/130413/
+ </id>
+ <updated>
+  2014-03-11T16:57:01
+ </updated>
+ <link dcterms:rights="CC BY-NC-ND" href="https://unglue.it/download_ebook/1134/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/39/1d/391de950ce15e5f3675283ab2972cf39.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/9f/27/9f27b9c3c7a9a104df1bb0d4c6c1982b.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2013
+ </dcterms:issued>
+ <author>
+  <name>
+   Jake Hartnell
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 28px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;A &amp;quot;Sci-fi Romantic Comedy&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-weight: bold; vertical-align: baseline; white-space: pre-wrap;"&gt;People are often confused &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;when I tell them I&amp;rsquo;ve written a Sci-Fi Romantic comedy.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; line-height: 1.15; white-space: pre-wrap;"&gt;&amp;lsquo;What is it about?&amp;rsquo; They ask excitedly, usually greatly intrigued. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;&amp;ldquo;The future of sex and relationships.&amp;rdquo; &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;Think &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;You&amp;#39;ve Got Mail &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;meets &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;Brave New World&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;,&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt; &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;but inspired by the french philosopher &lt;/span&gt;&lt;a href="http://en.wikipedia.org/wiki/Jean_Baudrillard" style="text-decoration:none;"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(17, 85, 204); background-color: transparent; text-decoration: underline; vertical-align: baseline; white-space: pre-wrap;"&gt;Jean Baudrillard&lt;/span&gt;&lt;/a&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;. &lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; line-height: 1.15; text-align: center; white-space: pre-wrap;"&gt;The genius behind this wonderful quote:&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;br /&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;img height="590px;" src="https://lh4.googleusercontent.com/jd5QLAqU8a574bvQAPfCqejKJXsQC0EK6jhwWJlGjH1QRBB-8Om9liGucp5yNwVizXNt1ZdceYOVh3vj1dElJFRIdYzW2h0Gn5siE20P9ok_2pGwjEeDdWByvw_2cQ" style="border: none;" width="466px;" /&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;Some of you who have not read &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;Simulacra and Simulation&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt; may be wondering what that means and why it had to be accompanied by a naked ASCII woman composed of the word &amp;ldquo;sex.&amp;rdquo;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;It means in the screen-dominated modern life, we are often confused between the things themselves and the representations of things. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; font-weight: bold; white-space: pre-wrap; line-height: 1.15;"&gt;What is love? &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;Images of Hollywood romance come to mind, countless romantic comedies. &lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; font-weight: bold; white-space: pre-wrap; line-height: 1.15;"&gt;What is sex? &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;Beautiful people fucking on screens! Women of impossible photoshopped proportions screaming in orgasmic ecstasy! (This is what virgin teenagers know from watching porn.)&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; font-weight: bold; white-space: pre-wrap; line-height: 1.15;"&gt;What is war?&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;A video game (or movie).&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;We first experience these things through screens, so that when we do eventually &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;really &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;experience them, media has primed our thinking, and often the reality is disappointing&amp;mdash;or in the case of war, &lt;em&gt;horrifying&lt;/em&gt;. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Here is an amusing personal story to illustrate:&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;The &amp;quot;defining moment&amp;quot; of my life was sitting on a green carpet in front of a grainy old television, my father snoring on the sofa behind me dressed in only his underwear, and watching Star Wars&lt;/span&gt;&lt;/span&gt;&lt;span style="line-height: 1.15;"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;. I remember the feeling, being completely and utterly captivated, inspired, chills running down my spine. I also remember turning around to look at my father to see him practically naked and scratching his balls. Star Destroyers&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;, light sabers&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; line-height: 1.15; white-space: pre-wrap;"&gt;, the Force&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; line-height: 1.15; white-space: pre-wrap;"&gt;, my hairy father drooling on the sofa... subconsciously, something clicked. No longer would I be content with &amp;ldquo;normal&amp;rdquo; middle class existence. I would, I told myself, seek adventure, do something amazing, and someday walk among the stars.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;The next day in my backyard, I was playing Jedi&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt; with a baseball bat and it flung out of my hands to come to a rest in the grass. I closed my eyes and stretched out my hand, trying to feel the Force, really wanting to believe in some &lt;em&gt;magical power&lt;/em&gt; that Jesus might grant me. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;But the bat didn&amp;rsquo;t move.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;margin-left: 36pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;It was like finding out Santa Claus wasn&amp;rsquo;t real; another conformation of the fact that this world was a sad, boring, non-magical place: a world of insurance agents rather than Jedi&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;. I cried, having witnessed the danger of impossible expectations that could never be satisfied.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;There&amp;rsquo;s sometimes this weird contrast in our lives&amp;mdash;the difference felt between the real world and the screen world, the world of stories. Real life isn&amp;#39;t like a fantasy, or advertisements. One of the key ideas behind Neal Gabler&amp;#39;s book &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;Life the Movie &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;is how we increasingly understand our lives in terms of media. He writes, &amp;#39;what the movies provided... was a tangible model to which one could conform life and a standard against one could measure it... Why can&amp;rsquo;t life be more like the movies? Viewers asked, and then answered that it could.&amp;#39;⁠&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;But 9 times out of 10, when I shave with a Gillette razor beautiful women &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); font-weight: bold; vertical-align: baseline; white-space: pre-wrap;"&gt;don&amp;rsquo;t &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;come into the room wrapped in towels and eager to touch my face.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;It seems silly to even write that, but media has power. What would you think about if your non-pornstar imperfect partner doesn&amp;#39;t scream orgasmically during your awkward sex?&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Would it be surprising given the thousands of advertisements that surround us each day that we are constantly thinking of sexual partners in terms of products? &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Can&amp;#39;t we just throw away relationships like we do a two-year-old iPhone? &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Won&amp;#39;t something new and better come along for us to consume?&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Isn&amp;#39;t this how we consume pornography? Oscillating between stimulation and boredom, moving on to the next thing, building a tolerance. We consume it, and it does something to us.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;What is this ever-increasing on-rush of images doing to us?&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;The future of romance is filled with more difficult questions than answers. Answers that can only be answered on a person by person basis. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;It&amp;rsquo;s been wonderful hearing the variety of responses and interpretations I&amp;rsquo;ve gotten regarding 23rd Century Romance. This pleases me very much, as I have gone to great lengths to preserve a certain sense of moral ambiguity about everything in the book. Even the sparse detail was a style choice that makes for a quick read where you can shape the characters in your mind how you will. The point of it all is that &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;your&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt; interpretation matters.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Use your imagination.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Humans lives have changed radically in the last 50 years, especially in comparison to what they looked like for most of the thousand years we have been a species. Technology is throwing us into new environments and situations the human race has never encountered before, and we must deal with the questions and challenges as they are presented to us. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;As a science fiction writer, my goal is to write stories that help us think about the future. In dealing with the rise of the Virtual, we need to ask intelligent questions about what the proliferation of screens might be doing to us. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;I have my own take, but I&amp;rsquo;ll wait until after more people have read the story until I reveal my thoughts on the story. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt;But on a general level, for me, &lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;23&lt;/span&gt;&lt;span style="background-color: transparent; font-size: 9px; font-family: Lato; color: rgb(0, 0, 0); font-style: italic; vertical-align: super; white-space: pre-wrap;"&gt;rd&lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt; Century Romance&lt;/span&gt;&lt;span style="background-color: transparent; font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); vertical-align: baseline; white-space: pre-wrap;"&gt; is about the dangers of falling in love with the idea of something we can never really have. &lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; white-space: pre-wrap; line-height: 1.15;"&gt;Thus concludes my thoughts.&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span style="background-color: transparent; color: rgb(0, 0, 0); font-family: Lato; font-size: 15px; font-weight: bold; white-space: pre-wrap; line-height: 1.15;"&gt;The &amp;quot;Campaign&amp;quot;&lt;/span&gt;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&amp;nbsp;&lt;/p&gt;
+&lt;p dir="ltr" style="line-height:1.15;margin-top:0pt;margin-bottom:0pt;"&gt;
+	&lt;span id="docs-internal-guid-f8f8b1f3-b2e2-0ede-7f6c-42fe32f7c535"&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;Reading the book is payment enough for me, but I would also greatly appreciate donations, not only to help me break even on &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;23&lt;/span&gt;&lt;span style="font-size: 9px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: super; white-space: pre-wrap;"&gt;rd&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt; Century Romance &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;but to help raise enough money to spend more time working on my upcoming non-fiction book: &lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; font-style: italic; vertical-align: baseline; white-space: pre-wrap;"&gt;How to become a better Christian by becoming an Atheist (and visa versa)&lt;/span&gt;&lt;span style="font-size: 15px; font-family: Lato; color: rgb(0, 0, 0); background-color: transparent; vertical-align: baseline; white-space: pre-wrap;"&gt;.&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781492134237
+ </dcterms:identifier>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Biodigital
+ </title>
+ <id>
+  https://unglue.it/api/id/work/136615/
+ </id>
+ <updated>
+  2016-04-23T17:00:50
+ </updated>
+ <link dcterms:rights="CC BY-SA" href="https://unglue.it/download_ebook/3759/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/8e/b7/8eb734b3986b5f6526ab0c5166dc1b23.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/bf/93/bf9369c960ecc7206ec2045c90457b6a.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2014
+ </dcterms:issued>
+ <author>
+  <name>
+   John Sundman
+  </name>
+ </author>
+ <dcterms:publisher>
+  Rosalita Associates
+ </dcterms:publisher>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p&gt;&lt;strong&gt;Biodigital: A Novel of Overmind Emergent&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Biodigital&lt;/em&gt; is a novel, first published as an Ebook via Unglue.it, about a Silicon Valley tech genius/messiah&amp;nbsp;and the quasi-religious cult of transhumanist computer designers and brain hackers who follow him. Its plot ostensibly concerns Gulf War Syndrome, a mysterious ailment reported by veterans of the first Gulf War (1991). &amp;nbsp;It&amp;#39;s set in the early-to-mid 1990&amp;#39;s but presages many developments that are just now appearing in the real world.&lt;/p&gt;
+
+&lt;p&gt;Careful readers may notice that this is the same description that I used for &lt;em&gt;Acts of the Apostles&lt;/em&gt;, about which more below.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Synopsis&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;As American-led forces assemble in Saudi Arabia for the largest military operation since Normandy, computer designer Todd Griffith discovers a secret function buried within the Kali chip. That night he is shot in the head. Five years later, burnt-out Silicon Valley software engineer Nick Aubrey boards a &amp;quot;red-eye&amp;quot; flight to Boston and winds up seated next to a very disturbed man who claims to know the secret of Gulf War Syndrome. Over Utah, Nick&amp;#39;s chance companion meets his dramatic demise, and the police accuse Nick of murder. Soon the police are the least of Nick&amp;#39;s worries. On the run from a Silicon Valley tech messiah and the hacker cult that venerates him, tempted by exotic foreign beauties, betrayed by those closest to him, Nick must solve the Gulf War enigma or spend the rest of his life on the lam. The only person who doesn&amp;#39;t want a piece of Nick, it seems, is his estranged wife Bartlett, a genetic scientist with secrets of her own.&amp;nbsp; All clues lead to a pharmaceutical laboratory in Basel Switzerland, where scientists are working on submicrosopic machines to rearrange human DNA. But Nick can&amp;#39;t find out what&amp;#39;s really going on without Todd&amp;#39;s help, and Todd&amp;#39;s been in a coma for nearly half a dozen years.&lt;/p&gt;
+
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;Careful readers may notice that this is nearly identical to the synopsis of &lt;em&gt;Acts of the Apostles&lt;/em&gt;. What gives?&lt;/p&gt;
+
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;&lt;strong&gt;Biodigital&amp;nbsp;&lt;/strong&gt;&lt;/em&gt;and&lt;strong&gt;&amp;nbsp;&lt;em&gt;Acts of the Apostles&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;The novel&lt;em&gt;&amp;nbsp;Biodigital&lt;/em&gt;&amp;nbsp;is a half-new novel largely based on&amp;nbsp;&lt;em&gt;Acts of the Apostles&lt;/em&gt;. To a rough approximation, the texts of&amp;nbsp;&lt;em&gt;Acts&lt;/em&gt;&amp;nbsp;and&amp;nbsp;&lt;em&gt;Biodigital&amp;nbsp;&lt;/em&gt;are about 60% congruent. Each book also contains another 40% of material that is not in the other. So they&amp;#39;re the same but different, kinda like different versions of Superman or Batman &amp;quot;origin&amp;quot; movies, or the original (John Wayne) and remake (Jeff Bridges) versions of &lt;em&gt;True Grit. &amp;nbsp;&lt;/em&gt;Or maybe like the 1858 and 1867 editions of &lt;em&gt;Leaves of Grass.&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Got it. But What&amp;#39;s the Difference Between the Books and Which One Should I Read?&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Acts of the Apostles &lt;/em&gt;is a more convoluted book than &lt;em&gt;Biodigital&lt;/em&gt; is. Its plot has curlicues and diversions and intricacies and improbabilities. Depending on your tastes, this is either a bug or a feature. (In my opinion, it&amp;#39;s a little of both). &lt;em&gt;Biodigital&lt;/em&gt; is more straight ahead, more of a pure thriller, more Dan Brown than Neil Stephenson, which in some ways makes it a less sophisticated book. But on the other hand, the roles of four characters, most signicantly Nick&amp;#39;s wife Bartlett, are substantially enhanced in &lt;em&gt;Biodigital&lt;/em&gt;. And as a consequence, the actions of the main villain are also seen to be much less arbitrary than they are in &lt;em&gt;Acts,&lt;/em&gt; and hence even more sinister. Plus, I&amp;#39;ve rewritten the opening chapters to make them more logical and faster paced than their counterparts in &lt;em&gt;Acts.&amp;nbsp;&lt;/em&gt;And significantly, because Bartlett is on stage much more in &lt;em&gt;Biodigital &lt;/em&gt;than she was in &lt;em&gt;Acts&lt;/em&gt;, so too is her science. I think the overall verisimilitude is enhanced, given recent real-world developments in brain and genetic sciences.&lt;/p&gt;
+
+&lt;p&gt;One more point: &lt;em&gt;Acts of the Apostles&lt;/em&gt; is part of the &lt;em&gt;Mind over Matter&lt;/em&gt; trilogy, which also includes &lt;em&gt;Cheap Complex Devices&lt;/em&gt; and &lt;em&gt;The Pains&lt;/em&gt;. But most of the parts of &lt;em&gt;Acts&lt;/em&gt; that hook into these other two books are not present in &lt;em&gt;Biodigital&lt;/em&gt;.&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;This is so fascinating! Give Me the Gory Backstory of How You Decided to Remake Your Classic &lt;em&gt;&amp;quot;Acts&amp;quot;&lt;/em&gt;!&amp;nbsp;&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;Here&amp;#39;s how&amp;nbsp;&lt;em&gt;Biodigital&lt;/em&gt;&amp;nbsp;came about. About four years ago I sold the rights to&amp;nbsp;Acts of the Apostles, my 1999 self-published novel that has acquired a modest but passionate fan base,&amp;nbsp;to a small publishing house (call it &amp;quot;U&amp;quot;) whose titles I much esteemed. The terms of the deall were that some &amp;quot;small edits&amp;quot; might be required before the book could be published; the editorial director (&amp;quot;V&amp;quot;) would direct me. As the process of &amp;quot;cleaning up&amp;quot; the book began, it became clear that V had in mind a book substantially different from&amp;nbsp;&lt;em&gt;Acts&lt;/em&gt;. Although the main plot and most of the characters were the same, some sub-plots and characters were to deleted, some characters changed names and/or took on greater or lesser roles than in the original book. It was pretty much a wholesale overhaul. I did it because I wanted to see how the book would do with a &amp;quot;real&amp;quot; publisher.&lt;/p&gt;
+
+&lt;p&gt;Although many of the changes sought (or demanded) by V were clearly improvements, as time wore on the process became less and less fun. Every change I made gave rise to new demands for ever more revisions. Although my editor had some good editorial instincts, V and I simply had very different conceptions of what the book was about. &amp;nbsp;Among other things, at V&amp;#39;s direction I deleted most of the &amp;quot;hooks&amp;quot; that connected&amp;nbsp;&lt;em&gt;Acts&amp;nbsp;&lt;/em&gt;with the other two books in the&amp;nbsp;&lt;em&gt;Mind over Matter &lt;/em&gt;trilogy.&lt;em&gt;&amp;nbsp;&lt;/em&gt;At some point we decided that the book was different enough from the original &lt;em&gt;Acts of the Apostles&lt;/em&gt; to deserve a new name. I christened it Biodigital.&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;Anyway, after I had spent a year revising&amp;nbsp;&lt;em&gt;Acts&lt;/em&gt;&amp;nbsp;/ creating&amp;nbsp;&lt;em&gt;Biodigital&lt;/em&gt;, U and V finally declared that they were finally happy with it. But, to my dismay, they then said that they weren&amp;#39;t going to publish it (I supsect that their money was running low, but I don&amp;#39;t really know). &amp;nbsp;In any event, &amp;nbsp;the rights reverted to me.&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;So I put the book in my virtual sock drawer for more than two years, not sure if I liked it well enough to go to the trouble of publishing something that might only confuse or annoy people who had already read &lt;em&gt;Acts.&lt;/em&gt;&amp;nbsp;On the other hand there was a lot to like about it. So, I decided to spend a little while undoing the enforced changes that I least liked and throw it out to the world to see how it did. Which I&amp;#39;m now doing, what what.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;John Sundman and Creative Commons&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;The Creative Commons license was formally introduced to the world at the O&amp;#39;Reilly Emerging Technology conference in 2003. John Sundman was present at the conference, and put his two then-existing books (&lt;em&gt;Acts&amp;nbsp;&lt;/em&gt;and&amp;nbsp;&lt;em&gt;Devices&lt;/em&gt;) under the license immediately. Thus they have been available for free download from various servers for more than a decade. Who knows how many people have already read the books this way? Not me. &amp;nbsp;At least it&amp;#39;s gotten me a little notice (and perhaps a place in Commons Heaven, if there is such a place).&lt;/p&gt;
+
+&lt;p&gt;And now I&amp;#39;m releasing yet another book under Creative Commons. Under my contract with Gluejar, this book been set free after a period that was reduced every time someone made a purchase.&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781929752430
+ </dcterms:identifier>
+ <category term="artificial intelligence">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.artificial%20intelligence/?order_by=popular&amp;page=0" rel="related" title="artificial intelligence" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Computers">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Computers/?order_by=popular&amp;page=0" rel="related" title="Computers" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction / Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%20/%20Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction / Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction / Science Fiction / High Tech">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%20/%20Science%20Fiction%20/%20High%20Tech/?order_by=popular&amp;page=0" rel="related" title="Fiction / Science Fiction / High Tech" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Silicon Valley">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Silicon%20Valley/?order_by=popular&amp;page=0" rel="related" title="Silicon Valley" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Flatland
+ </title>
+ <id>
+  https://unglue.it/api/id/work/76509/
+ </id>
+ <updated>
+  2013-12-28T00:01:06
+ </updated>
+ <link dcterms:rights="CC0" href="https://unglue.it/download_ebook/1048/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/c0/ef/c0ef7244ec18c531fb5806207f0fb518.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/64/ce/64ceeae76158cfe02f087b6ea999e51a.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  1884-2013
+ </dcterms:issued>
+ <author>
+  <name>
+   Edwin A. Abbott
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  Flatland: A Romance of Many Dimensions, though written in 1884, is still considered useful in thinking about multiple dimensions. It is also seen as a satirical depiction of Victorian society and its hierarchies. A square, who is a resident of the two-dimensional Flatland, dreams of the one-dimensional Lineland. He attempts to convince the monarch of Lineland of the possibility of another dimension, but the monarch cannot see outside the line. The square is then visited himself by a Sphere from three-dimensional Spaceland, who must show the square Spaceland before he can conceive it. As more dimensions enter the scene, the story's discussion of fixed thought and the kind of inhuman action which accompanies it intensifies.
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780451522900
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780486272634
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780486200019
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780140435313
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781907727337
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780192805980
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780064635738
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780691025254
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780140076158
+ </dcterms:identifier>
+ <category term="Classic Literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Classic%20Literature/?order_by=popular&amp;page=0" rel="related" title="Classic Literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Denkbeeldige landen">
+ </category>
+ <category term="Dimension 4.">
+ </category>
+ <category term="England, fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.England%2C%20fiction/?order_by=popular&amp;page=0" rel="related" title="England, fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="English language">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.English%20language/?order_by=popular&amp;page=0" rel="related" title="English language" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="English Science fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.English%20Science%20fiction/?order_by=popular&amp;page=0" rel="related" title="English Science fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Examinations">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Examinations/?order_by=popular&amp;page=0" rel="related" title="Examinations" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, action &amp; adventure">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20action%20%26%20adventure/?order_by=popular&amp;page=0" rel="related" title="Fiction, action &amp; adventure" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, fantasy, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20fantasy%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, fantasy, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction, humorous, general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction%2C%20humorous%2C%20general/?order_by=popular&amp;page=0" rel="related" title="Fiction, humorous, general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Film adaptations">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Film%20adaptations/?order_by=popular&amp;page=0" rel="related" title="Film adaptations" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Film and video adaptations">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Film%20and%20video%20adaptations/?order_by=popular&amp;page=0" rel="related" title="Film and video adaptations" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fourth dimension">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fourth%20dimension/?order_by=popular&amp;page=0" rel="related" title="Fourth dimension" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Geometry">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Geometry/?order_by=popular&amp;page=0" rel="related" title="Geometry" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Historical fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Historical%20fiction/?order_by=popular&amp;page=0" rel="related" title="Historical fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Imaginary places">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Imaginary%20places/?order_by=popular&amp;page=0" rel="related" title="Imaginary places" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Literature/?order_by=popular&amp;page=0" rel="related" title="Literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Long Now Manual for Civilization">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Long%20Now%20Manual%20for%20Civilization/?order_by=popular&amp;page=0" rel="related" title="Long Now Manual for Civilization" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Mathematics">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Mathematics/?order_by=popular&amp;page=0" rel="related" title="Mathematics" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Meetkunde">
+ </category>
+ <category term="Open Library Staff Picks">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Open%20Library%20Staff%20Picks/?order_by=popular&amp;page=0" rel="related" title="Open Library Staff Picks" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Readers (Secondary)">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Readers%20%28Secondary%29/?order_by=popular&amp;page=0" rel="related" title="Readers (Secondary)" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Reading Level-Grade 11">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Reading%20Level-Grade%2011/?order_by=popular&amp;page=0" rel="related" title="Reading Level-Grade 11" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Reading Level-Grade 12">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Reading%20Level-Grade%2012/?order_by=popular&amp;page=0" rel="related" title="Reading Level-Grade 12" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="SAT (Educational test)">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.SAT%20%28Educational%20test%29/?order_by=popular&amp;page=0" rel="related" title="SAT (Educational test)" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Specimens">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Specimens/?order_by=popular&amp;page=0" rel="related" title="Specimens" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Spiritual life">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Spiritual%20life/?order_by=popular&amp;page=0" rel="related" title="Spiritual life" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="spirituality">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.spirituality/?order_by=popular&amp;page=0" rel="related" title="spirituality" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Study guides">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Study%20guides/?order_by=popular&amp;page=0" rel="related" title="Study guides" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Vocabulary tests">
+ </category>
+ <category term="Wit and Humor as Topic">
+ </category>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Feeding the City
+ </title>
+ <id>
+  https://unglue.it/api/id/work/117697/
+ </id>
+ <updated>
+  2013-09-23T15:03:17
+ </updated>
+ <link dcterms:rights="CC BY-ND" href="https://unglue.it/download_ebook/986/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/a1/5d/a15d0295bc279ede9f9164a3566f888d.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/58/37/5837ffd68d767a483491735a2c9232d5.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2013
+ </dcterms:issued>
+ <author>
+  <name>
+   Sara Roncaglia
+  </name>
+ </author>
+ <dcterms:publisher>
+  Open Book Publishers
+ </dcterms:publisher>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  Every day in Mumbai 5,000 dabbawalas (literally translated as "those who carry boxes") distribute a staggering 200,000 home-cooked lunchboxes to the city’s workers and students. Giving employment and status to thousands of largely illiterate villagers from Mumbai's hinterland, this co-operative has been in operation since the late nineteenth century. It provides one of the most efficient delivery networks in the world: only one lunch in six million goes astray.  The Harvard Business School has used this venture as a case-history of a cooperative since 2009.
+
+Translated from the original Italian edition, Sara Roncaglia’s ethnographic description of the Mumbaite system reveals that, in contrast with more sophisticated market cultures, the order of affections and food containers maintains its tenacious hierarchy of precedence, which is as much about ethics as it is about taste and aesthetics.
+
+deeply rooted in the nutritional bond between family and work, men and women, etiquette and bodily ritual, and community membership. 
+
+Uniquely born of Mumbai's mix of religions -- Hindu, Parsi, Christian, Jewish, Muslim -- as well as many languages and ethnic regions -- this cuisine is also the result of several cross-cultural marriages between Europeans and Indians.  The sheer simplicity of the idea—a service for transporting food prepared at home by the family to a customer’s place of work—underlies an entrepreneurial strategy based on the ability to exploit the interaction with Mumbai’s complex ethnic and social configuration.
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781909254039
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781909254022
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781909254046
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781909254008
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781909254015
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9782821854123
+ </dcterms:identifier>
+ <category term=" anthropology">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.%20anthropology/?order_by=popular&amp;page=0" rel="related" title=" anthropology" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="'gastrosemantics'">
+ </category>
+ <category term="Business &amp; Economics">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Business%20%26%20Economics/?order_by=popular&amp;page=0" rel="related" title="Business &amp; Economics" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Business &amp; Economics / Industries">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Business%20%26%20Economics%20/%20Industries/?order_by=popular&amp;page=0" rel="related" title="Business &amp; Economics / Industries" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Business &amp; Economics / Industries / Food Industry">
+ </category>
+ <category term="co-operative">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.co-operative/?order_by=popular&amp;page=0" rel="related" title="co-operative" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Cultural Studies">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Cultural%20Studies/?order_by=popular&amp;page=0" rel="related" title="Cultural Studies" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Dabbawala">
+ </category>
+ <category term="Dabbawalas">
+ </category>
+ <category term="Food &amp; society">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Food%20%26%20society/?order_by=popular&amp;page=0" rel="related" title="Food &amp; society" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="food culture">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.food%20culture/?order_by=popular&amp;page=0" rel="related" title="food culture" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="food distribution">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.food%20distribution/?order_by=popular&amp;page=0" rel="related" title="food distribution" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="food industry">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.food%20industry/?order_by=popular&amp;page=0" rel="related" title="food industry" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="gastrosemantics">
+ </category>
+ <category term="History">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.History/?order_by=popular&amp;page=0" rel="related" title="History" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="India">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.India/?order_by=popular&amp;page=0" rel="related" title="India" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Mumbai">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Mumbai/?order_by=popular&amp;page=0" rel="related" title="Mumbai" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Nonfiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Nonfiction/?order_by=popular&amp;page=0" rel="related" title="Nonfiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Religion">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Religion/?order_by=popular&amp;page=0" rel="related" title="Religion" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social conditions">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20conditions/?order_by=popular&amp;page=0" rel="related" title="Social conditions" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science/?order_by=popular&amp;page=0" rel="related" title="Social Science" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science / Anthropology">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science%20/%20Anthropology/?order_by=popular&amp;page=0" rel="related" title="Social Science / Anthropology" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Social Science / Anthropology / Cultural">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Social%20Science%20/%20Anthropology%20/%20Cultural/?order_by=popular&amp;page=0" rel="related" title="Social Science / Anthropology / Cultural" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Society &amp; culture: general">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Society%20%26%20culture%3A%20general/?order_by=popular&amp;page=0" rel="related" title="Society &amp; culture: general" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Society &amp; Social Sciences">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Society%20%26%20Social%20Sciences/?order_by=popular&amp;page=0" rel="related" title="Society &amp; Social Sciences" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="thema EDItEUR::J Society and Social Sciences::JB Society and culture: general::JBC Cultural and media studies::JBCC Cultural studies::JBCC4 Cultural studies: food and society">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.thema%20EDItEUR%3A%3AJ%20Society%20and%20Social%20Sciences%3A%3AJB%20Society%20and%20culture%3A%20general%3A%3AJBC%20Cultural%20and%20media%20studies%3A%3AJBCC%20Cultural%20studies%3A%3AJBCC4%20Cultural%20studies%3A%20food%20and%20society/?order_by=popular&amp;page=0" rel="related" title="thema EDItEUR::J Society and Social Sciences::JB Society and culture: general::JBC Cultural and media studies::JBCC Cultural studies::JBCC4 Cultural studies: food and society" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category label="Adult/Advanced Reader" scheme="http://schema.org/typicalAgeRange" term="18-">
+ </category>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  Little Brother
+ </title>
+ <id>
+  https://unglue.it/api/id/work/114455/
+ </id>
+ <updated>
+  2018-10-17T10:08:02
+ </updated>
+ <link dcterms:rights="None" href="https://unglue.it/download_ebook/136017/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" schema:version="0.1" type="application/epub+zip"/>
+ <link dcterms:rights="CC BY-NC-SA" href="https://unglue.it/download_ebook/2928/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/66/6f/666fb9d0433e34a83ae02c854438b322.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/b7/9b/b79b3d478db4b92a2c91d682731083b2.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2008-2015
+ </dcterms:issued>
+ <author>
+  <name>
+   Cory Doctorow
+  </name>
+ </author>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p&gt;&lt;em&gt;&lt;strong&gt;Little Brother&amp;nbsp;&lt;/strong&gt;&lt;/em&gt;is a novel by&amp;nbsp;Cory Doctorow, published by&amp;nbsp;Tor Books. It was released on April 29, 2008. The novel is about four&amp;nbsp;teenagers&amp;nbsp;in&amp;nbsp;San Francisco&amp;nbsp;who, in the aftermath of a&amp;nbsp;terrorist&amp;nbsp;attack on the&amp;nbsp;San Francisco&amp;ndash;Oakland Bay Bridge&amp;nbsp;and&amp;nbsp;BART&amp;nbsp;system, defend themselves against the&amp;nbsp;Department of Homeland Security&amp;#39;s attacks on the&amp;nbsp;Bill of Rights. The novel is available for free on the author&amp;#39;s website under a&amp;nbsp;Creative Commons license&amp;nbsp;(CC BY-NC-SA), keeping it accessible and&amp;nbsp;remixable&amp;nbsp;to all.&lt;/p&gt;
+
+&lt;p&gt;The book debuted at No. 9 on&amp;nbsp;&lt;em&gt;The New York Times&lt;/em&gt;&amp;nbsp;Best Seller list, children&amp;#39;s chapter book section, in May 2008.&amp;nbsp;As of July 2, it had spent a total of six weeks on the list, rising to the No. 8 spot.&amp;nbsp;&lt;em&gt;Little Brother&lt;/em&gt;&amp;nbsp;won the 2009&amp;nbsp;White Pine Award, the 2009&amp;nbsp;Prometheus Award.&amp;nbsp;and the 2009&amp;nbsp;John W. Campbell Memorial Award. It also was a finalist for the&amp;nbsp;Hugo Award for Best Novel.&amp;nbsp;&lt;em&gt;Little Brother&lt;/em&gt;&amp;nbsp;received the Sunburst Award in the young adult category.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;The New York Times&lt;/em&gt;&amp;nbsp;says,&amp;nbsp;&amp;quot;&amp;#39;Little Brother&amp;#39; isn&amp;#39;t shy about its intent to disseminate subversive ideas to a young audience.&amp;quot; The novel comes with two&amp;nbsp;afterword&amp;nbsp;essays by cryptographer and computer security specialist&amp;nbsp;Bruce Schneier, and hacker&amp;nbsp;Andrew &amp;quot;bunnie&amp;quot; Huang, and has a bibliography of techno-countercultural writings, from&amp;nbsp;Jack Kerouac&amp;#39;s &amp;quot;On the Road&amp;quot; to Schneier&amp;rsquo;s &amp;quot;Applied Cryptography&amp;quot;.&lt;/p&gt;
+
+&lt;p&gt;(from &lt;a href="https://en.wikipedia.org/wiki/Little_Brother_(Doctorow_novel)"&gt;Wikipedia&lt;/a&gt;)&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780765319852
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780765323118
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780007288427
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780307711540
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780007304721
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9783499257827
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9783839840030
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9789639828483
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9780739372876
+ </dcterms:identifier>
+ <category term="American literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.American%20literature/?order_by=popular&amp;page=0" rel="related" title="American literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Canadian literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Canadian%20literature/?order_by=popular&amp;page=0" rel="related" title="Canadian literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Civil disobedience">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Civil%20disobedience/?order_by=popular&amp;page=0" rel="related" title="Civil disobedience" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Civil rights">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Civil%20rights/?order_by=popular&amp;page=0" rel="related" title="Civil rights" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Civil rights -- Fiction">
+ </category>
+ <category term="Computer hackers">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Computer%20hackers/?order_by=popular&amp;page=0" rel="related" title="Computer hackers" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Computer hackers -- Fiction">
+ </category>
+ <category term="Countercult">
+ </category>
+ <category term="Counterculture">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Counterculture/?order_by=popular&amp;page=0" rel="related" title="Counterculture" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Counterculture -- Fiction">
+ </category>
+ <category term="English literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.English%20literature/?order_by=popular&amp;page=0" rel="related" title="English literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Fiction/?order_by=popular&amp;page=0" rel="related" title="Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="hackers">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.hackers/?order_by=popular&amp;page=0" rel="related" title="hackers" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Juvenile Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Juvenile%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Juvenile Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Juvenile literature">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Juvenile%20literature/?order_by=popular&amp;page=0" rel="related" title="Juvenile literature" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="PS">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.PS/?order_by=popular&amp;page=0" rel="related" title="PS" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="PZ">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.PZ/?order_by=popular&amp;page=0" rel="related" title="PZ" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="San Francisco (Calif.) -- Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.San%20Francisco%20%28Calif.%29%20--%20Fiction/?order_by=popular&amp;page=0" rel="related" title="San Francisco (Calif.) -- Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Science Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Science%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Science Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Terrorism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Terrorism/?order_by=popular&amp;page=0" rel="related" title="Terrorism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Terrorism -- Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Terrorism%20--%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Terrorism -- Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="United States">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.United%20States/?order_by=popular&amp;page=0" rel="related" title="United States" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="United States. Department of Homeland Security">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.United%20States.%20Department%20of%20Homeland%20Security/?order_by=popular&amp;page=0" rel="related" title="United States. Department of Homeland Security" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="United States. Dept. of Homeland and Security">
+ </category>
+ <category term="United States. Dept. of Homeland Security">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.United%20States.%20Dept.%20of%20Homeland%20Security/?order_by=popular&amp;page=0" rel="related" title="United States. Dept. of Homeland Security" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="United States. Dept. of Homeland Security -- Fiction">
+ </category>
+ <category term="Young Adult Fiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Young%20Adult%20Fiction/?order_by=popular&amp;page=0" rel="related" title="Young Adult Fiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry><entry>
+ <title>
+  The Digital Public Domain: Foundations for an Open Culture
+ </title>
+ <id>
+  https://unglue.it/api/id/work/136338/
+ </id>
+ <updated>
+  2014-09-25T10:50:29
+ </updated>
+ <link dcterms:rights="CC BY" href="https://unglue.it/download_ebook/2316/?feed=opds" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip"/>
+ <link href="https://files.unglue.it/cache/1a/45/1a45dde35139d527887d9035b8f9cb17.jpg" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg"/>
+ <link href="https://files.unglue.it/cache/4a/de/4ade17bf7ac6cb2cb0f86f31a0c72aa7.jpg" rel="http://opds-spec.org/image" type="image/jpeg"/>
+ <dcterms:issued>
+  2012-2014
+ </dcterms:issued>
+ <author>
+  <name>
+   Melanie Dulong De Rosnay (editor)
+  </name>
+ </author>
+ <dcterms:publisher>
+  Open Book Publishers
+ </dcterms:publisher>
+ <dcterms:language>
+  en
+ </dcterms:language>
+ <content type="html">
+  &lt;p&gt;&lt;em&gt;The Digital Public Domain: Foundations for an Open Culture&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;Melanie Dulong de Rosnay and Juan Carlos De Martin (eds.)&lt;/p&gt;
+
+&lt;p&gt;Digital technology has made culture more accessible than ever before. Texts, audio, pictures and video can easily be produced, disseminated, used and remixed using devices that are increasingly user-friendly and affordable. However, along with this technological democratization comes a paradoxical flipside: the norms regulating culture&amp;#39;s use - copyright and related rights - have become increasingly restrictive.&lt;/p&gt;
+
+&lt;p&gt;This book brings together essays by academics, librarians, entrepreneurs, activists and policy makers, who were all part of the EU-funded &lt;a href="http://www.communia-association.org/"&gt;Communia&lt;/a&gt; project. Together the authors argue that the Public Domain - that is, the informational works owned by all of us, be that literature, music, the output of scientific research, educational material or public sector information - is fundamental to a healthy society.&lt;/p&gt;
+
+&lt;p&gt;The essays range from more theoretical papers on the history of copyright and the Public Domain, to practical examples and case studies of recent projects that have engaged with the principles of Open Access and Creative Commons licensing. The book is essential reading for anyone interested in the current debate about copyright and the internet. It opens up discussion and offers practical solutions to the difficult question of the regulation of culture in the digital age.&lt;/p&gt;
+
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Open Book Publishers - Setting Knowledge Free&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;At Open Book Publishers, we believe that knowledge is for sharing. We are a non-profit, Open Access publisher, committed to making high-quality research freely available to readers around the world. As well as being published in ebook, paperback and hardback editions, all our books include a free online edition that can be read via our &lt;a href="http://www.openbookpublishers.com"&gt;website&lt;/a&gt;, downloaded, reused or embedded anywhere. These free online editions are currently being accessed by thousands of readers each month in over 140 countries around the world.&lt;/p&gt;
+
+&lt;p&gt;By downloading &lt;em&gt;The Digital Public Domain&lt;/em&gt; and making a contribution to Open Book Publishers, you are helping us to continue to make high-quality research free for anyone, anywhere to read.&lt;/p&gt;
+
+&lt;p&gt;Thank you for your support!&lt;/p&gt;
+ </content>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924454
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924461
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924478
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924751
+ </dcterms:identifier>
+ <dcterms:identifier xsi:type="dcterms:URI">
+  urn:ISBN:9781906924768
+ </dcterms:identifier>
+ <category term=" Literary Criticism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.%20Literary%20Criticism/?order_by=popular&amp;page=0" rel="related" title=" Literary Criticism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="communia">
+ </category>
+ <category term="Computer programming">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Computer%20programming/?order_by=popular&amp;page=0" rel="related" title="Computer programming" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Computers">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Computers/?order_by=popular&amp;page=0" rel="related" title="Computers" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Computers / Digital Media">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Computers%20/%20Digital%20Media/?order_by=popular&amp;page=0" rel="related" title="Computers / Digital Media" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Copyright">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Copyright/?order_by=popular&amp;page=0" rel="related" title="Copyright" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Copyright Law">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Copyright%20Law/?order_by=popular&amp;page=0" rel="related" title="Copyright Law" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Creative Commons">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Creative%20Commons/?order_by=popular&amp;page=0" rel="related" title="Creative Commons" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Cultural Studies">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Cultural%20Studies/?order_by=popular&amp;page=0" rel="related" title="Cultural Studies" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="digital age">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.digital%20age/?order_by=popular&amp;page=0" rel="related" title="digital age" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Digitization">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Digitization/?order_by=popular&amp;page=0" rel="related" title="Digitization" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Intellectual property">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Intellectual%20property/?order_by=popular&amp;page=0" rel="related" title="Intellectual property" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Intellectual property law">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Intellectual%20property%20law/?order_by=popular&amp;page=0" rel="related" title="Intellectual property law" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Internet regulation">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Internet%20regulation/?order_by=popular&amp;page=0" rel="related" title="Internet regulation" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Law">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Law/?order_by=popular&amp;page=0" rel="related" title="Law" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Law / Computer &amp; Internet">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Law%20/%20Computer%20%26%20Internet/?order_by=popular&amp;page=0" rel="related" title="Law / Computer &amp; Internet" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Law / Intellectual Property">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Law%20/%20Intellectual%20Property/?order_by=popular&amp;page=0" rel="related" title="Law / Intellectual Property" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Law / Intellectual Property / Copyright">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Law%20/%20Intellectual%20Property%20/%20Copyright/?order_by=popular&amp;page=0" rel="related" title="Law / Intellectual Property / Copyright" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Laws of Specific jurisdictions">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Laws%20of%20Specific%20jurisdictions/?order_by=popular&amp;page=0" rel="related" title="Laws of Specific jurisdictions" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="library">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.library/?order_by=popular&amp;page=0" rel="related" title="library" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="licensing">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.licensing/?order_by=popular&amp;page=0" rel="related" title="licensing" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Literary Criticism">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Literary%20Criticism/?order_by=popular&amp;page=0" rel="related" title="Literary Criticism" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Nonfiction">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Nonfiction/?order_by=popular&amp;page=0" rel="related" title="Nonfiction" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="open culture">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.open%20culture/?order_by=popular&amp;page=0" rel="related" title="open culture" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="Public domain">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.Public%20domain/?order_by=popular&amp;page=0" rel="related" title="Public domain" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="resource description framework">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.resource%20description%20framework/?order_by=popular&amp;page=0" rel="related" title="resource description framework" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="the commons">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.the%20commons/?order_by=popular&amp;page=0" rel="related" title="the commons" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category term="thema EDItEUR::L Law::LN Laws of specific jurisdictions and specific areas of law::LNR Intellectual property law::LNRC Copyright law">
+ </category>
+ <link href="https://unglue.it/api/opds/kw.thema%20EDItEUR%3A%3AL%20Law%3A%3ALN%20Laws%20of%20specific%20jurisdictions%20and%20specific%20areas%20of%20law%3A%3ALNR%20Intellectual%20property%20law%3A%3ALNRC%20Copyright%20law/?order_by=popular&amp;page=0" rel="related" title="thema EDItEUR::L Law::LN Laws of specific jurisdictions and specific areas of law::LNR Intellectual property law::LNRC Copyright law" type="application/atom+xml; profile=opds-catalog ;kind=acquisition; charset=utf-8"/>
+ <category label="Adult/Advanced Reader" scheme="http://schema.org/typicalAgeRange" term="18-">
+ </category>
+ <schema:Rating schema:ratingValue="5">
+ </schema:Rating>
+</entry></feed>

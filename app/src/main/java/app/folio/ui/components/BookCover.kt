@@ -15,7 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -28,10 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.folio.ui.theme.Folio
 import app.folio.ui.theme.SerifDisplay
-import androidx.compose.foundation.Image
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import coil3.compose.AsyncImage
 import coil3.compose.LocalPlatformContext
-import coil3.compose.SubcomposeAsyncImage
 import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
 import java.io.File
@@ -59,7 +61,21 @@ fun BookCover(
         modifier
             .aspectRatio(COVER_ASPECT)
             .shadow(elevation, shape, ambientColor = Folio.colors.coverShadow, spotColor = Folio.colors.coverShadow)
-            .clip(shape),
+            .clip(shape)
+            .drawWithCache {
+                // Spine: light catch then a soft crease, over the first few percent of the width.
+                // Built once per size, not on every frame.
+                val spine = Brush.horizontalGradient(
+                    0f to Color.White.copy(alpha = 0.18f),
+                    0.025f to Color.Black.copy(alpha = 0.10f),
+                    0.06f to Color.Transparent,
+                    endX = size.width,
+                )
+                onDrawWithContent {
+                    drawContent()
+                    drawRect(spine)
+                }
+            },
     ) {
         if (model == null) {
             GeneratedCover(title, author)
@@ -75,40 +91,23 @@ fun BookCover(
                     .placeholderMemoryCacheKey(key)
                     .build()
             }
-            SubcomposeAsyncImage(
-                model = request,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-                loading = { state ->
-                    val cached = state.painter
-                    if (cached != null) {
-                        Image(cached, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    } else {
-                        // A plain card, not the generated cover: that would flash a different-looking book first.
-                        Box(Modifier.fillMaxSize().background(Folio.colors.groupedBackground))
-                    }
-                },
-                error = { GeneratedCover(title, author) },
-            )
+            var failed by remember(model) { mutableStateOf(false) }
+            if (failed) {
+                GeneratedCover(title, author)
+            } else {
+                // AsyncImage, not SubcomposeAsyncImage: a second composition per cover makes long
+                // shelves and grids drop frames. While loading, a cached copy of this cover (any size)
+                // shows through placeholderMemoryCacheKey; failing that, a plain card shows, not the
+                // generated cover, which would flash a different-looking book first.
+                AsyncImage(
+                    model = request,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    onError = { failed = true },
+                    modifier = Modifier.fillMaxSize().background(Folio.colors.groupedBackground),
+                )
+            }
         }
-        // Spine: light catch then a soft crease, over the first few percent of the width.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .drawWithContent {
-                    drawContent()
-                    val w = size.width
-                    drawRect(
-                        Brush.horizontalGradient(
-                            0f to Color.White.copy(alpha = 0.18f),
-                            0.025f to Color.Black.copy(alpha = 0.10f),
-                            0.06f to Color.Transparent,
-                            endX = w,
-                        ),
-                    )
-                },
-        )
     }
 }
 

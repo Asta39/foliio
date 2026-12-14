@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="static/style.xsl"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-12-14T15:17:57Z</responseDate><request verb="GetRecord" identifier="oai:library.oapen.org:20.500.12657/60679" metadataPrefix="xoai">https://library.oapen.org/oai/request</request><GetRecord><record><header><identifier>oai:library.oapen.org:20.500.12657/60679</identifier><datestamp>2026-11-01T18:11:24Z</datestamp><setSpec>com_20.500.12657_5</setSpec><setSpec>col_20.500.12657_6</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+<element name="dc">
+<element name="contributor">
+<element name="editor">
+<element name="none">
+<field name="value">Brentjes, Sonja</field>
+<field name="authority">39a3c4d2-4f58-4076-84f7-5664d2f0c801</field>
+<field name="confidence">600</field>
+<field name="value">Barker, Peter</field>
+<field name="authority">c6aae4bf-acaa-4fa5-9936-7ec7dc07bf0e</field>
+<field name="value">Brentjes, Rana</field>
+<field name="authority">ec02481d-04a6-42a9-9065-5f55aa32888c</field>
+</element>
+</element>
+</element>
+<element name="date">
+<element name="accessioned">
+<element name="none">
+<field name="value">2023-01-16T13:37:21Z</field>
+</element>
+</element>
+<element name="available">
+<element name="none">
+<field name="value">2023-01-16T13:37:21Z</field>
+</element>
+</element>
+<element name="issued">
+<element name="none">
+<field name="value">2022</field>
+</element>
+</element>
+</element>
+<element name="identifier">
+<element name="uri">
+<element name="none">
+<field name="value">https://library.oapen.org/handle/20.500.12657/60679</field>
+</element>
+</element>
+</element>
+<element name="description">
+<element name="abstract">
+<element name="en_US">
+<field name="value">History of Science and Technology, Intellectual History, Medieval History, Religious History, Social and Cultural History, World/International History</field>
+</element>
+</element>
+</element>
+<element name="language">
+<element name="en_US">
+<field name="originalValue">English</field>
+<field name="value">eng</field>
+</element>
+</element>
+<element name="subject">
+<element name="classification">
+<element name="en_US">
+<field name="value">thema EDItEUR::N History and Archaeology::NH History::NHG Middle Eastern history</field>
+<field name="value">thema EDItEUR::P Mathematics and Science::PD Science: general issues::PDX History of science</field>
+<field name="value">thema EDItEUR::G Reference, Information and Interdisciplinary subjects::GT Interdisciplinary studies::GTM Regional / International studies</field>
+</element>
+</element>
+<element name="other">
+<element name="en_US">
+<field name="value">History of Science and Technology, Intellectual History, Medieval History, Religious History, Social and Cultural History, World/International History</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="en_US">
+<field name="value">Routledge Handbook on the Sciences in Islamicate Societies</field>
+</element>
+<element name="alternative">
+<element name="en_US">
+<field name="value">Practices from the 2nd/8th to the 13th/19th Centuries</field>
+</element>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">book</field>
+</element>
+</element>
+</element>
+<element name="oapen">
+<element name="identifier">
+<element name="doi">
+<element name="en_US">
+<field name="value">10.4324/9781315170718</field>
+</element>
+</element>
+</element>
+<element name="relation">
+<element name="isPublishedBy">
+<element name="en_US">
+<field name="value">7b3c7b10-5b1e-40b3-860e-c6dd5197f0bb</field>
+<field name="authority">7b3c7b10-5b1e-40b3-860e-c6dd5197f0bb</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="hasChapter">
+<element name="none">
+<field name="value">cbb27230-e300-48a2-b1fa-0b7d93928023</field>
+<field name="authority">cbb27230-e300-48a2-b1fa-0b7d93928023</field>
+<field name="confidence">600</field>
+</element>
+</element>
+<element name="isbn">
+<element name="en_US">
+<field name="value">9781138047594</field>
+<field name="value">9781032271620</field>
+<field name="value">9781315170718</field>
+</element>
+</element>
+</element>
+<element name="imprint">
+<element name="en_US">
+<field name="value">Routledge</field>
+</element>
+</element>
+<element name="review">
+<element name="comments">
+<element name="none">
+<field name="value">Taylor &amp; Francis open access titles are reviewed as a minimum at proposal stage by at least two external peer reviewers and an internal editor (additional reviews may be sought and additional content reviewed as required).</field>
+</element>
+</element>
+</element>
+</element>
+<element name="peerreview">
+<element name="anonymity">
+<element name="none">
+<field name="value">Single-anonymised</field>
+</element>
+</element>
+<element name="id">
+<element name="none">
+<field name="value">bc80075c-96cc-4740-a9f3-a234bc2598f1</field>
+</element>
+</element>
+<element name="open">
+<element name="review">
+<element name="none">
+<field name="value">No</field>
+</element>
+</element>
+</element>
+<element name="publish">
+<element name="responsibility">
+<element name="none">
+<field name="value">Publisher</field>
+</element>
+</element>
+</element>
+<element name="review">
+<element name="stage">
+<element name="none">
+<field name="value">Pre-publication</field>
+</element>
+</element>
+<element name="type">
+<element name="none">
+<field name="value">Proposal</field>
+</element>
+</element>
+</element>
+<element name="reviewer">
+<element name="type">
+<element name="none">
+<field name="value">Internal editor</field>
+<field name="value">External peer reviewer</field>
+</element>
+</element>
+</element>
+<element name="title">
+<element name="none">
+<field name="value">Proposal review</field>
+</element>
+</element>
+</element>
+<element name="bundles">
+<element name="bundle">
+<field name="name">THUMBNAIL</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">9781351692694.jpg</field>
+<field name="originalName">9781351692694.jpg</field>
+<field name="description"/>
+<field name="format">image/jpeg</field>
+<field name="size">35410</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/60679/1/9781351692694.jpg</field>
+<field name="checksum">b748e0b93baa49ba87d81bb40f27dc8f</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">1</field>
+<field name="dctitle">9781351692694.jpg</field>
+<field name="rightsuri">All rights reserved</field>
+<field name="rights">All rights reserved</field>
+</element>
+</element>
+</element>
+<element name="bundle">
+<field name="name">EXPORT</field>
+<element name="bitstreams">
+<element name="bitstream">
+<field name="name">71440ca3-8fe7-405f-8335-22e406cae9e1.marc.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">5782</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/60679/2/71440ca3-8fe7-405f-8335-22e406cae9e1.marc.xml</field>
+<field name="checksum">615c68fb1f081d026b91a8adaf865965</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">2</field>
+<field name="dctitle">71440ca3-8fe7-405f-8335-22e406cae9e1.marc.xml</field>
+</element>
+<element name="bitstream">
+<field name="name">71440ca3-8fe7-405f-8335-22e406cae9e1.onix_3.0.xml</field>
+<field name="format">application/octet-stream</field>
+<field name="size">6306</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/60679/3/71440ca3-8fe7-405f-8335-22e406cae9e1.onix_3.0.xml</field>
+<field name="checksum">18ceda98df1e9ac0c13edbccda6ce2ce</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">3</field>
+<field name="dctitle">71440ca3-8fe7-405f-8335-22e406cae9e1.onix_3.0.xml</field>
+</element>
+<element name="bitstream">
+<field name="name">71440ca3-8fe7-405f-8335-22e406cae9e1.ris</field>
+<field name="format">application/octet-stream</field>
+<field name="size">710</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/60679/4/71440ca3-8fe7-405f-8335-22e406cae9e1.ris</field>
+<field name="checksum">b8390e4904605d3ddcf64f0b17489193</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">4</field>
+<field name="dctitle">71440ca3-8fe7-405f-8335-22e406cae9e1.ris</field>
+</element>
+<element name="bitstream">
+<field name="name">71440ca3-8fe7-405f-8335-22e406cae9e1.tsv</field>
+<field name="format">application/octet-stream</field>
+<field name="size">387</field>
+<field name="url">https://library.oapen.org/bitstream/20.500.12657/60679/5/71440ca3-8fe7-405f-8335-22e406cae9e1.tsv</field>
+<field name="checksum">16065e64b40a44bfb051dfa333600258</field>
+<field name="checksumAlgorithm">MD5</field>
+<field name="sid">5</field>
+<field name="dctitle">71440ca3-8fe7-405f-8335-22e406cae9e1.tsv</field>
+</element>
+</element>
+</element>
+</element>
+<element name="others">
+<field name="uuid">71440ca3-8fe7-405f-8335-22e406cae9e1</field>
+<field name="handle">20.500.12657/60679</field>
+<field name="identifier">oai:library.oapen.org:20.500.12657/60679</field>
+<field name="lastModifyDate">2026-11-01 18:11:24.117</field>
+</element>
+<element name="repository">
+<field name="name">OAPEN Library</field>
+<field name="mail">info@oapen.org</field>
+</element>
+<element name="linkedItemsMetadata">
+<element name="oapen.relation.hasChapter">
+<field name="uuid">cbb27230-e300-48a2-b1fa-0b7d93928023</field>
+<field name="handle">20.500.12657/60680</field>
+<element name="dc.title">
+<field name="value">Chapter VI.1 Cross-communal scholarly interactions</field>
+</element>
+</element>
+<element name="oapen.relation.isPublishedBy">
+<field name="uuid">7b3c7b10-5b1e-40b3-860e-c6dd5197f0bb</field>
+<field name="handle">20.500.12657/22274</field>
+<element name="publisher.name">
+<field name="value">Taylor &amp; Francis</field>
+</element>
+</element>
+</element>
+<element name="fieldsWithParentData"/>
+</metadata></metadata></record></GetRecord></OAI-PMH>
