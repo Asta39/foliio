@@ -74,10 +74,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.folio.BuildConfig
+import app.folio.data.AppUpdates
+import app.folio.data.UpdateState
 import app.folio.goals.CoachingWorker
 import app.folio.goals.GoalNotifications
 import app.folio.goals.GoalSettings
@@ -93,6 +96,7 @@ import coil3.compose.AsyncImage
 import java.io.File
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -121,9 +125,14 @@ fun SettingsScreen(navigator: Navigator) {
     var notificationsAllowed by remember { mutableStateOf(GoalNotifications.allowed(context)) }
     /** Bumped on every return to this page, e.g. from choosing a voice. */
     var resumed by remember { mutableIntStateOf(0) }
+    val update by container.updates.state.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         notificationsAllowed = GoalNotifications.allowed(context)
         resumed++
+        // Back from Android's "install unknown apps" switch: carry on with the install if it's now on.
+        if (update is UpdateState.NeedsPermission && context.packageManager.canRequestPackageInstalls()) {
+            container.updates.install(context)
+        }
     }
 
     // The system photo picker: no permission needed, and Folio only ever sees the one photo chosen.
@@ -353,6 +362,58 @@ fun SettingsScreen(navigator: Navigator) {
             }
         }
         Footnote("Recommendations and goals are worked out on this phone from your reading. Nothing is sent anywhere.")
+
+        SectionTitle("Updates")
+        Group {
+            ValueRow("Version", BuildConfig.VERSION_NAME)
+            Divider()
+            when (val u = update) {
+                UpdateState.Checking -> ActionRow("Checking…", color = Folio.colors.accent, enabled = false) {}
+                is UpdateState.Available -> ActionRow(
+                    "Download Folio ${u.release.version}" +
+                        (if (u.release.apkSize > 0) " (${Formatter.formatShortFileSize(context, u.release.apkSize)})" else ""),
+                    color = Folio.colors.accent,
+                ) { container.updates.download(u.release) }
+                is UpdateState.Downloading -> ActionRow(
+                    if (u.progress > 0f) "Downloading… ${(u.progress * 100).roundToInt()}%" else "Downloading…",
+                    color = Folio.colors.accent,
+                    enabled = false,
+                ) {}
+                is UpdateState.Ready -> ActionRow("Install Folio ${u.release.version}", color = Folio.colors.accent) { container.updates.install(context) }
+                is UpdateState.NeedsPermission -> ActionRow("Install Folio ${u.release.version}", color = Folio.colors.accent) { container.updates.install(context) }
+                is UpdateState.Failed -> if (u.release != null && !u.message.startsWith("This update is signed")) {
+                    ActionRow("Try Again", color = Folio.colors.accent) { container.updates.download(u.release) }
+                } else {
+                    ActionRow("Check for Updates", color = Folio.colors.accent) { container.updates.check() }
+                }
+                UpdateState.Idle, UpdateState.UpToDate -> ActionRow("Check for Updates", color = Folio.colors.accent) { container.updates.check() }
+            }
+            val page = when (val u = update) {
+                is UpdateState.Available -> u.release.pageUrl
+                is UpdateState.Failed -> u.release?.pageUrl
+                else -> null
+            }
+            if (!page.isNullOrBlank()) {
+                Divider()
+                ActionRow("Open Release Page", color = Folio.colors.accent) {
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, page.toUri())) }
+                }
+            }
+        }
+        Footnote(
+            when (val u = update) {
+                UpdateState.Idle, UpdateState.Checking ->
+                    "Folio looks for a newer version on GitHub only when you tap Check for Updates. Updates install over this copy " +
+                        "and keep your books, places, highlights and settings."
+                UpdateState.UpToDate -> "Folio ${BuildConfig.VERSION_NAME} is the newest version."
+                is UpdateState.Available -> AppUpdates.plainNotes(u.release.notes).ifBlank { "Folio ${u.release.version} is available." }
+                is UpdateState.Downloading -> "You can leave this page; the download carries on."
+                is UpdateState.Ready -> "Android asks you to confirm. Your books, places, highlights and settings stay."
+                is UpdateState.NeedsPermission ->
+                    "Android needs your OK for Folio to install updates. Turn on Allow from this source, then come back here."
+                is UpdateState.Failed -> u.message
+            },
+        )
 
         SectionTitle("Reset")
         Group {

@@ -62,7 +62,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell cmd package compile -f -m speed-profile app.folio
 ```
 
-The last line compiles the app with its baseline profile straight away, as Google Play does at install; otherwise Android does it in the background some time later. Release builds are signed with the debug key unless `keystore.properties` exists (see below), so they install over a debug build and keep its data.
+The last line compiles the app with its baseline profile straight away, as Google Play does at install; otherwise Android does it in the background some time later. Release builds are signed with the release key when `keystore.properties` exists (see below), and Android won't let a build signed with one key update an app signed with another. To try a release build on a phone that has a debug-signed Folio, without wiping its library, sign it with the debug key: `./gradlew :app:assembleRelease -PdebugSigned`.
 
 What keeps scrolling smooth:
 * **R8** shrinks and optimises release builds (`isMinifyEnabled`, `isShrinkResources`).
@@ -76,7 +76,14 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
 
 ## Before the first release
 
-1. **Signing key.** Create an upload keystore and a `keystore.properties` file in the project folder with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Both are ignored by git. Release builds use it when it's there.
+1. **Signing key.** Folio ships to open-source stores such as Orion Store, not Google Play, so the release key signs the APK people install: every update must be signed with it, and losing it means people have to uninstall to update. The key is `~/keystores/folio-release.jks` (alias `folio`, RSA 4096, valid 30 years); its password is in `~/keystores/folio-release-PASSWORD.txt`. Back both up somewhere other than this Mac. `keystore.properties` in the project folder points Gradle at it:
+   ```properties
+   storeFile=/Users/ianlove/keystores/folio-release.jks
+   storePassword=…
+   keyAlias=folio
+   keyPassword=…
+   ```
+   Both files are ignored by git. Without `keystore.properties`, release builds fall back to the debug key. Check a build's signer with `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
 2. **Package name.** The app is called Folio. Its applicationId is `app.folio`; Google Play needs it to be unique, so change it in `app/build.gradle.kts` if it's taken.
 3. **Contact address.** Set `CONTACT_URL` in `app/build.gradle.kts`. Project Gutenberg asks apps to identify themselves in the User-Agent.
 4. **Catalog URL.** `CATALOG_URL` points at this repository's `catalog-latest` release. Push to GitHub and run the *Weekly catalog* workflow once so that release exists; until then the app keeps the catalog bundled with it.
@@ -87,6 +94,12 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
    That downloads Gutenberg's offline catalog (about 6 MB) and RDF archive (about 127 MB), and pages through the LibriVox API (about 10 minutes). An app update replaces the phone's copy only when the bundled one is newer.
 6. **Fonts.** Apple's SF Pro and New York are licensed for Apple platforms only. Add open-licensed fonts to `res/font` and point `ui/theme/Type.kt` at them (suggested: Inter for UI, Source Serif 4 for headings, Literata for reading; all SIL OFL).
 7. **App icon.** The artwork is in `design/icon/` (generated in Magnific; 1024 px for stores, 512 px for Google Play). The launcher icon is the artwork as the adaptive icon's background layer; the old outline drawing stays as the monochrome layer for Android 13's themed icons. Use the 512 px PNG as the Play Store icon.
+8. **Publishing a version.** Settings → Updates and stores such as Orion Store read this repository's GitHub releases. For each version:
+   * Raise `versionCode` and `versionName` in `app/build.gradle.kts`. Android only installs an update with a higher `versionCode`.
+   * Build with the release key (`./gradlew :app:assembleRelease`) and check the signer.
+   * Create a release tagged `v` + `versionName` (for example `v0.2.0`), mark it Latest, write the notes people will see in Settings, and attach the APK.
+   
+   Folio offers only releases tagged like a version with an APK attached. It skips drafts, pre-releases and the `catalog-latest` snapshot. That snapshot is currently GitHub's "Latest" release because it's the only one; the first app release should take that over.
 
 ## Content rules
 
@@ -107,6 +120,7 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
 ## Reading and listening features
 
 * **Highlights and notes.** Select text and pick Highlight, Note, Copy or Share. Five colours. Tap a highlight to change its colour, add a note, copy, share or delete it. In PDFs, press and hold a word to select it, then drag the blue handles (selections snap to whole words); this uses the system's PDF text layer, so it needs Android 15 or later.
+* **Updates.** Settings → Updates shows the version and checks this repository's GitHub releases when tapped (never on its own). A newer version downloads, Folio checks it's Folio, newer, and signed with the same key, then hands it to Android's installer, which updates in place and keeps the library. Android asks once to allow Folio to install apps (`AppUpdates.kt`).
 * **Export highlights.** The Highlights tab's Export menu offers Share…, Save as File… and Copy All. The export is Markdown: the book's title and author, then highlights in reading order under chapter (or page) headings, with notes and dates (`HighlightExport.kt`).
 * **Bookmarks** (EPUB and PDF). The bookmark button in the reader's top bar marks the page you're on; a ribbon shows on bookmarked pages while the controls are hidden.
 * **Contents sheet** has tabs: Contents, Bookmarks and Highlights (EPUB) or Contents, Pages, Bookmarks and Highlights (PDF).

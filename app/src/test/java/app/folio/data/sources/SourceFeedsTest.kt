@@ -120,4 +120,31 @@ class SourceFeedsTest {
         assertEquals(book, OnlineBook.fromJson(book.toJson()))
         assertNull(OnlineBook.fromJson("{\"source\":\"nowhere\",\"webUrl\":\"x\",\"title\":\"t\"}"))
     }
+
+    private val page = "https://standardebooks.org/ebooks/ann-radcliffe/the-italian/downloads/ann-radcliffe_the-italian.epub?source=feed"
+
+    @Test fun followsTheDownloadPagesRefreshOnTheSameSite() {
+        val html = """<head><meta charset="utf-8"/><meta http-equiv="refresh" content="0; url=/ebooks/ann-radcliffe/the-italian/downloads/ann-radcliffe_the-italian.epub?download-token=123.abc&amp;x=1" /></head>"""
+        assertEquals(
+            "https://standardebooks.org/ebooks/ann-radcliffe/the-italian/downloads/ann-radcliffe_the-italian.epub?download-token=123.abc&x=1",
+            SourceFeeds.forwardedDownload(html, page),
+        )
+    }
+
+    @Test fun ignoresAForwardToAnotherSite() {
+        val html = """<meta http-equiv='Refresh' content='0;URL=https://example.com/book.epub'>"""
+        assertNull(SourceFeeds.forwardedDownload(html, page))
+    }
+
+    @Test fun noRefreshMeansNoForward() {
+        assertNull(SourceFeeds.forwardedDownload("<html><body>Not found</body></html>", page))
+    }
+
+    @Test fun descriptionsDecodeCharacterReferences() {
+        assertEquals("San Francisco\u2013Oakland Bay", SourceFeeds.plainText("San Francisco&ndash;Oakland Bay"))
+        assertEquals("San Francisco\u2013Oakland", SourceFeeds.plainText("San Francisco&amp;ndash;Oakland"))
+        assertEquals("Tom & Jerry \u2014 \u201Cyes\u201D \u00E9 \u2019", SourceFeeds.plainText("<p>Tom &amp; Jerry &#8212; &ldquo;yes&rdquo; &#xE9; &rsquo;</p>"))
+        assertEquals("AT&T", SourceFeeds.plainText("AT&amp;T"))
+        assertEquals("&unknown; stays", SourceFeeds.plainText("&unknown; stays"))
+    }
 }

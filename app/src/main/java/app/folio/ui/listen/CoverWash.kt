@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.scale
 import app.folio.ui.theme.Folio
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
@@ -58,7 +59,7 @@ fun CoverWash(coverUrl: String?, textTop: Dp, modifier: Modifier = Modifier) {
                     .build()
                 val result = SingletonImageLoader.get(context).execute(request) as? SuccessResult ?: return@runCatching null
                 withContext(Dispatchers.Default) {
-                    val small = Bitmap.createScaledBitmap(result.image.toBitmap(), WASH_W, WASH_H, true)
+                    val small = result.image.toBitmap().scale(WASH_W, WASH_H)
                     val pixels = IntArray(WASH_W * WASH_H).also { small.getPixels(it, 0, WASH_W, 0, 0, WASH_W, WASH_H) }
                     saturate(pixels, SATURATION)
                     val out = Bitmap.createBitmap(pixels, WASH_W, WASH_H, Bitmap.Config.ARGB_8888)

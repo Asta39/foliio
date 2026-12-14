@@ -8,6 +8,7 @@ import app.folio.data.Http
 import app.folio.data.catalog.gutenbergEpubUrl
 import app.folio.data.catalog.CatalogBook
 import app.folio.data.sources.OnlineBook
+import app.folio.data.sources.SourceFeeds
 import app.folio.data.user.EventType
 import app.folio.data.user.LibraryBook
 import app.folio.data.user.ReadingEvent
@@ -145,6 +146,12 @@ class BookRepository(
         }
     }
 
+    /** An EPUB is a ZIP archive, which starts with "PK". */
+    private suspend fun isZip(file: File): Boolean = withContext(Dispatchers.IO) {
+        val head = ByteArray(2)
+        file.inputStream().use { it.read(head) } == 2 && head[0] == 'P'.code.toByte() && head[1] == 'K'.code.toByte()
+    }
+
     private suspend fun isPdf(file: File): Boolean = withContext(Dispatchers.IO) {
         // A PDF starts with "%PDF-", allowed anywhere in the first 1 KB.
         val head = ByteArray(1024)
@@ -219,6 +226,15 @@ class BookRepository(
         val part = File(booksDir, "$name.download")
         try {
             Http.download(url, part, onProgress)
+            // Some libraries answer with a "your download has started" page that forwards to the
+            // file, as a browser would follow. Follow it once, on the same site only.
+            if (!isZip(part) && !isPdf(part)) {
+                val page = withContext(Dispatchers.IO) { part.takeIf { it.length() < 2_000_000 }?.readText() }.orEmpty()
+                val next = SourceFeeds.forwardedDownload(page, url)
+                    ?: throw IllegalArgumentException("${book.source.label} sent a web page instead of the book. Try again later, or open it on ${book.source.label}.")
+                Http.download(next, part, onProgress)
+                require(isZip(part) || isPdf(part)) { "${book.source.label} sent a web page instead of the book. Try again later, or open it on ${book.source.label}." }
+            }
             if (isPdf(part)) {
                 val file = File(booksDir, "$name.pdf").also { part.renameTo(it) }
                 addPdf(file, name, book.title, book.author, source = book.source.id, sourceUrl = url)

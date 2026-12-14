@@ -5,15 +5,15 @@
  *
  * Readium 3.4 applies the font size as `zoom` on the body and divides the line length by it,
  * expecting the zoom to multiply it back. Current WebViews don't zoom an element's own
- * max-width, so in Scroll mode text came out narrower by the font size: about 70% of the screen
- * on phones where Folio enlarges book text, with wide empty sides. This multiplies it back, so
- * the side margins are the ones the reader's Margins setting asks for.
+ * max-width, so text came out narrower by the font size, in Scroll and Paged mode alike: about
+ * 70% of the screen on phones where Folio enlarges book text, with wide empty sides. This
+ * multiplies it back, so the side margins are the ones the reader's Margins setting asks for.
  *
  * Needs CSS typed arithmetic (WebView 140+). Older WebViews skip the block and keep Readium's
  * narrower lines.
  */
 @supports (width: calc(1px * (2% / 1%))) {
-  :root[style*="readium-scroll-on"][style*="--USER__fontSize"][style*="--USER__lineLength"] body {
+  :root[style*="--USER__fontSize"][style*="--USER__lineLength"] body {
     max-width: calc(var(--USER__lineLength) * (var(--USER__fontSize) / 1%) / 100) !important;
   }
 }

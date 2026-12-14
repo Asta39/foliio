@@ -28,6 +28,12 @@ android {
             "CATALOG_URL",
             "\"https://github.com/Asta39/foliio/releases/download/catalog-latest/catalog.sqlite.gz\"",
         )
+        // Settings → Updates looks here for a newer Folio: releases tagged vX.Y.Z with an APK.
+        buildConfigField(
+            "String",
+            "RELEASES_URL",
+            "\"https://api.github.com/repos/Asta39/foliio/releases?per_page=30\"",
+        )
         // Project Gutenberg requires apps to send a contact address in their User-Agent.
         // Set this to the project's website or support address before release.
         buildConfigField("String", "CONTACT_URL", "\"\"")
@@ -71,7 +77,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // -PdebugSigned keeps a test build on the debug key, so it can update a copy installed
+            // from Android Studio without wiping its data (Android won't swap signing keys).
+            signingConfig = signingConfigs.findByName("release")
+                ?.takeUnless { project.hasProperty("debugSigned") }
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

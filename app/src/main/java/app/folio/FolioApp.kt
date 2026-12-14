@@ -1,29 +1,28 @@
 package app.folio
 
-import app.folio.data.sources.OnlineSources
-import androidx.core.content.edit
 import android.app.Activity
-import android.os.Bundle
-import app.folio.data.user.EventType
-import app.folio.data.user.ReadingEvent
-import app.folio.goals.CoachingWorker
-import app.folio.goals.Goals
-import app.folio.reader.ReaderOptions
-import app.folio.settings.AppSettings
-import androidx.work.ExistingWorkPolicy
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import android.app.Application
+import android.os.Bundle
+import androidx.core.content.edit
+import androidx.work.ExistingWorkPolicy
 import app.folio.audio.AudioDownloads
 import app.folio.audio.AudioPlayer
+import app.folio.data.AppUpdates
 import app.folio.data.Http
 import app.folio.data.books.BookRepository
+import app.folio.data.books.LibraryRestoreWorker
 import app.folio.data.books.ReadiumServices
 import app.folio.data.catalog.CatalogStore
 import app.folio.data.catalog.CatalogUpdateWorker
+import app.folio.data.sources.OnlineSources
+import app.folio.data.user.EventType
+import app.folio.data.user.ReadingEvent
 import app.folio.data.user.UserDatabase
+import app.folio.goals.CoachingWorker
+import app.folio.goals.Goals
+import app.folio.reader.ReaderOptions
 import app.folio.recommend.HomeFeed
+import app.folio.settings.AppSettings
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
@@ -31,7 +30,9 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import app.folio.data.books.LibraryRestoreWorker
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import okhttp3.OkHttpClient
 
@@ -88,6 +89,8 @@ class AppContainer(app: Application) {
     val audioCacheDir = java.io.File(app.filesDir, "audio")
     /** Appearance, the Home banner and downloads. */
     val settings = AppSettings(app)
+    /** Settings → Updates: checks GitHub for a newer Folio and hands it to Android's installer. */
+    val updates = AppUpdates(app, appScope)
 
     /** Started activities; while any is, Folio is on screen. */
     private var started = 0
