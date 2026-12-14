@@ -161,9 +161,35 @@ object SourceFeeds {
 
     /** Text with its HTML tags and entities taken out. */
     internal fun plainText(html: String): String =
-        html.replace(Regex("<[^>]+>"), " ")
-            .replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'")
+        decodeEntities(html.replace(Regex("<[^>]+>"), " "))
+            .replace('\u00A0', ' ')
             .replace(Regex("\\s+"), " ").trim()
+
+    private val NAMED_ENTITIES = mapOf(
+        "nbsp" to "\u00A0", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'",
+        "ndash" to "\u2013", "mdash" to "\u2014", "hellip" to "\u2026",
+        "lsquo" to "\u2018", "rsquo" to "\u2019", "ldquo" to "\u201C", "rdquo" to "\u201D",
+        "laquo" to "\u00AB", "raquo" to "\u00BB", "copy" to "\u00A9", "eacute" to "\u00E9",
+    )
+
+    /**
+     * HTML character references in a description: named ones feeds use, and numeric ones. Feeds
+     * sometimes escape twice (Unglue.it's "&amp;ndash;"), so "&amp;" goes last, once.
+     */
+    internal fun decodeEntities(text: String): String =
+        text.replace(Regex("""&(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);""")) { m ->
+            val name = m.groupValues[1]
+            when {
+                name.startsWith("#x") || name.startsWith("#X") -> name.drop(2).toIntOrNull(16)?.let { String(Character.toChars(it)) }
+                name.startsWith("#") -> name.drop(1).toIntOrNull()?.let { String(Character.toChars(it)) }
+                name == "amp" -> "&amp;"
+                else -> NAMED_ENTITIES[name]
+            } ?: m.value
+        }.let { once ->
+            // A second pass for "&amp;ndash;": after the first, "&amp;" is still "&amp;".
+            once.replace(Regex("""&amp;(#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z]+);""")) { m -> decodeEntities("&" + m.groupValues[1] + ";").let { if (it == "&amp;") "&" else it } }
+                .replace("&amp;", "&")
+        }
 
     /** A field of Wikisource's {{header}} template, e.g. "author". */
     internal fun headerField(wikitext: String, name: String): String? =
@@ -202,6 +228,22 @@ object SourceFeeds {
     }
 
     private fun Element.text(tag: String): String? = children(tag).firstOrNull()?.textContent?.replace(Regex("\\s+"), " ")?.trim()?.ifBlank { null }
+
+    /**
+     * Where a "your download has started" page sends the browser, if [html] is one: the target of
+     * its `<meta http-equiv="refresh">`, resolved against [pageUrl]. Standard Ebooks answers a file
+     * link with such a page (a thank-you and a donation appeal) and hands out the file from there.
+     * Only a link on the same site counts, so a page can't send Folio somewhere else.
+     */
+    fun forwardedDownload(html: String, pageUrl: String): String? {
+        val tag = Regex("""<meta\b[^>]*http-equiv\s*=\s*["']?refresh["']?[^>]*>""", RegexOption.IGNORE_CASE).find(html)?.value ?: return null
+        val content = Regex("""content\s*=\s*(["'])(.*?)\1""", RegexOption.IGNORE_CASE).find(tag)?.groupValues?.get(2) ?: return null
+        val target = Regex("""url\s*=\s*['"]?([^'"\s]+)""", RegexOption.IGNORE_CASE).find(content)?.groupValues?.get(1)
+            ?.replace("&amp;", "&") ?: return null
+        val base = runCatching { java.net.URI(pageUrl) }.getOrNull() ?: return null
+        val resolved = runCatching { base.resolve(target) }.getOrNull() ?: return null
+        return resolved.toString().takeIf { resolved.scheme == "https" && resolved.host.equals(base.host, ignoreCase = true) }
+    }
 
     private fun authors(entry: Element): String =
         entry.children("author").mapNotNull { it.text("name") }.joinToString(", ")

@@ -305,7 +305,7 @@ fun OnlineBookScreen(json: String, navigator: Navigator) {
                     val canGet = book.fileUrl != null
                     val label = when {
                         resolving -> "Checking…"
-                        progress != null -> if (progress!! > 0f) "Downloading ${(progress!! * 100).roundToInt()}%" else "Preparing…"
+                        progress != null -> if (progress!! > 0f) "Downloading ${(progress!! * 100).roundToInt()}%" else "Downloading…"
                         owned != null && owned!!.progression > 0 -> "Continue"
                         owned != null -> "Read"
                         canGet -> "Get"
