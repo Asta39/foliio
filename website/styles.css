@@ -1,0 +1,359 @@
+/* Folio website. Tokens and decisions: DECISIONS.md */
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --canvas: #ffffff;
+  --canvas-alt: #f5f5f7;
+  --tile: #ffffff;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --rule: #d2d2d7;
+  --accent: #b0451a;          /* links, numbers, focus: 5.7:1 on white, 5.2:1 on grey */
+  --accent-fill: #a8411a;     /* button fill: white text 6.1:1 */
+  --on-accent: #ffffff;
+
+  --sans: "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --body: 1.0625rem;                                     /* 17px */
+  --hero: clamp(3rem, 1.6rem + 5.6vw, 5.5rem);
+  --headline: clamp(2.2rem, 1.4rem + 3.2vw, 3.75rem);
+  --title: clamp(1.3rem, 1.1rem + .8vw, 1.6rem);
+
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --max: 1200px;
+  --section: clamp(5rem, 3rem + 8vw, 10rem);
+  --radius: 4px;
+  --tile-radius: 24px;
+  --header-h: 4.5rem;              /* the pill's height plus its gap from the top */
+}
+
+/* Night chapters (the page itself is light only, whatever the system setting) */
+:root { color-scheme: light; }
+.night, .night-run {
+  color-scheme: dark;
+  --canvas: #000000;
+  --canvas-alt: #161617;
+  --tile: #161617;
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --rule: #333336;
+  --accent: #f0834e;
+  --accent-fill: #f0834e;
+  --on-accent: #000000;
+}
+@media (prefers-contrast: more) {
+  :root, .night { --text-2: var(--text); --rule: currentColor; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);   /* anchors and focus clear the header (WCAG 2.4.11) */
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--body);
+  line-height: 1.5;
+  letter-spacing: -.011em;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+b { font-weight: 600; }
+
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.narrow { max-width: calc(46rem + 2 * var(--gutter)); }
+.center { text-align: center; margin-inline: auto; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--text); color: var(--canvas); padding: .6rem 1rem;
+  font-weight: 600; border-radius: var(--radius);
+}
+.skip:focus { top: 1rem; }
+
+/* Cut-out phones: transparent PNG/WebP with their own baked shadow */
+.phone { width: 100%; height: auto; }
+
+/* ---------- Header: a floating pill, centred, with the icon and the one action ---------- */
+.site-header {
+  position: fixed; top: .75rem; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: center; pointer-events: none;
+}
+.pill {
+  pointer-events: auto; display: flex; align-items: center; gap: .5rem;
+  padding: .3rem .3rem .3rem .35rem; border-radius: 999px;
+  background: rgb(255 255 255 / .72);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px);
+  border: 1px solid rgb(0 0 0 / .08);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 10px 30px -12px rgb(0 0 0 / .3);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pill { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.pill-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.pill-logo img { width: 36px; height: 36px; border-radius: 9px; }
+.pill-logo:focus-visible { outline-offset: 0; border-radius: 50%; }
+.pill .pill-button { min-height: 44px; padding: .5rem 1.15rem; border-radius: 999px; font-size: .9375rem; }
+
+/* ---------- Buttons: square corners, full verbs ---------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .75rem 1.5rem;
+  background: var(--accent-fill); color: var(--on-accent);
+  font: 600 1rem/1.2 var(--sans); letter-spacing: -.005em;
+  border-radius: var(--radius); text-decoration: none;
+}
+.button:hover { filter: brightness(1.1); text-decoration: none; }
+.button-small { min-height: 36px; padding: .45rem .95rem; font-size: .875rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2rem; }
+.actions.center { justify-content: center; }
+
+/* ---------- Type roles ---------- */
+.chapter h2, .questions h2 {
+  font-size: var(--headline); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin-bottom: 1.25rem;
+}
+.intro { font-size: var(--title); line-height: 1.4; letter-spacing: -.018em; color: var(--text-2); max-width: 40rem; font-weight: 450; }
+.intro b { color: var(--text); }
+.center .intro { margin-inline: auto; }
+h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-bottom: .9rem; }
+
+.proof { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin: 1.5rem 0; }
+.proof-n { font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.4rem); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.proof-t { font-size: .9375rem; color: var(--text-2); }
+.details { list-style: none; margin: 0; padding: 0; font-size: .9375rem; line-height: 1.5; color: var(--text-2); display: grid; gap: .7rem; }
+.details b { color: var(--text); }
+
+.fn-ref { font-size: .62em; vertical-align: super; line-height: 0; text-decoration: none; padding: 0 .12em; }
+
+/* ---------- Hero: the line, then one shelf of real books with the phone among them ---------- */
+.hero { padding: calc(var(--header-h) + clamp(1.5rem, 3vw, 2.5rem)) 0 clamp(3.5rem, 7vw, 6rem); overflow: clip; }
+.hero-head { text-align: center; }
+.hero h1 { font-size: clamp(3.4rem, 1.4rem + 7vw, 6.5rem); line-height: .93; letter-spacing: -.055em; font-weight: 750; }
+.lede { font-size: var(--title); line-height: 1.4; letter-spacing: -.02em; margin: 1.25rem auto 0; max-width: 44ch; color: var(--text-2); }
+.lede .fn-ref { color: var(--accent); }
+.hero .actions { margin-top: 1.5rem; }
+.news { font-size: .9375rem; color: var(--text-2); margin: .75rem 0 0; text-wrap: balance; }
+
+.shelf {
+  --bh: clamp(9.5rem, 5rem + 12vw, 17rem);      /* tallest book */
+  --ph: calc(var(--bh) * 1.32);                     /* the phone stands a head taller */
+  position: relative; margin-top: clamp(1.75rem, 3vw, 2.25rem);
+  display: flex; justify-content: center; overflow: hidden;
+  padding-top: .25rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+/* the ledge the books stand on */
+.shelf::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .7rem;
+  background: linear-gradient(#ececf0, #dedee3);
+  box-shadow: 0 1px 0 #d2d2d7, 0 18px 30px -16px rgb(0 0 0 / .28);
+}
+.shelf-row {
+  list-style: none; margin: 0; padding: 0 0 .7rem; display: flex; align-items: flex-end;
+  gap: clamp(.2rem, .4vw, .4rem); flex: none;
+}
+.book { position: relative; height: calc(var(--bh) * var(--s, 1)); aspect-ratio: 240 / 361; flex: none; }
+.book img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: 0 1px 1px rgb(0 0 0 / .12), 0 8px 18px -8px rgb(0 0 0 / .4); }
+/* a cloth spine catching the light: shade at the hinge, a faint highlight just after it */
+.book::after {
+  content: ""; position: absolute; inset: 0; border-radius: 2px 5px 5px 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / .32), rgb(255 255 255 / .16) 3.5%, rgb(0 0 0 / .06) 7%, transparent 12%, transparent 94%, rgb(0 0 0 / .1));
+}
+.shelf-phone { flex: none; margin: 0 clamp(.6rem, 1.6vw, 1.5rem); }
+.shelf-phone img {
+  height: var(--ph); width: auto; max-width: none;
+  margin: 0 calc(var(--ph) * -.027) calc(var(--ph) * -.04);   /* the image's transparent edge and baked shadow */
+}
+
+
+
+/* ---------- Chapters ---------- */
+.chapter { padding: var(--section) 0; background: var(--canvas); color: var(--text); }
+.chapter.alt { background: var(--canvas-alt); }
+.chapter-head { max-width: calc(52rem + 2 * var(--gutter)); margin-left: 0; }
+.chapter-head.center { margin-inline: auto; }
+@media (min-width: 75rem) { .chapter-head:not(.center) { margin-left: calc((100vw - var(--max)) / 2); } }
+
+/* Library: a wall of covers, two phones standing in front of it */
+.wall-stage { position: relative; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.wall { overflow-x: auto; scrollbar-width: none; padding: 1rem 0 2rem; }
+.wall::-webkit-scrollbar { display: none; }
+.wall:focus-visible { outline-offset: -3px; }
+.wall ul {
+  list-style: none; margin: 0 auto; padding: 0 var(--gutter);
+  display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: clamp(6.5rem, 10vw, 9.5rem);
+  gap: clamp(.75rem, 1.4vw, 1.25rem); width: max-content;
+}
+.wall li:nth-child(4n+2), .wall li:nth-child(4n+3) { transform: translateY(18%); }
+.wall img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px 6px 6px 3px; background: var(--rule); box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 10px 24px -10px rgb(0 0 0 / .35); }
+.wall-phones {
+  position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-end;
+  gap: 0; margin: -18% auto 0; max-width: 36rem; padding: 0 var(--gutter); pointer-events: none;
+}
+.wall-phones .phone:first-child { width: 47%; margin-right: -6%; margin-bottom: 3%; }
+.wall-phones .phone:last-child { width: 50%; }
+@media (min-width: 60rem) { .wall-phones { margin-top: -21rem; max-width: 40rem; } }
+.facts-row { display: grid; gap: 1.5rem 3rem; margin-top: clamp(2.5rem, 5vw, 4rem); align-items: start; }
+@media (min-width: 48rem) { .facts-row { grid-template-columns: auto 1fr; } .facts-row .proof { margin: 0; } .facts-row .details { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+
+/* Reading: the page curl opens the chapter */
+.curl { position: relative; margin: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+.curl-stage { display: grid; justify-items: center; gap: .75rem; padding: 0 var(--gutter); }
+.curl-img { width: min(19rem, 68vw); }
+.curl-caption { font-size: .875rem; color: var(--text-2); margin: 0; }
+.curl-caption::after { content: " ↓"; }
+.curl-stills { display: none; }
+.js .curl[data-ready] { height: 230vh; }
+.js .curl[data-ready] .curl-stage {
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  align-content: center;
+}
+.js .curl[data-ready] .curl-img { width: min(19rem, 68vw, calc((100svh - var(--header-h) - 4rem) * .53)); }
+@media (prefers-reduced-motion: reduce) {
+  .curl { height: auto !important; }
+  .curl-stage { display: none; }
+  .curl-stills { display: flex; justify-content: center; gap: clamp(1rem, 4vw, 3rem); padding: 0 var(--gutter); }
+  .curl-stills img { width: min(16rem, 42vw); }
+}
+
+/* Split: phone one side, copy the other (Reading themes, Listening) */
+.split { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split-media { max-width: 21rem; margin-inline: auto; width: 100%; }
+.split-copy { max-width: 32rem; }
+@media (min-width: 60rem) { .split { grid-template-columns: 5fr 6fr; } }
+
+/* Night: centred, the phone rises from the section's lower edge */
+.night-run { background: #000; }
+.night-hero { padding-bottom: 0; overflow: clip; }
+.night-grid { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); align-items: end; }
+.rise { max-width: 22rem; width: 100%; margin: 0 auto; height: clamp(24rem, 60vw, 36rem); overflow: hidden; order: -1; }
+.details-side { max-width: 22rem; padding-bottom: clamp(2rem, 6vw, 5rem); }
+@media (min-width: 60rem) {
+  .night-grid { grid-template-columns: 1fr 22rem 1fr; gap: 3rem; }
+  .rise { order: 0; }
+  .details-side:first-child { justify-self: end; text-align: right; }
+}
+#listening { padding-top: clamp(4rem, 8vw, 8rem); background: var(--canvas-alt); }
+
+/* Everything in Folio: one bento per feature group, real app screens where we have them */
+.features { padding: var(--section) 0; background: var(--canvas); }
+.features > .wrap > h2 { font-size: var(--hero); line-height: 1; letter-spacing: -.05em; font-weight: 750; margin-bottom: .75rem; }
+.bento-group { margin-top: clamp(4rem, 8vw, 7rem); }
+.bento-group:first-of-type { margin-top: clamp(3rem, 6vw, 5rem); }
+.bento-head { display: grid; gap: .35rem 2rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.bento-head h3 { font-size: var(--headline); line-height: 1.05; letter-spacing: -.035em; margin: 0; }
+.bento-head p { margin: 0; font-size: var(--title); line-height: 1.35; letter-spacing: -.018em; color: var(--text-2); max-width: 32ch; }
+@media (min-width: 64rem) { .bento-head { grid-template-columns: auto 1fr; align-items: end; } .bento-head p { justify-self: end; text-align: right; } }
+
+.bento { display: grid; gap: clamp(.75rem, 1.2vw, 1.25rem); grid-template-columns: 1fr; grid-auto-flow: dense; }
+.card {
+  --pad: clamp(1.5rem, 2.4vw, 2.25rem);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--canvas-alt); color: var(--text); border-radius: var(--tile-radius);
+  padding: var(--pad); min-height: 11rem;
+}
+.card h4 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; margin: 0 0 .5rem; text-wrap: balance; }
+.card p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--text-2); max-width: 38ch; }
+.card .big { font-size: clamp(2.6rem, 1.8rem + 2.6vw, 4rem); line-height: 1; letter-spacing: -.045em; font-weight: 750; color: var(--accent); margin: 0 0 1rem; max-width: none; font-variant-numeric: tabular-nums; }
+.card.dark { background: #000; color: #f5f5f7; color-scheme: dark; }
+.card.dark p { color: #a1a1a6; }
+.card.dark .big { color: #f0834e; }
+.card.dark .fn-ref { color: #f0834e; }
+.card.paper { background: #f7f0e1; color: #2e261d; }
+.card.paper p { color: #5e5143; }
+
+/* the app screen sits at the foot of the card and runs off its bottom edge */
+.shot {
+  display: block; width: 100%; height: auto; max-height: clamp(15rem, 26vw, 21rem);
+  object-fit: cover; object-position: top center;
+  margin: 1.75rem 0 calc(var(--pad) * -1); border-radius: 18px 18px 0 0;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .09);
+}
+.card.paper .shot { box-shadow: 0 -1px 0 rgb(0 0 0 / .06), 0 -12px 30px -14px rgb(60 40 20 / .25); }
+.card.dark .shot { max-width: 26rem; align-self: center; }
+.shot.shot-end { object-position: bottom center; }
+.shot.shot-mid { object-position: center top; }
+.card.tall .shot { max-height: none; flex: 1 1 0; min-height: 22rem; }
+
+.swatches { list-style: none; display: flex; gap: .6rem; margin: 1.5rem 0 0; padding: 0; }
+.swatches li { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+.md {
+  margin: 1.25rem 0 0; padding: 1rem 1.1rem; border-radius: 14px; background: #fff;
+  font: 500 .78rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text);
+  white-space: pre-wrap; overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .card.w4 { grid-column: span 2; }
+  .card.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--pad); }
+  .card.split .card-copy { align-self: center; padding-bottom: var(--pad); }
+  .card.split .shot { grid-row: 1; grid-column: 2; margin-top: 0; align-self: end; max-height: clamp(20rem, 30vw, 26rem); }
+}
+@media (min-width: 64rem) {
+  .bento { grid-template-columns: repeat(6, 1fr); }
+  .card.w2 { grid-column: span 2; }
+  .card.w3 { grid-column: span 3; }
+  .card.w4 { grid-column: span 4; }
+  .card.tall { grid-row: span 2; }
+  .card.w4:not(.split) .shot { max-width: 34rem; align-self: center; }
+}
+
+
+/* ---------- Questions ---------- */
+.questions { padding: var(--section) 0; background: var(--canvas-alt); }
+details { border-top: 1px solid var(--rule); }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.15rem 0; min-height: 44px; font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); font-weight: 600; letter-spacing: -.02em;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-weight: 400; font-size: 1.6rem; color: var(--accent); line-height: 1; }
+details[open] summary::after { content: "−"; }
+details p { max-width: 40rem; color: var(--text-2); padding-bottom: .5rem; }
+
+/* ---------- Get ---------- */
+.get { background: var(--canvas); padding: var(--section) 0; text-align: center; }
+.get-inner { display: grid; justify-items: center; }
+.get-icon { width: 6rem; height: 6rem; border-radius: 22%; margin-bottom: 1.5rem; box-shadow: 0 10px 30px -12px rgb(0 0 0 / .4); }
+.get h2 { font-size: var(--hero); line-height: 1; letter-spacing: -.045em; font-weight: 750; }
+.get-lede { font-size: var(--title); color: var(--text-2); margin: 1rem 0 0; letter-spacing: -.02em; }
+.get .actions { margin-top: 2rem; }
+.get-note { font-size: .875rem; color: var(--text-2); margin-top: .75rem; }
+.facts { margin: clamp(2.5rem, 5vw, 4rem) 0 0; display: grid; gap: 0; width: 100%; max-width: 46rem; text-align: left; font-size: .9375rem; }
+.facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+.facts div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; color: var(--text-2); }
+
+/* ---------- Footnotes and footer ---------- */
+.footnotes { padding: 3rem 0 2rem; }
+.footnotes-title { font-size: .8125rem; font-weight: 600; color: var(--text-2); margin-bottom: .75rem; }
+.footnotes ol { margin: 0; padding-left: 1.4rem; font-size: .8125rem; color: var(--text-2); display: grid; gap: .4rem; }
+.footnotes li:target { color: var(--text); background: var(--canvas-alt); }
+.site-footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 3rem; }
+.footer-row { display: grid; gap: .5rem; }
+.footer-row p { margin: 0; font-size: .875rem; }
+.brand-small { font-weight: 650; margin-right: .5rem; }
+.small { font-size: .75rem !important; color: var(--text-2); max-width: 60rem; }
