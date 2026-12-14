@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Folio</string>
+    <string name="widget_continue_label">Continue Reading</string>
+    <string name="widget_empty_title">Nothing open yet</string>
+    <string name="widget_empty_body">Open a book in Folio and it will wait for you here.</string>
+    <!-- The widget picker's sample book -->
+    <string name="widget_preview_title">Pride and Prejudice</string>
+    <string name="widget_preview_author">Jane Austen</string>
+    <string name="widget_preview_percent">42%</string>
+    <string name="widget_description">The book you\'re reading, with your progress. Tap to carry on.</string>
+</resources>

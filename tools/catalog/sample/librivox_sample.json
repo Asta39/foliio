@@ -1,0 +1,1688 @@
+[
+ {
+  "id": "253",
+  "title": "Pride and Prejudice",
+  "url_text_source": "https://www.gutenberg.org/etext/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/253",
+  "url_zip_file": "https://archive.org/compress/pride_and_prejudice_librivox/formats=64KBPS MP3&file=/pride_and_prejudice_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen/",
+  "totaltimesecs": 47204,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "254",
+  "title": "Pride and Prejudice (version 2)",
+  "url_text_source": "https://www.gutenberg.org/etext/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/254",
+  "url_zip_file": "https://archive.org/compress/solo_pride_librivox/formats=64KBPS MP3&file=/solo_pride_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen-solo-project/",
+  "totaltimesecs": 48301,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "969",
+  "title": "Pride and Prejudice (version 5)",
+  "url_text_source": "https://www.gutenberg.org/etext/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/969",
+  "url_zip_file": "https://archive.org/compress/pride_prejudice_1102_librivox/formats=64KBPS MP3&file=/pride_prejudice_1102_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-v-4-by-jane-austen/",
+  "totaltimesecs": 52012,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "1480",
+  "title": "Pride and Prejudice (version 3)",
+  "url_text_source": "https://www.gutenberg.org/etext/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1480",
+  "url_zip_file": "https://archive.org/compress/pride_prejudice_krs_librivox/formats=64KBPS MP3&file=/pride_prejudice_krs_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen-2/",
+  "totaltimesecs": 37380,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "4023",
+  "title": "Pride and Prejudice (version 4)",
+  "url_text_source": "https://www.gutenberg.org/etext/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4023",
+  "url_zip_file": "https://archive.org/compress/prideandprejudice_1005_librivox/formats=64KBPS MP3&file=/prideandprejudice_1005_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-solo-version-3-by-jane-austen/",
+  "totaltimesecs": 40193,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "5349",
+  "title": "Pride and Prejudice (version 6, dramatic reading)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/5349",
+  "url_zip_file": "https://archive.org/compress/prideandprejudice_1107_librivox/formats=64KBPS MP3&file=/prideandprejudice_1107_librivox.zip",
+  "url_librivox": "https://librivox.org/pride-and-prejudice-by-jane-austen-3/",
+  "totaltimesecs": 43071,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": [
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "15",
+    "name": "General Fiction"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "22765",
+  "title": "Pride and Prejudice",
+  "url_text_source": "https://www.gutenberg.org/ebooks/1342",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/22765",
+  "url_zip_file": "",
+  "url_librivox": "",
+  "totaltimesecs": 0,
+  "authors": [
+   {
+    "id": "155",
+    "first_name": "Jane",
+    "last_name": "Austen",
+    "dob": "1775",
+    "dod": "1817"
+   }
+  ],
+  "genres": []
+ },
+ {
+  "id": "381",
+  "title": "Frankenstein, or The Modern Prometheus",
+  "url_text_source": "https://www.gutenberg.org/etext/84",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/381",
+  "url_zip_file": "https://archive.org/compress/frankenstein_shelley/formats=64KBPS MP3&file=/frankenstein_shelley.zip",
+  "url_librivox": "https://librivox.org/frankenstein-or-modern-prometheus-by-mary-w-shelley/",
+  "totaltimesecs": 29808,
+  "authors": [
+   {
+    "id": "783",
+    "first_name": "Mary Wollstonecraft",
+    "last_name": "Shelley",
+    "dob": "1797",
+    "dod": "1851"
+   }
+  ],
+  "genres": [
+   {
+    "id": "30",
+    "name": "Science Fiction"
+   }
+  ]
+ },
+ {
+  "id": "5668",
+  "title": "Frankenstein, or the Modern Prometheus (version 3)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/84",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/5668",
+  "url_zip_file": "https://archive.org/compress/frankenstein_1107_librivox/formats=64KBPS MP3&file=/frankenstein_1107_librivox.zip",
+  "url_librivox": "https://librivox.org/frankenstein-by-mary-shelley/",
+  "totaltimesecs": 26763,
+  "authors": [
+   {
+    "id": "783",
+    "first_name": "Mary Wollstonecraft",
+    "last_name": "Shelley",
+    "dob": "1797",
+    "dod": "1851"
+   }
+  ],
+  "genres": [
+   {
+    "id": "16",
+    "name": "Horror & Supernatural Fiction"
+   }
+  ]
+ },
+ {
+  "id": "6715",
+  "title": "Frankenstein, or The Modern Prometheus (version 2 dramatic reading)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/84",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/6715",
+  "url_zip_file": "https://archive.org/compress/frankenstein_1210_librivox/formats=64KBPS MP3&file=/frankenstein_1210_librivox.zip",
+  "url_librivox": "https://librivox.org/frankenstein-dramatic-reading-by-mary-shelley/",
+  "totaltimesecs": 32839,
+  "authors": [
+   {
+    "id": "783",
+    "first_name": "Mary Wollstonecraft",
+    "last_name": "Shelley",
+    "dob": "1797",
+    "dod": "1851"
+   }
+  ],
+  "genres": [
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "16",
+    "name": "Horror & Supernatural Fiction"
+   }
+  ]
+ },
+ {
+  "id": "753",
+  "title": "Moby Dick, or the Whale",
+  "url_text_source": "https://www.gutenberg.org/etext/2701",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/753",
+  "url_zip_file": "https://archive.org/compress/moby_dick_librivox/formats=64KBPS MP3&file=/moby_dick_librivox.zip",
+  "url_librivox": "https://librivox.org/moby-dick-by-herman-melville",
+  "totaltimesecs": 88670,
+  "authors": [
+   {
+    "id": "329",
+    "first_name": "Herman",
+    "last_name": "Melville",
+    "dob": "1819",
+    "dod": "1891"
+   }
+  ],
+  "genres": [
+   {
+    "id": "3",
+    "name": "Action & Adventure Fiction"
+   },
+   {
+    "id": "23",
+    "name": "Nautical & Marine Fiction"
+   }
+  ]
+ },
+ {
+  "id": "200",
+  "title": "Alice's Adventures in Wonderland",
+  "url_text_source": "https://www.gutenberg.org/etext/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/200",
+  "url_zip_file": "https://archive.org/compress/alice_in_wonderland_librivox/formats=64KBPS MP3&file=/alice_in_wonderland_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll/",
+  "totaltimesecs": 10731,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "13",
+    "name": "Fantastic Fiction"
+   }
+  ]
+ },
+ {
+  "id": "900",
+  "title": "Alice's Adventures in Wonderland (version 3)",
+  "url_text_source": "https://www.gutenberg.org/etext/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/900",
+  "url_zip_file": "https://archive.org/compress/alice_wonderland_0711_librivox/formats=64KBPS MP3&file=/alice_wonderland_0711_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll-3/",
+  "totaltimesecs": 9780,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "39",
+    "name": "Myths, Legends & Fairy Tales"
+   }
+  ]
+ },
+ {
+  "id": "1122",
+  "title": "Alice's Adventures in Wonderland (abridged)",
+  "url_text_source": "https://www.gutenberg.org/etext/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1122",
+  "url_zip_file": "https://archive.org/compress/alices_adventures/formats=64KBPS MP3&file=/alices_adventures.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll-2/",
+  "totaltimesecs": 3513,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "13",
+    "name": "Fantastic Fiction"
+   }
+  ]
+ },
+ {
+  "id": "4139",
+  "title": "Alice's Adventures in Wonderland (version 2)",
+  "url_text_source": "https://www.gutenberg.org/etext/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4139",
+  "url_zip_file": "https://archive.org/compress/alices_adventures_1003/formats=64KBPS MP3&file=/alices_adventures_1003.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll-4/",
+  "totaltimesecs": 10041,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "37",
+    "name": "Action & Adventure"
+   }
+  ]
+ },
+ {
+  "id": "4511",
+  "title": "Alice's Adventures in Wonderland (Dramatic Reading)",
+  "url_text_source": "https://www.gutenberg.org/etext/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4511",
+  "url_zip_file": "https://archive.org/compress/aliceinwonderland_1102_librivox/formats=64KBPS MP3&file=/aliceinwonderland_1102_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-dramatic-reading-by-lewis-carroll/",
+  "totaltimesecs": 9554,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "55",
+    "name": "Fantasy Fiction"
+   }
+  ]
+ },
+ {
+  "id": "13477",
+  "title": "Alice's Adventures in Wonderland (version 6)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/13477",
+  "url_zip_file": "https://archive.org/compress/alicesadventuresinwonderland_1902_librivox/formats=64KBPS MP3&file=/alicesadventuresinwonderland_1902_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-version-6-by-lewis-carroll/",
+  "totaltimesecs": 10038,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "55",
+    "name": "Fantasy Fiction"
+   }
+  ]
+ },
+ {
+  "id": "15200",
+  "title": "Alice's Adventures in Wonderland (Version 7)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/15200",
+  "url_zip_file": "https://archive.org/compress/alicesadventuresinwonderland_2005_librivox/formats=64KBPS MP3&file=/alicesadventuresinwonderland_2005_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-version-7-by-lewis-carroll/",
+  "totaltimesecs": 11392,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "39",
+    "name": "Myths, Legends & Fairy Tales"
+   }
+  ]
+ },
+ {
+  "id": "16702",
+  "title": "Alice's Adventures in Wonderland (Version 8)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/11",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/16702",
+  "url_zip_file": "https://archive.org/compress/aliceinwonderland_2106_librivox/formats=64KBPS MP3&file=/aliceinwonderland_2106_librivox.zip",
+  "url_librivox": "https://librivox.org/alices-adventures-in-wonderland-by-lewis-carroll-8/",
+  "totaltimesecs": 12932,
+  "authors": [
+   {
+    "id": "71",
+    "first_name": "Lewis",
+    "last_name": "Carroll",
+    "dob": "1832",
+    "dod": "1898"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "13",
+    "name": "Fantastic Fiction"
+   }
+  ]
+ },
+ {
+  "id": "669",
+  "title": "Romeo and Juliet (version 2)",
+  "url_text_source": "https://www.gutenberg.org/etext/1513",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/669",
+  "url_zip_file": "https://archive.org/compress/romeo_juliet_1001_librivox/formats=64KBPS MP3&file=/romeo_juliet_1001_librivox.zip",
+  "url_librivox": "https://librivox.org/romeo-and-juliet-version-2-by-william-shakespeare/",
+  "totaltimesecs": 11018,
+  "authors": [
+   {
+    "id": "37",
+    "first_name": "William",
+    "last_name": "Shakespeare",
+    "dob": "1564",
+    "dod": "1616"
+   }
+  ],
+  "genres": [
+   {
+    "id": "61",
+    "name": "Tragedy"
+   }
+  ]
+ },
+ {
+  "id": "271",
+  "title": "Dracula",
+  "url_text_source": "https://www.gutenberg.org/etext/345",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/271",
+  "url_zip_file": "https://archive.org/compress/dracula_librivox/formats=64KBPS MP3&file=/dracula_librivox.zip",
+  "url_librivox": "https://librivox.org/dracula-by-bram-stoker/",
+  "totaltimesecs": 59469,
+  "authors": [
+   {
+    "id": "138",
+    "first_name": "Bram",
+    "last_name": "Stoker",
+    "dob": "1847",
+    "dod": "1912"
+   }
+  ],
+  "genres": [
+   {
+    "id": "16",
+    "name": "Horror & Supernatural Fiction"
+   }
+  ]
+ },
+ {
+  "id": "4091",
+  "title": "Dracula (version 2 dramatic reading)",
+  "url_text_source": "https://www.gutenberg.org/etext/345",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4091",
+  "url_zip_file": "https://archive.org/compress/dracula_1006_librivox/formats=64KBPS MP3&file=/dracula_1006_librivox.zip",
+  "url_librivox": "https://librivox.org/dracula-version-2-by-bram-stoker/",
+  "totaltimesecs": 64952,
+  "authors": [
+   {
+    "id": "138",
+    "first_name": "Bram",
+    "last_name": "Stoker",
+    "dob": "1847",
+    "dod": "1912"
+   }
+  ],
+  "genres": [
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "16",
+    "name": "Horror & Supernatural Fiction"
+   }
+  ]
+ },
+ {
+  "id": "10747",
+  "title": "Dracula (version 3)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/345",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/10747",
+  "url_zip_file": "https://archive.org/compress/dracula_ks_1608_librivox/formats=64KBPS MP3&file=/dracula_ks_1608_librivox.zip",
+  "url_librivox": "https://librivox.org/dracula-by-bram-stoker-2/",
+  "totaltimesecs": 57533,
+  "authors": [
+   {
+    "id": "138",
+    "first_name": "Bram",
+    "last_name": "Stoker",
+    "dob": "1847",
+    "dod": "1912"
+   }
+  ],
+  "genres": [
+   {
+    "id": "3",
+    "name": "Action & Adventure Fiction"
+   },
+   {
+    "id": "16",
+    "name": "Horror & Supernatural Fiction"
+   },
+   {
+    "id": "17",
+    "name": "Gothic Fiction"
+   },
+   {
+    "id": "53",
+    "name": "Published 1800 -1900"
+   }
+  ]
+ },
+ {
+  "id": "12966",
+  "title": "Dracula (version 4)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/345",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/12966",
+  "url_zip_file": "https://archive.org/compress/dracula_v4_1903_librivox/formats=64KBPS MP3&file=/dracula_v4_1903_librivox.zip",
+  "url_librivox": "https://librivox.org/dracula-version-4-by-bram-stoker/",
+  "totaltimesecs": 55997,
+  "authors": [
+   {
+    "id": "138",
+    "first_name": "Bram",
+    "last_name": "Stoker",
+    "dob": "1847",
+    "dod": "1912"
+   }
+  ],
+  "genres": [
+   {
+    "id": "13",
+    "name": "Fantastic Fiction"
+   }
+  ]
+ },
+ {
+  "id": "14425",
+  "title": "Dracula (version 5)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/345",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/14425",
+  "url_zip_file": "https://archive.org/compress/dracula_version_5_2012_librivox/formats=64KBPS MP3&file=/dracula_version_5_2012_librivox.zip",
+  "url_librivox": "https://librivox.org/dracula-version-5-by-bram-stoker/",
+  "totaltimesecs": 59172,
+  "authors": [
+   {
+    "id": "138",
+    "first_name": "Bram",
+    "last_name": "Stoker",
+    "dob": "1847",
+    "dod": "1912"
+   }
+  ],
+  "genres": [
+   {
+    "id": "17",
+    "name": "Gothic Fiction"
+   }
+  ]
+ },
+ {
+  "id": "788",
+  "title": "Middlemarch",
+  "url_text_source": "https://www.gutenberg.org/etext/145",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/788",
+  "url_zip_file": "https://archive.org/compress/middlemarch_0810_librivox/formats=64KBPS MP3&file=/middlemarch_0810_librivox.zip",
+  "url_librivox": "https://librivox.org/middlemarch-by-george-eliot/",
+  "totaltimesecs": 118954,
+  "authors": [
+   {
+    "id": "739",
+    "first_name": "George",
+    "last_name": "Eliot",
+    "dob": "1819",
+    "dod": "1880"
+   }
+  ],
+  "genres": [
+   {
+    "id": "53",
+    "name": "Published 1800 -1900"
+   }
+  ]
+ },
+ {
+  "id": "6584",
+  "title": "Middlemarch (version 2)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/145",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/6584",
+  "url_zip_file": "https://archive.org/compress/middlemarch_version2_1310_librivox/formats=64KBPS MP3&file=/middlemarch_version2_1310_librivox.zip",
+  "url_librivox": "https://librivox.org/middlemarch-version-2-by-george-eliot/",
+  "totaltimesecs": 126091,
+  "authors": [
+   {
+    "id": "739",
+    "first_name": "George",
+    "last_name": "Eliot",
+    "dob": "1819",
+    "dod": "1880"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   }
+  ]
+ },
+ {
+  "id": "755",
+  "title": "Crime and Punishment",
+  "url_text_source": "https://www.gutenberg.org/etext/2554",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/755",
+  "url_zip_file": "https://archive.org/compress/crime_and_punishment_0902_librivox/formats=64KBPS MP3&file=/crime_and_punishment_0902_librivox.zip",
+  "url_librivox": "https://librivox.org/crime-and-punishment-by-fyodor-dostoyevsky/",
+  "totaltimesecs": 84367,
+  "authors": [
+   {
+    "id": "439",
+    "first_name": "Fyodor",
+    "last_name": "Dostoyevsky",
+    "dob": "1821",
+    "dod": "1881"
+   }
+  ],
+  "genres": [
+   {
+    "id": "54",
+    "name": "Published 1900 onward"
+   }
+  ]
+ },
+ {
+  "id": "10008",
+  "title": "Crime and Punishment (Version 4 Dramatic Reading)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2554",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/10008",
+  "url_zip_file": "https://archive.org/compress/crimeandpunishment_1911_librivox/formats=64KBPS MP3&file=/crimeandpunishment_1911_librivox.zip",
+  "url_librivox": "https://librivox.org/crime-and-punishment-4-by-fyodor-dostoyevsky/",
+  "totaltimesecs": 76784,
+  "authors": [
+   {
+    "id": "439",
+    "first_name": "Fyodor",
+    "last_name": "Dostoyevsky",
+    "dob": "1821",
+    "dod": "1881"
+   }
+  ],
+  "genres": [
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "20",
+    "name": "Literary Fiction"
+   }
+  ]
+ },
+ {
+  "id": "10091",
+  "title": "Crime and Punishment (version 2)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2554",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/10091",
+  "url_zip_file": "https://archive.org/compress/crime_punishment_1511_librivox/formats=64KBPS MP3&file=/crime_punishment_1511_librivox.zip",
+  "url_librivox": "https://librivox.org/crime-and-punishment-version-2-by-fyodor-dostoyevsky/",
+  "totaltimesecs": 71558,
+  "authors": [
+   {
+    "id": "439",
+    "first_name": "Fyodor",
+    "last_name": "Dostoyevsky",
+    "dob": "1821",
+    "dod": "1881"
+   }
+  ],
+  "genres": [
+   {
+    "id": "5",
+    "name": "Crime & Mystery Fiction"
+   },
+   {
+    "id": "20",
+    "name": "Literary Fiction"
+   }
+  ]
+ },
+ {
+  "id": "12129",
+  "title": "Crime and Punishment (Version 3)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2554",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/12129",
+  "url_zip_file": "https://archive.org/compress/crime_punishment_3_1708_librivox/formats=64KBPS MP3&file=/crime_punishment_3_1708_librivox.zip",
+  "url_librivox": "https://librivox.org/crime-and-punishment-version-3-by-fyodor-dostoyevsky/",
+  "totaltimesecs": 79331,
+  "authors": [
+   {
+    "id": "439",
+    "first_name": "Fyodor",
+    "last_name": "Dostoyevsky",
+    "dob": "1821",
+    "dod": "1881"
+   }
+  ],
+  "genres": [
+   {
+    "id": "20",
+    "name": "Literary Fiction"
+   }
+  ]
+ },
+ {
+  "id": "133",
+  "title": "Jane Eyre",
+  "url_text_source": "https://www.gutenberg.org/etext/1260",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/133",
+  "url_zip_file": "https://archive.org/compress/jane_eyre_librivox/formats=64KBPS MP3&file=/jane_eyre_librivox.zip",
+  "url_librivox": "https://librivox.org/jane-eyre-by-charlotte-bront/",
+  "totaltimesecs": 74196,
+  "authors": [
+   {
+    "id": "931",
+    "first_name": "Charlotte",
+    "last_name": "Bront\u00eb",
+    "dob": "1816",
+    "dod": "1855"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "2192",
+  "title": "Jane Eyre (version 2)",
+  "url_text_source": "https://www.gutenberg.org/etext/1260",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/2192",
+  "url_zip_file": "https://archive.org/compress/jane_eyre_ver03_0809_librivox/formats=64KBPS MP3&file=/jane_eyre_ver03_0809_librivox.zip",
+  "url_librivox": "https://librivox.org/jane-eyre-version-3-by-charlotte-bronte/",
+  "totaltimesecs": 66989,
+  "authors": [
+   {
+    "id": "931",
+    "first_name": "Charlotte",
+    "last_name": "Bront\u00eb",
+    "dob": "1816",
+    "dod": "1855"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "6772",
+  "title": "Jane Eyre (version 3 dramatic reading)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/1260",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/6772",
+  "url_zip_file": "https://archive.org/compress/janeeyre3_1212_librivox/formats=64KBPS MP3&file=/janeeyre3_1212_librivox.zip",
+  "url_librivox": "https://librivox.org/jane-eyre-dramatic-reading-by-charlotte-bronte",
+  "totaltimesecs": 70973,
+  "authors": [
+   {
+    "id": "931",
+    "first_name": "Charlotte",
+    "last_name": "Bront\u00eb",
+    "dob": "1816",
+    "dod": "1855"
+   }
+  ],
+  "genres": [
+   {
+    "id": "7",
+    "name": "Dramatic Readings"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "18154",
+  "title": "Jane Eyre: An Autobiography (version 4)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/1260",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/18154",
+  "url_zip_file": "https://archive.org/compress/jane_eyre_2208_librivox/formats=64KBPS MP3&file=/jane_eyre_2208_librivox.zip",
+  "url_librivox": "https://librivox.org/jane-eyre-an-autobiography-by-charlotte-bronte/",
+  "totaltimesecs": 91146,
+  "authors": [
+   {
+    "id": "931",
+    "first_name": "Charlotte",
+    "last_name": "Bront\u00eb",
+    "dob": "1816",
+    "dod": "1855"
+   }
+  ],
+  "genres": [
+   {
+    "id": "14",
+    "name": "Fictional Biographies & Memoirs"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "7143",
+  "title": "Little Women (version 2)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/37106",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/7143",
+  "url_zip_file": "https://archive.org/compress/little_women_1212_librivox/formats=64KBPS MP3&file=/little_women_1212_librivox.zip",
+  "url_librivox": "https://librivox.org/little-women-by-louisa-may-alcott-version-2/",
+  "totaltimesecs": 70707,
+  "authors": [
+   {
+    "id": "93",
+    "first_name": "Louisa May",
+    "last_name": "Alcott",
+    "dob": "1832",
+    "dod": "1888"
+   }
+  ],
+  "genres": [
+   {
+    "id": "1",
+    "name": "Children's Fiction"
+   },
+   {
+    "id": "12",
+    "name": "Family Life"
+   },
+   {
+    "id": "27",
+    "name": "Romance"
+   }
+  ]
+ },
+ {
+  "id": "722",
+  "title": "War and Peace, Book 01: 1805",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/722",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_01_librivox/formats=64KBPS MP3&file=/war_and_peace_01_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-01-by-leo-tolstoy/",
+  "totaltimesecs": 19899,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1016",
+  "title": "War and Peace, Book 02: 1805",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1016",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_02_0801_librivox/formats=64KBPS MP3&file=/war_and_peace_02_0801_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-02-by-leo-tolstoy/",
+  "totaltimesecs": 16287,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1253",
+  "title": "War and Peace, Book 03: 1805",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1253",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_03_0712_librivox/formats=64KBPS MP3&file=/war_and_peace_03_0712_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-03-by-leo-tolstoy/",
+  "totaltimesecs": 18142,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1626",
+  "title": "War and Peace, Book 04: 1806",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1626",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_04_0802_librivox/formats=64KBPS MP3&file=/war_and_peace_04_0802_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-04-by-leo-tolstoy/",
+  "totaltimesecs": 10921,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1698",
+  "title": "War and Peace, Book 05: 1806-1807",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1698",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_05_0805_librivox/formats=64KBPS MP3&file=/war_and_peace_05_0805_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-05-by-leo-tolstoy/",
+  "totaltimesecs": 13941,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1834",
+  "title": "War and Peace, Book 06: 1808-1810",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1834",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_06_0808_librivox/formats=64KBPS MP3&file=/war_and_peace_06_0808_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-06-by-leo-tolstoy/",
+  "totaltimesecs": 14533,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1973",
+  "title": "War and Peace, Book 07: 1810-1811",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1973",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_07_0808_librivox/formats=64KBPS MP3&file=/war_and_peace_07_0808_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-07-by-leo-tolstoy/",
+  "totaltimesecs": 9478,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "2088",
+  "title": "War and Peace, Book 08: 1811-1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/2088",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_08_0810_librivox/formats=64KBPS MP3&file=/war_and_peace_08_0810_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-08-by-leo-tolstoy/",
+  "totaltimesecs": 14214,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "2465",
+  "title": "War and Peace, Book 09: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/2465",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_09_0811_librivox/formats=64KBPS MP3&file=/war_and_peace_09_0811_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-09-by-leo-tolstoy/",
+  "totaltimesecs": 15547,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "2562",
+  "title": "War and Peace, Book 10: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/2562",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_10_0904_librivox/formats=64KBPS MP3&file=/war_and_peace_10_0904_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-10-by-leo-tolstoy/",
+  "totaltimesecs": 26995,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "2813",
+  "title": "War and Peace, Book 11: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/2813",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_11_0909/formats=64KBPS MP3&file=/war_and_peace_11_0909.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-11-by-leo-tolstoy/",
+  "totaltimesecs": 22198,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "3028",
+  "title": "War and Peace, Book 12: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/3028",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_12_0911_librivox/formats=64KBPS MP3&file=/war_and_peace_12_0911_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-12-by-leo-tolstoy/",
+  "totaltimesecs": 9702,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "3207",
+  "title": "War and Peace, Book 13: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/3207",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_13_0912_librivox/formats=64KBPS MP3&file=/war_and_peace_13_0912_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-13-by-leo-tolstoy/",
+  "totaltimesecs": 8064,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "3668",
+  "title": "War and Peace, Book 14: 1812",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/3668",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_14_1003_librivox/formats=64KBPS MP3&file=/war_and_peace_14_1003_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-14-1812-by-leo-tolstoy/",
+  "totaltimesecs": 7709,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "3859",
+  "title": "War and Peace, Book 15: 1812-1813",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/3859",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_15_1105_librivox/formats=64KBPS MP3&file=/war_and_peace_15_1105_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-15-1812-1813-by-leo-tolstoy/",
+  "totaltimesecs": 9022,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "4016",
+  "title": "War and Peace, Book 16: First Epilogue 1813-1820",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4016",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_16_1105_librivox/formats=64KBPS MP3&file=/war_and_peace_16_1105_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-16-first-epilogue-1813-1820-by-leo-tolstoy/",
+  "totaltimesecs": 9076,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "4104",
+  "title": "War and Peace, Book 17: Second Epilogue",
+  "url_text_source": "https://www.gutenberg.org/etext/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/4104",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_17_1105_librivox/formats=64KBPS MP3&file=/war_and_peace_17_1105_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-book-17-second-epilogue-by-leo-tolstoy/",
+  "totaltimesecs": 6836,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "18545",
+  "title": "War and Peace, Volume 1 (Maude translation)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/18545",
+  "url_zip_file": "https://archive.org/compress/war_peace1_maude_translation_2212_librivox/formats=64KBPS MP3&file=/war_peace1_maude_translation_2212_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-volume-1-maude-translation-by-leo-tolstoy/",
+  "totaltimesecs": 52477,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "18547",
+  "title": "War and Peace, Volume 2 (Maude Translation)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/18547",
+  "url_zip_file": "https://archive.org/compress/war_peace_2_maude_translation_2302_librivox/formats=64KBPS MP3&file=/war_peace_2_maude_translation_2302_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-volume-2-maude-translation-by-leo-tolstoy/",
+  "totaltimesecs": 58113,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "18548",
+  "title": "War and Peace, Volume 3 (Maude Translation)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/18548",
+  "url_zip_file": "https://archive.org/compress/war_peace_3_maude_translation_2305_librivox/formats=128KBPS MP3&file=/war_peace_3_maude_translation_2305_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-volume-3-maude-translation-by-leo-tolstoy/",
+  "totaltimesecs": 61219,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "18549",
+  "title": "War and Peace, Volume 4 (Maude Translation)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/2600",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/18549",
+  "url_zip_file": "https://archive.org/compress/war_and_peace_4_maude_translation_2306_librivox/formats=64KBPS MP3&file=/war_and_peace_4_maude_translation_2306_librivox.zip",
+  "url_librivox": "https://librivox.org/war-and-peace-volume-4-maude-translation-by-leo-tolstoy/",
+  "totaltimesecs": 53024,
+  "authors": [
+   {
+    "id": "217",
+    "first_name": "Leo",
+    "last_name": "Tolstoy",
+    "dob": "1828",
+    "dod": "1910"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "57",
+  "title": "Twenty Years After",
+  "url_text_source": "https://www.gutenberg.org/etext/1259",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/57",
+  "url_zip_file": "https://archive.org/compress/twentyyearsafter_0904_librivox/formats=64KBPS MP3&file=/twentyyearsafter_0904_librivox.zip",
+  "url_librivox": "https://librivox.org/twenty-years-after-by-alexandre-dumas/",
+  "totaltimesecs": 92588,
+  "authors": [
+   {
+    "id": "431",
+    "first_name": "Alexandre",
+    "last_name": "Dumas",
+    "dob": "1802",
+    "dod": "1870"
+   }
+  ],
+  "genres": [
+   {
+    "id": "3",
+    "name": "Action & Adventure Fiction"
+   }
+  ]
+ },
+ {
+  "id": "1937",
+  "title": "Cranford",
+  "url_text_source": "https://www.gutenberg.org/etext/394",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1937",
+  "url_zip_file": "https://archive.org/compress/cranford_sd_librivox/formats=64KBPS MP3&file=/cranford_sd_librivox.zip",
+  "url_librivox": "https://librivox.org/cranford-by-elizabeth-gaskell/",
+  "totaltimesecs": 22000,
+  "authors": [
+   {
+    "id": "4108",
+    "first_name": " Elizabeth Cleghorn",
+    "last_name": "Gaskell",
+    "dob": "1810",
+    "dod": "1865"
+   }
+  ],
+  "genres": [
+   {
+    "id": "15",
+    "name": "General Fiction"
+   }
+  ]
+ },
+ {
+  "id": "875",
+  "title": "Leviathan (Books I and II)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/3207",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/875",
+  "url_zip_file": "https://archive.org/compress/leviathan_1_2_0802_librivox/formats=64KBPS MP3&file=/leviathan_1_2_0802_librivox.zip",
+  "url_librivox": "https://librivox.org/leviathan-books-i-and-ii-by-thomas-hobbes/",
+  "totaltimesecs": 41597,
+  "authors": [
+   {
+    "id": "4335",
+    "first_name": " Thomas",
+    "last_name": "Hobbes",
+    "dob": "1588",
+    "dod": "1679"
+   }
+  ],
+  "genres": [
+   {
+    "id": "99",
+    "name": "Political Science"
+   },
+   {
+    "id": "125",
+    "name": "Early Modern"
+   }
+  ]
+ },
+ {
+  "id": "1875",
+  "title": "Leviathan (Books III and IV)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/3207",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/1875",
+  "url_zip_file": "https://archive.org/compress/leviathan_3_4_0812_librivox/formats=64KBPS MP3&file=/leviathan_3_4_0812_librivox.zip",
+  "url_librivox": "https://librivox.org/leviathan-books-iii-and-iv-by-thomas-hobbes/",
+  "totaltimesecs": 39260,
+  "authors": [
+   {
+    "id": "4335",
+    "first_name": " Thomas",
+    "last_name": "Hobbes",
+    "dob": "1588",
+    "dod": "1679"
+   }
+  ],
+  "genres": [
+   {
+    "id": "99",
+    "name": "Political Science"
+   },
+   {
+    "id": "125",
+    "name": "Early Modern"
+   },
+   {
+    "id": "130",
+    "name": "Christianity - Other"
+   }
+  ]
+ },
+ {
+  "id": "990",
+  "title": "History of Tom Jones, A Foundling",
+  "url_text_source": "https://www.gutenberg.org/etext/6593",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/990",
+  "url_zip_file": "https://archive.org/compress/tomjones_0811_librivox/formats=64KBPS MP3&file=/tomjones_0811_librivox.zip",
+  "url_librivox": "https://librivox.org/history-of-tom-jones-by-henry-fielding/",
+  "totaltimesecs": 129916,
+  "authors": [
+   {
+    "id": "1065",
+    "first_name": "Henry",
+    "last_name": "Fielding",
+    "dob": "1707",
+    "dod": "1754"
+   }
+  ],
+  "genres": [
+   {
+    "id": "18",
+    "name": "Historical Fiction"
+   }
+  ]
+ },
+ {
+  "id": "20915",
+  "title": "History of Tom Jones, a Foundling (Version 2)",
+  "url_text_source": "https://www.gutenberg.org/ebooks/6593",
+  "language": "English",
+  "url_rss": "https://librivox.org/rss/20915",
+  "url_zip_file": "https://archive.org/compress/historyoftomjones_2411_librivox/formats=64KBPS MP3&file=/historyoftomjones_2411_librivox.zip",
+  "url_librivox": "https://librivox.org/the-history-of-tom-jones-a-foundling-2-by-henry-fielding/",
+  "totaltimesecs": 119298,
+  "authors": [
+   {
+    "id": "1065",
+    "first_name": "Henry",
+    "last_name": "Fielding",
+    "dob": "1707",
+    "dod": "1754"
+   }
+  ],
+  "genres": [
+   {
+    "id": "19",
+    "name": "Humorous Fiction"
+   },
+   {
+    "id": "20",
+    "name": "Literary Fiction"
+   }
+  ]
+ }
+]

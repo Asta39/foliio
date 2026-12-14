@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window_background">#FFFFFFFF</color>
+    <!-- Home-screen widget -->
+    <color name="widget_surface">#FFFFFFFF</color>
+    <color name="widget_label">#FF1C1C1E</color>
+    <color name="widget_secondary">#993C3C43</color>
+    <color name="widget_track">#FFE5E5EA</color>
+    <color name="widget_accent">#FFD2572A</color>
+</resources>

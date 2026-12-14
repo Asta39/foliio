@@ -1,0 +1,51 @@
+# Builds the offline catalog once a week and publishes it as a release asset.
+# The app downloads it with WorkManager. This is a static file on GitHub, not a server.
+name: Weekly catalog
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TAG: catalog-latest
+      GH_TOKEN: ${{ github.token }}
+      CATALOG_USER_AGENT: "FolioCatalogBuilder/1.0 (+https://github.com/${{ github.repository }})"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Last week's snapshot, so Trending can compare download counts.
+      - name: Fetch previous catalog
+        run: |
+          mkdir -p out
+          if gh release download "$TAG" --pattern catalog.sqlite.gz --dir prev 2>/dev/null; then
+            gunzip -c prev/catalog.sqlite.gz > previous.sqlite
+          fi
+
+      - name: Build catalog
+        run: |
+          python3 tools/catalog/build_catalog.py --fetch --librivox \
+            --previous previous.sqlite --out out/catalog.sqlite --gzip
+
+      - name: Publish
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Catalog snapshot" \
+              --notes "Rebuilt weekly from Project Gutenberg's offline catalog and the LibriVox API." --latest=false
+          fi
+          gh release upload "$TAG" out/catalog.sqlite.gz --clobber

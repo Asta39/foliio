@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.cxx/
+tools/catalog/.cache/
+tools/catalog/out/
+
+# Signing keys and release output never go in the repository.
+*.jks
+*.keystore
+keystore.properties
+app/release/

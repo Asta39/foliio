@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 and earlier, where one set of rules covers both cloud backup and phone-to-phone
+  transfer: the cloud's 25 MB limit wins, so this matches the cloud-backup rules in
+  data_extraction_rules.xml.
+-->
+<full-backup-content>
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="WebViewChromiumPrefs.xml" />
+    <exclude domain="sharedpref" path="AwOriginVisitLoggerPrefs.xml" />
+</full-backup-content>

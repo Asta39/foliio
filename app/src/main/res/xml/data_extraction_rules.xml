@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12 and later. Cloud backup allows 25 MB an app and skips the whole app when it's over,
+  so it carries only what can't be fetched again: the library database (places, highlights, notes,
+  bookmarks, collections, reading history) and settings. Books from Project Gutenberg download again
+  after a restore (LibraryRestoreWorker), along with their covers. A cable or Wi-Fi transfer to a
+  new phone has no such limit, so it also brings the books, covers and offline audiobooks. The
+  catalog is never backed up: it comes with the app and refreshes weekly.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="WebViewChromiumPrefs.xml" />
+        <exclude domain="sharedpref" path="AwOriginVisitLoggerPrefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="WebViewChromiumPrefs.xml" />
+        <exclude domain="sharedpref" path="AwOriginVisitLoggerPrefs.xml" />
+        <include domain="file" path="books" />
+        <include domain="file" path="covers" />
+        <include domain="file" path="audiobooks" />
+        <include domain="file" path="audio" />
+    </device-transfer>
+</data-extraction-rules>
