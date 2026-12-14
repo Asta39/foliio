@@ -71,7 +71,11 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // -PdebugSigned keeps a test build on the debug key, so it can update a copy installed
+            // from Android Studio without wiping its data (Android won't swap signing keys).
+            signingConfig = signingConfigs.findByName("release")
+                ?.takeUnless { project.hasProperty("debugSigned") }
+                ?: signingConfigs.getByName("debug")
         }
     }
 }

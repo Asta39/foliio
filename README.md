@@ -62,7 +62,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell cmd package compile -f -m speed-profile app.folio
 ```
 
-The last line compiles the app with its baseline profile straight away, as Google Play does at install; otherwise Android does it in the background some time later. Release builds are signed with the debug key unless `keystore.properties` exists (see below), so they install over a debug build and keep its data.
+The last line compiles the app with its baseline profile straight away, as Google Play does at install; otherwise Android does it in the background some time later. Release builds are signed with the release key when `keystore.properties` exists (see below), and Android won't let a build signed with one key update an app signed with another. To try a release build on a phone that has a debug-signed Folio, without wiping its library, sign it with the debug key: `./gradlew :app:assembleRelease -PdebugSigned`.
 
 What keeps scrolling smooth:
 * **R8** shrinks and optimises release builds (`isMinifyEnabled`, `isShrinkResources`).
@@ -76,7 +76,14 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
 
 ## Before the first release
 
-1. **Signing key.** Create an upload keystore and a `keystore.properties` file in the project folder with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Both are ignored by git. Release builds use it when it's there.
+1. **Signing key.** Folio ships to open-source stores such as Orion Store, not Google Play, so the release key signs the APK people install: every update must be signed with it, and losing it means people have to uninstall to update. The key is `~/keystores/folio-release.jks` (alias `folio`, RSA 4096, valid 30 years); its password is in `~/keystores/folio-release-PASSWORD.txt`. Back both up somewhere other than this Mac. `keystore.properties` in the project folder points Gradle at it:
+   ```properties
+   storeFile=/Users/ianlove/keystores/folio-release.jks
+   storePassword=…
+   keyAlias=folio
+   keyPassword=…
+   ```
+   Both files are ignored by git. Without `keystore.properties`, release builds fall back to the debug key. Check a build's signer with `apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk`.
 2. **Package name.** The app is called Folio. Its applicationId is `app.folio`; Google Play needs it to be unique, so change it in `app/build.gradle.kts` if it's taken.
 3. **Contact address.** Set `CONTACT_URL` in `app/build.gradle.kts`. Project Gutenberg asks apps to identify themselves in the User-Agent.
 4. **Catalog URL.** `CATALOG_URL` points at this repository's `catalog-latest` release. Push to GitHub and run the *Weekly catalog* workflow once so that release exists; until then the app keeps the catalog bundled with it.
