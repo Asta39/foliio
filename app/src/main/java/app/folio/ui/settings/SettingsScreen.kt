@@ -342,6 +342,8 @@ fun SettingsScreen(navigator: Navigator) {
         }
         Footnote("Catalog covers download again as you browse. Your own books' covers are kept with the books.")
 
+        BackupSection(container, onConfirm = { confirm = it })
+
         SectionTitle("Privacy")
         Group {
             ActionRow("Reset Recommendations", color = Red) {
@@ -700,4 +702,58 @@ private fun AppearanceThumbnail(option: Appearance, modifier: Modifier) {
             }
         }
     }
+}
+
+/** Back Up Library and Restore From Backup: one file the reader keeps wherever they like. */
+@Composable
+private fun BackupSection(container: app.folio.AppContainer, onConfirm: (Confirm) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var working by remember { mutableStateOf(false) }
+    val exporter = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/zip"),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        working = true
+        scope.launch {
+            val result = container.backup.export(uri)
+            working = false
+            val message = result.fold(
+                { "Backed up ${it.books} ${if (it.books == 1) "book" else "books"} (${Formatter.formatShortFileSize(context, it.bytes)})." },
+                { "Couldn't back up: ${it.message}" },
+            )
+            android.widget.Toast.makeText(context, message, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+    val importer = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        onConfirm(
+            Confirm(
+                "Restore From Backup?",
+                "Your library, places, highlights, notes, word list and settings on this phone are replaced by the backup's. Folio restarts when it's done.",
+                "Restore",
+            ) {
+                working = true
+                scope.launch {
+                    container.backup.restore(uri, context).onFailure {
+                        working = false
+                        android.widget.Toast.makeText(context, it.message ?: "Couldn't restore this backup.", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            },
+        )
+    }
+    SectionTitle("Backup")
+    Group {
+        ActionRow(if (working) "Working…" else "Back Up Library…", color = Folio.colors.accent, enabled = !working) {
+            exporter.launch("Folio backup ${java.time.LocalDate.now()}.folio")
+        }
+        Divider()
+        ActionRow("Restore From Backup…", color = Folio.colors.accent, enabled = !working) {
+            importer.launch(arrayOf("application/zip", "application/octet-stream"))
+        }
+    }
+    Footnote("Saves your books, covers, places, highlights, notes, collections, word list, goals and settings to one file. Downloaded audiobooks aren't included.")
 }

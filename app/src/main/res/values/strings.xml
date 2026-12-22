@@ -14,4 +14,9 @@
     <string name="widget_goals_preview_minutes" translatable="false">5</string>
     <string name="widget_goals_preview_status">Goal met</string>
     <string name="widget_goals_preview_streak">6-day streak</string>
+    <string name="shortcut_continue_short">Continue Reading</string>
+    <string name="shortcut_continue_long">Continue your book</string>
+    <string name="shortcut_player_short">Now Playing</string>
+    <string name="shortcut_player_long">Open the audiobook player</string>
+    <string name="tile_continue_label">Continue Reading</string>
 </resources>
