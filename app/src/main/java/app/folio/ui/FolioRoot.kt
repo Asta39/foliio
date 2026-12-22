@@ -81,6 +81,10 @@ sealed interface Route {
     data class Source(val sourceId: String) : Route
     /** A book from another free library, carried whole as [app.folio.data.sources.OnlineBook.toJson]. */
     data class OnlineBook(val json: String) : Route
+    data object Stats : Route
+    data object Highlights : Route
+    data object Words : Route
+    data class Author(val name: String) : Route
 }
 
 /** Writes the back stack as plain values (a tag and its fields per route) for the saved state. */
@@ -99,6 +103,10 @@ internal fun routeToList(route: Route): List<Any?> = when (route) {
     Route.Voices -> listOf("voices")
     is Route.Source -> listOf("source", route.sourceId)
     is Route.OnlineBook -> listOf("online", route.json)
+    Route.Stats -> listOf("stats")
+    Route.Highlights -> listOf("highlights")
+    Route.Words -> listOf("words")
+    is Route.Author -> listOf("author", route.name)
 }
 
 internal fun routeFromList(saved: List<Any?>): Route? = when (saved.firstOrNull()) {
@@ -111,6 +119,10 @@ internal fun routeFromList(saved: List<Any?>): Route? = when (saved.firstOrNull(
     "voices" -> Route.Voices
     "source" -> Route.Source(saved[1] as String)
     "online" -> Route.OnlineBook(saved[1] as String)
+    "stats" -> Route.Stats
+    "highlights" -> Route.Highlights
+    "words" -> Route.Words
+    "author" -> Route.Author(saved[1] as String)
     else -> null
 }
 
@@ -128,6 +140,10 @@ class Navigator(private val backStack: MutableList<Route>) {
     fun openVoices() { if (backStack.lastOrNull() != Route.Voices) backStack += Route.Voices }
     fun openSource(source: app.folio.data.sources.BookSource) { backStack += Route.Source(source.id) }
     fun openOnlineBook(book: app.folio.data.sources.OnlineBook) { backStack += Route.OnlineBook(book.toJson()) }
+    fun openStats() { backStack += Route.Stats }
+    fun openHighlights() { backStack += Route.Highlights }
+    fun openWords() { backStack += Route.Words }
+    fun openAuthor(name: String) { if (name.isNotBlank()) backStack += Route.Author(name.trim()) }
     fun back() { if (backStack.size > 1) backStack.removeAt(backStack.lastIndex) }
 }
 
@@ -184,6 +200,10 @@ fun FolioRoot(pendingOpen: Long? = null, openPlayer: Int = 0) {
                     entry<Route.OnlineBook> { route ->
                         OnlineBookScreen(route.json, navigator)
                     }
+                    entry<Route.Stats> { app.folio.ui.insights.StatsScreen(navigator) }
+                    entry<Route.Highlights> { app.folio.ui.insights.HighlightsScreen(navigator) }
+                    entry<Route.Words> { app.folio.ui.insights.WordsScreen(navigator) }
+                    entry<Route.Author> { route -> app.folio.ui.insights.AuthorScreen(route.name, navigator) }
                     entry<Route.Reader>(metadata = ReaderTransition) { route ->
                         ReaderScreen(route.libraryBookId, route.sharedKey, route.cover, navigator)
                     }

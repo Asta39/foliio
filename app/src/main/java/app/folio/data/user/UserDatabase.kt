@@ -100,6 +100,54 @@ data class Highlight(
     val createdAt: Long,
 )
 
+/**
+ * A word the reader looked up while reading, kept for the Word List. Review spaces words out by
+ * [box]: each right answer moves a word up a box and pushes its next review further away.
+ */
+@Entity(tableName = "saved_word", indices = [Index(value = ["word"], unique = true)])
+data class SavedWord(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    /** Lower case, as looked up. */
+    val word: String,
+    /** The first definition found, so review works offline. */
+    val definition: String,
+    val partOfSpeech: String?,
+    val bookId: Long?,
+    val bookTitle: String?,
+    val createdAt: Long,
+    /** 0 (new) to [MAX_BOX] (known). */
+    val box: Int = 0,
+    val dueAt: Long = createdAt,
+) {
+    companion object {
+        const val MAX_BOX = 5
+        /** Days until the next review after reaching each box. */
+        val BOX_DAYS = listOf(0, 1, 3, 7, 16, 35)
+    }
+}
+
+@Dao
+interface WordDao {
+    @Query("SELECT * FROM saved_word ORDER BY createdAt DESC")
+    fun observeAll(): Flow<List<SavedWord>>
+
+    @Query("SELECT * FROM saved_word WHERE dueAt <= :now AND box < ${SavedWord.MAX_BOX} ORDER BY dueAt LIMIT :limit")
+    suspend fun due(now: Long, limit: Int = 20): List<SavedWord>
+
+    @Query("SELECT * FROM saved_word")
+    suspend fun all(): List<SavedWord>
+
+    /** A word looked up again keeps its place in review. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(word: SavedWord): Long
+
+    @Query("UPDATE saved_word SET box = :box, dueAt = :dueAt WHERE id = :id")
+    suspend fun schedule(id: Long, box: Int, dueAt: Long)
+
+    @Query("DELETE FROM saved_word WHERE id = :id")
+    suspend fun delete(id: Long)
+}
+
 /** A shelf the reader makes in their library, like "Fantasy" or "Reading with Amani". */
 @Entity(tableName = "book_collection")
 data class BookCollection(
@@ -131,6 +179,16 @@ interface AnnotationDao {
 
     @Insert
     suspend fun insert(highlight: Highlight): Long
+
+    /** Every highlight in every book, newest first, for Highlights & Notes. */
+    @Query("SELECT * FROM highlight ORDER BY createdAt DESC")
+    fun observeAllHighlights(): Flow<List<Highlight>>
+
+    @Query("SELECT * FROM highlight")
+    suspend fun allHighlights(): List<Highlight>
+
+    @Query("SELECT * FROM bookmark")
+    suspend fun allBookmarks(): List<Bookmark>
 
     @Query("UPDATE highlight SET note = :note WHERE id = :id")
     suspend fun setNote(id: Long, note: String?)
@@ -256,8 +314,8 @@ interface EventDao {
 }
 
 @Database(
-    entities = [LibraryBook::class, ReadingEvent::class, Bookmark::class, Highlight::class, BookCollection::class, CollectionEntry::class],
-    version = 3,
+    entities = [LibraryBook::class, ReadingEvent::class, Bookmark::class, Highlight::class, BookCollection::class, CollectionEntry::class, SavedWord::class],
+    version = 4,
     exportSchema = false,
 )
 abstract class UserDatabase : RoomDatabase() {
@@ -265,12 +323,21 @@ abstract class UserDatabase : RoomDatabase() {
     abstract fun events(): EventDao
     abstract fun annotations(): AnnotationDao
     abstract fun collections(): CollectionDao
+    abstract fun words(): WordDao
 
     companion object {
         fun create(context: Context): UserDatabase =
             Room.databaseBuilder(context, UserDatabase::class.java, "user.db")
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
+
+        /** Version 4 adds the Word List. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `saved_word` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `word` TEXT NOT NULL, `definition` TEXT NOT NULL, `partOfSpeech` TEXT, `bookId` INTEGER, `bookTitle` TEXT, `createdAt` INTEGER NOT NULL, `box` INTEGER NOT NULL, `dueAt` INTEGER NOT NULL)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_saved_word_word` ON `saved_word` (`word`)")
+            }
+        }
 
         /** Version 3 records where books from the other free libraries came from. */
         val MIGRATION_2_3 = object : Migration(2, 3) {

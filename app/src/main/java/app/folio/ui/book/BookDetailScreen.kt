@@ -179,7 +179,16 @@ fun BookDetailScreen(catalogId: Int, navigator: Navigator) {
                     if (b != null) {
                         Text(b.title, style = Folio.type.title2, color = Folio.colors.label, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 32.dp))
                         Spacer(Modifier.height(4.dp))
-                        Text(b.author, style = Folio.type.subheadline, color = Folio.colors.secondaryLabel, textAlign = TextAlign.Center)
+                        // Tap the author for everything else by them.
+                        Text(
+                            b.author,
+                            style = Folio.type.subheadline,
+                            color = Folio.colors.accent,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button) { navigator.openAuthor(b.author.split(',').first()) }
+                                .padding(horizontal = 6.dp, vertical = 2.dp),
+                        )
                     }
                     Spacer(Modifier.height(20.dp))
                     Row(Modifier.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -350,6 +350,7 @@ class BookRepository(
         db.annotations().deleteBookmarksOf(book.id)
         db.annotations().deleteHighlightsOf(book.id)
         db.collections().removeBook(book.id)
+        app.folio.reader.ReaderViewModel.forgetBookAppearance(application.getSharedPreferences("reader", Application.MODE_PRIVATE), book.id)
         File(book.filePath).delete()
         book.coverPath?.let { File(it).delete() }
     }
