@@ -63,6 +63,7 @@ fun PdfTextPages(
     document: PdfDocument,
     startPage: Int,
     theme: ReaderTheme,
+    font: ReaderFont,
     fontScale: Double,
     onPageChanged: (Int) -> Unit,
     onToggleChrome: () -> Unit,
@@ -70,6 +71,8 @@ fun PdfTextPages(
     val list = rememberLazyListState(initialFirstVisibleItemIndex = startPage)
     LaunchedEffect(list) { snapshotFlow { list.firstVisibleItemIndex }.collect(onPageChanged) }
     val ink = Color(theme.text)
+    // A PDF's text has no font of its own here, so Book means the reading serif.
+    val family = (if (font == ReaderFont.Book) ReaderFont.Literata else font).composeFamily() ?: FontFamily.Serif
     LazyColumn(
         state = list,
         modifier = Modifier.fillMaxSize().background(Color(theme.background))
@@ -86,7 +89,7 @@ fun PdfTextPages(
                     emptyList<String>() -> Text("No text on this page. It may be a scan or a picture.", style = Folio.type.subheadline, color = ink.copy(alpha = 0.55f))
                     else -> SelectionContainer {
                         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            p.forEach { Text(it, color = ink, fontFamily = FontFamily.Serif, fontSize = (18 * fontScale).sp, lineHeight = (27 * fontScale).sp) }
+                            p.forEach { Text(it, color = ink, fontFamily = family, fontSize = (18 * fontScale).sp, lineHeight = (27 * fontScale).sp) }
                         }
                     }
                 }

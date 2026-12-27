@@ -85,6 +85,7 @@ import org.readium.navigator.common.OverflowController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -268,6 +269,7 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                     document = s.document,
                     startPage = pdfPage,
                     theme = shown.theme,
+                    font = appearance.font,
                     fontScale = appearance.fontScale,
                     onPageChanged = { pdfPage = it; vm.onPdfPage(it) },
                     onToggleChrome = { chromeVisible = !chromeVisible },
@@ -1046,7 +1048,14 @@ private fun AppearanceSheet(
             }
             Spacer(Modifier.height(16.dp))
 
-            Segmented(ReaderFont.entries, appearance.font, { it.label }) { font -> onChange { it.copy(font = font) } }
+            // Each name is set in its own font. "Source Serif" is the long one, so it gets more room.
+            Segmented(
+                ReaderFont.entries,
+                appearance.font,
+                { it.label },
+                family = { it.composeFamily() },
+                weight = { if (it == ReaderFont.SourceSerif) 1.5f else 1f },
+            ) { font -> onChange { it.copy(font = font) } }
             Spacer(Modifier.height(20.dp))
 
             SettingLabel("Line Spacing")
@@ -1104,7 +1113,14 @@ private fun SettingLabel(text: String) {
 
 /** A segmented control: one of [options], the chosen one raised on a card. */
 @Composable
-private fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit) {
+private fun <T> Segmented(
+    options: List<T>,
+    selected: T,
+    label: (T) -> String,
+    family: @Composable (T) -> FontFamily? = { null },
+    weight: (T) -> Float = { 1f },
+    onSelect: (T) -> Unit,
+) {
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Folio.colors.background).padding(4.dp),
     ) {
@@ -1113,10 +1129,12 @@ private fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, o
             Text(
                 label(option),
                 style = Folio.type.subheadline.copy(fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal),
+                fontFamily = family(option) ?: Folio.type.subheadline.fontFamily,
                 color = Folio.colors.label,
                 textAlign = TextAlign.Center,
+                maxLines = 1,
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(weight(option))
                     .clip(RoundedCornerShape(9.dp))
                     .background(if (isSelected) Folio.colors.card else Color.Transparent)
                     .selectable(isSelected, role = Role.Tab) { onSelect(option) }

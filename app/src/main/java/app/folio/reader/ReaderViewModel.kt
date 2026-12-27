@@ -70,12 +70,6 @@ enum class ReaderTheme(val label: String, val background: Int, val text: Int, va
     Night("Night", 0xFF121212.toInt(), 0xFFD6D3CD.toInt(), true),
 }
 
-enum class ReaderFont(val label: String, val family: FontFamily?) {
-    Book("Book", null),
-    Serif("Serif", FontFamily.SERIF),
-    Sans("Sans", FontFamily.SANS_SERIF),
-}
-
 /** Space between lines, as a multiple of the type size. */
 enum class LineSpacing(val label: String, val value: Double) { Tight("Tight", 1.3), Normal("Normal", 1.5), Loose("Loose", 1.8) }
 
@@ -124,7 +118,7 @@ data class ReaderAppearance(
         // Scrolling text has no page edge to frame it, so it takes more of the width.
         minMargins = margins.factor(scroll),
         maximalLineLength = if (scroll) SCROLL_MAX_LINE_LENGTH else null,
-        fontFamily = font.family,
+        fontFamily = font.family?.let { FontFamily(it) },
         fontSize = fontScale * textScale,
         scroll = scroll,
     )
@@ -354,7 +348,7 @@ class ReaderViewModel(
             return fail("Couldn't open this book: ${it.message}")
         }
         val saved = book.locatorJson?.let { json -> runCatching { Locator.fromJSON(JSONObject(json)) }.getOrNull() }
-        val factory = ReflowableWebRenditionFactory(application, publication)
+        val factory = ReflowableWebRenditionFactory(application, publication, readerWebConfiguration(_appearance.value.font))
             ?: return openFixed(book, publication, saved)
         val initial = saved?.let { locator ->
             ReflowableWebGoLocation(
@@ -797,7 +791,7 @@ class ReaderViewModel(
 
         fun loadAppearance(p: SharedPreferences, prefix: String = "") = ReaderAppearance(
             theme = ReaderTheme.entries.getOrElse(p.getInt(prefix + "theme", 0)) { ReaderTheme.Original },
-            font = ReaderFont.entries.getOrElse(p.getInt(prefix + "font", 0)) { ReaderFont.Book },
+            font = ReaderFont.byId(p.getInt(prefix + "font", 0)),
             fontScale = p.getFloat(prefix + "fontScale", 1f).toDouble(),
             scroll = p.getBoolean(prefix + "scroll", false),
             curl = p.getBoolean(prefix + "curl", true),
@@ -808,7 +802,7 @@ class ReaderViewModel(
 
         fun saveAppearance(p: SharedPreferences, a: ReaderAppearance, prefix: String = "") = p.edit {
             putInt(prefix + "theme", a.theme.ordinal)
-            putInt(prefix + "font", a.font.ordinal)
+            putInt(prefix + "font", a.font.id)
             putFloat(prefix + "fontScale", a.fontScale.toFloat())
             putBoolean(prefix + "scroll", a.scroll)
             putBoolean(prefix + "curl", a.curl)
