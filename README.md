@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84?logo=android&amp;logoColor=white" alt="Android 8.0 or later">
   <img src="https://img.shields.io/badge/Kotlin-2.5-7f52ff?logo=kotlin&amp;logoColor=white" alt="Kotlin 2.5">
   <img src="https://img.shields.io/badge/Jetpack%20Compose-UI-4285f4?logo=jetpackcompose&amp;logoColor=white" alt="Jetpack Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-blue" alt="Licence: GPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -140,6 +141,12 @@ The full list is in the [developer guide](docs/DEVELOPMENT.md#known-gaps).
 ## Contributing
 
 Bug reports and ideas are welcome in [Issues](https://github.com/Asta39/foliio/issues). For a pull request, read the [developer guide](docs/DEVELOPMENT.md) first. New book sources must be public domain or openly licensed, and must allow apps to download from them.
+
+## Licence
+
+Folio is free software, licensed under the [GNU General Public License, version 3](LICENSE). You can use it, study it, change it and share it; if you share a changed version, you share its source under the same licence.
+
+The licence covers Folio's own code. The books come under the terms shown for each library above, and the bundled reading fonts (Literata, Source Serif 4, Inter) under the SIL Open Font License, included beside them in `app/src/main/assets/fonts`.
 
 ## Acknowledgements
 
