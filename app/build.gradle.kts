@@ -37,6 +37,16 @@ android {
         // Project Gutenberg asks apps to send a way to reach the developer in their User-Agent.
         // The repository's page (and its issues) is that contact.
         buildConfigField("String", "CONTACT_URL", "\"https://github.com/Asta39/foliio\"")
+        // Read Aloud's natural voices download from this release (tools/voices/pack_voices.py).
+        buildConfigField("String", "VOICES_URL", "\"https://github.com/Asta39/foliio/releases/download/voices-1/\"")
+        // The speech library is native code. Phones are arm64-v8a or, if old, armeabi-v7a.
+        // Leaving out x86 keeps about 20 MB out of the APK; debug builds add x86_64 for emulators.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    lint {
+        // Deliberate: see abiFilters above. Folio isn't offered for Chromebooks.
+        disable += "ChromeOsAbiSupport"
     }
 
     buildFeatures {
@@ -52,6 +62,12 @@ android {
 
     packaging {
         resources.excludes.add("META-INF/*")
+        jniLibs {
+            // sherpa-onnx ships its C and C++ interfaces too; Folio uses only the JNI one.
+            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
+            // Compressed in the APK: about 10 MB to download for a phone's type rather than 27 MB.
+            useLegacyPackaging = true
+        }
     }
 
     // A release keystore is described in keystore.properties (never committed). Without one,
@@ -71,6 +87,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            ndk { abiFilters += "x86_64" }
+        }
         getByName("release") {
             // R8 removes unused code and optimises the rest; with the baseline profile this is
             // most of the difference between smooth and stuttering scrolling in Compose.
@@ -131,6 +150,9 @@ dependencies {
     implementation(libs.readium.navigator.web.reflowable)
     implementation(libs.readium.navigator.web.fixedlayout)
     implementation(libs.readium.navigator.media.tts)
+    // Read Aloud's natural voices (Piper). 1.13.8 is the last version with eSpeak NG built in,
+    // which pronounces words no dictionary lists; later versions only look words up.
+    implementation(libs.sherpa.onnx) { artifact { type = "aar" } }
     implementation(libs.jsoup)
 
     implementation(libs.haze)

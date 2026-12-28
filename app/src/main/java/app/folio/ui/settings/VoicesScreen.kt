@@ -41,11 +41,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.folio.data.voice.FolioVoice
+import app.folio.data.voice.VoiceState
+import app.folio.reader.PiperPreview
 import app.folio.reader.ReadAloudVoices
 import app.folio.reader.VoiceChoice
 import app.folio.reader.VoiceLibrary
 import app.folio.reader.voiceChoices
 import app.folio.reader.voiceLanguages
+import app.folio.reader.voiceSample
 import app.folio.ui.Navigator
 import app.folio.ui.appContainer
 import app.folio.ui.theme.Folio
@@ -74,10 +78,23 @@ fun VoicesScreen(navigator: Navigator) {
     var chosen by remember(shown) { mutableStateOf(ReadAloudVoices.chosen(prefs, shown)) }
     val speed = prefs.getFloat("ttsSpeed", 1f)
 
+    val folioVoices = container.voices
+    val folioStates by folioVoices.states.collectAsStateWithLifecycle()
+    val folioChosen by folioVoices.chosen.collectAsStateWithLifecycle()
+    val folioPreview = remember { PiperPreview() }
+    DisposableEffect(folioPreview) { onDispose { folioPreview.close() } }
+
     fun choose(choice: VoiceChoice?) {
         ReadAloudVoices.choose(prefs, shown, choice)
         chosen = choice?.name
+        folioPreview.stop()
         library.preview(choice?.name, shown, speed)
+    }
+    fun chooseFolio(voice: FolioVoice?) {
+        folioVoices.choose(voice)
+        library.stopPreview()
+        folioPreview.stop()
+        voice?.let(folioVoices::installed)?.let { folioPreview.play(it, voiceSample(voice.language), speed) }
     }
     fun download() {
         VoiceLibrary.downloadIntents(library.engine).firstNotNullOfOrNull { intent -> runCatching { context.startActivity(intent) }.getOrNull() }
@@ -100,19 +117,48 @@ fun VoicesScreen(navigator: Navigator) {
         )
         Text("Voice", style = Folio.type.largeTitle, color = Folio.colors.label, modifier = Modifier.padding(horizontal = 20.dp).semantics { heading() })
 
+        SectionTitle("Read Aloud With")
+        Group {
+            Column(Modifier.selectableGroup()) {
+                VoiceRow("Phone's Voice", "Any language", selected = folioChosen == null) { chooseFolio(null) }
+                FolioVoice.entries.forEach { voice ->
+                    Divider()
+                    when (val state = folioStates[voice]) {
+                        VoiceState.Ready -> VoiceRow(voice.label, "English books", selected = folioChosen == voice) { chooseFolio(voice) }
+                        is VoiceState.Downloading -> DownloadRow(voice.label, "Downloading…", "${(state.progress * 100).toInt()}%", onClick = null)
+                        else -> DownloadRow(voice.label, megabytes(folioVoices.downloadBytes(voice)) + " download", "Download") { folioVoices.download(voice) }
+                    }
+                }
+            }
+        }
+        val failed = folioStates.values.filterIsInstance<VoiceState.Failed>().firstOrNull()
+        Footnote(
+            failed?.message
+                ?: "Natural voices sound closer to a person reading. They download once, then run on your phone with no connection. They read English; books in other languages use the phone's voice.",
+        )
+        if (folioStates.values.any { it == VoiceState.Ready }) {
+            Group {
+                val onPhone = remember(folioStates) { folioVoices.bytesOnPhone() }
+                ActionRow("Remove Natural Voices (${megabytes(onPhone)})", color = Red) {
+                    folioPreview.stop()
+                    folioVoices.removeAll()
+                }
+            }
+        }
+
         val list = voices
         when {
             list == null -> Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Folio.colors.accent, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
             }
             list.isEmpty() -> {
-                SectionTitle("No Voices")
+                SectionTitle("Phone's Voices")
                 Group { ActionRow("Open Text-to-Speech Settings…", color = Folio.colors.accent, onClick = ::download) }
                 Footnote("Your phone has no text-to-speech voices yet, or no text-to-speech engine. Install one, such as Speech Services by Google, then come back here.")
             }
             else -> {
+                SectionTitle("Phone's Voices")
                 if (languages.size > 1) {
-                    SectionTitle("Language")
                     Group { LanguageRow(shown, languages, display) { language = it } }
                     Footnote("Each language keeps its own voice. Books are read in the voice chosen for their language.")
                 }
@@ -174,13 +220,16 @@ private fun VoiceRow(title: String, subtitle: String?, selected: Boolean, onClic
     }
 }
 
+private fun megabytes(bytes: Long) = "${(bytes / 1_000_000).coerceAtLeast(1)} MB"
+
+/** @param onClick null while there's nothing to tap, such as during a download. */
 @Composable
-private fun DownloadRow(title: String, subtitle: String, onClick: () -> Unit) {
+private fun DownloadRow(title: String, subtitle: String, action: String = "Download", onClick: (() -> Unit)?) {
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 52.dp)
-            .clickable(onClickLabel = "Download", role = Role.Button, onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(onClickLabel = action, role = Role.Button, onClick = onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -188,7 +237,7 @@ private fun DownloadRow(title: String, subtitle: String, onClick: () -> Unit) {
             Text(title, style = Folio.type.body, color = Folio.colors.label)
             Text(subtitle, style = Folio.type.footnote, color = Folio.colors.secondaryLabel)
         }
-        Text("Download", style = Folio.type.subheadline, color = Folio.colors.accent)
+        Text(action, style = Folio.type.subheadline, color = if (onClick != null) Folio.colors.accent else Folio.colors.secondaryLabel)
     }
 }
 

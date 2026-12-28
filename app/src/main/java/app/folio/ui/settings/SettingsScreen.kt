@@ -302,9 +302,10 @@ fun SettingsScreen(navigator: Navigator) {
             Divider()
             val phoneLanguage = remember { java.util.Locale.getDefault().language }
             val voice = remember(refresh, resumed) { ReadAloudVoices.label(container.readerPrefs, phoneLanguage) }
-            NavRow("Voice", voice ?: "Automatic") { navigator.openVoices() }
+            val natural by container.voices.chosen.collectAsStateWithLifecycle()
+            NavRow("Voice", natural?.label ?: voice ?: "Automatic") { navigator.openVoices() }
         }
-        Footnote("Read Aloud uses your phone's text-to-speech voices. Choose one, hear it, or download more.")
+        Footnote("Read Aloud speaks in your phone's text-to-speech voices or in a natural voice you download. Hear them and choose one under Voice.")
 
         SectionTitle("Audiobooks and Storage")
         val audioBytes by produceState(-1L, refresh) { value = withContext(Dispatchers.IO) { container.audioDownloads.totalBytes() } }

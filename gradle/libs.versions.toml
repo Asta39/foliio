@@ -11,6 +11,8 @@ navigation3 = "1.2.2"
 room = "2.8.5"
 work = "2.12.0"
 readium = "3.4.0"
+# The last version with eSpeak NG built in; see docs/DEVELOPMENT.md before raising it.
+sherpaOnnx = "1.13.8"
 haze = "2.2.0"
 coil = "3.7.0"
 palette = "1.1.0"
@@ -49,6 +51,7 @@ readium-navigator = { module = "org.readium.kotlin-toolkit:readium-navigator", v
 readium-navigator-web-reflowable = { module = "org.readium.kotlin-toolkit:readium-navigator-web-reflowable", version.ref = "readium" }
 readium-navigator-web-fixedlayout = { module = "org.readium.kotlin-toolkit:readium-navigator-web-fixedlayout", version.ref = "readium" }
 readium-navigator-media-tts = { module = "org.readium.kotlin-toolkit:readium-navigator-media-tts", version.ref = "readium" }
+sherpa-onnx = { module = "com.k2fsa.sherpa:sherpa-onnx", version.ref = "sherpaOnnx" }
 # Same version Readium uses; Folio reads chapter HTML to find where Read Aloud should start.
 jsoup = { module = "org.jsoup:jsoup", version = "1.23.2" }
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }

@@ -48,7 +48,7 @@ Most free reading apps feel like file browsers. Folio puts the covers first and 
 **Listening**
 * LibriVox audiobooks with chapters, 0.75–2× speed, a sleep timer, and lock-screen and notification controls
 * Download a whole audiobook to listen offline
-* Read Aloud reads any reflowable EPUB with your phone's text-to-speech voices and highlights each sentence as it goes
+* Read Aloud reads any reflowable EPUB and highlights each sentence as it goes, in your phone's text-to-speech voices or in a natural English voice that downloads once and runs on the phone
 
 **Your library**
 * **For You** recommendations learned from what you read and finish, never sent anywhere
@@ -107,7 +107,7 @@ Nothing is sent to a library until you open it or search it. The Gutenberg catal
 
 ## Privacy
 
-Folio has no backend. It connects only to the libraries above when you browse, listen or download, to Wiktionary when you use Look Up, and to GitHub for the weekly catalog refresh and when you check for updates. Your library, highlights, reading history and recommendations never leave your phone, except in Android's own backup if you have it switched on.
+Folio has no backend. It connects only to the libraries above when you browse, listen or download, to Wiktionary when you use Look Up, and to GitHub for the weekly catalog refresh, when you check for updates and when you download a Read Aloud voice. The natural voices speak on your phone: the text being read is never sent anywhere. Your library, highlights, reading history and recommendations never leave your phone, except in Android's own backup if you have it switched on.
 
 ## Build from source
 
@@ -132,7 +132,7 @@ The [developer guide](docs/DEVELOPMENT.md) covers the project layout, release bu
 
 ## Known limitations
 
-* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. Its voices are the ones your phone's text-to-speech engine has.
+* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. The natural voices read English only; other languages use the voices your phone's text-to-speech engine has.
 * PDF search and highlighting need Android 15 or later.
 * Books you imported yourself aren't in Google's cloud backup, so after restoring to a new phone you import them again.
 
@@ -148,6 +148,8 @@ Folio is free software, licensed under the [GNU General Public License, version 
 
 The licence covers Folio's own code. The books come under the terms shown for each library above, and the bundled reading fonts (Literata, Source Serif 4, Inter) under the SIL Open Font License, included beside them in `app/src/main/assets/fonts`.
 
+Read Aloud's natural voices are built on [eSpeak NG](https://github.com/espeak-ng/espeak-ng) (GPL-3.0-or-later), which is why Folio is GPL too, with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0) and [ONNX Runtime](https://onnxruntime.ai) (MIT). The two voices are [Piper](https://github.com/rhasspy/piper) voices trained by Bryce Beattie on public-domain recordings: the LJ Speech dataset and LibriVox.
+
 ## Acknowledgements
 
-Folio stands on the work of [Project Gutenberg](https://www.gutenberg.org), the [LibriVox](https://librivox.org) volunteers, the [Internet Archive](https://archive.org), [Standard Ebooks](https://standardebooks.org), [Wikisource](https://wikisource.org), [Unglue.it](https://unglue.it), [OAPEN](https://www.oapen.org), [Wiktionary](https://www.wiktionary.org) and the [Readium](https://readium.org) project.
+Folio stands on the work of [Project Gutenberg](https://www.gutenberg.org), the [LibriVox](https://librivox.org) volunteers, the [Internet Archive](https://archive.org), [Standard Ebooks](https://standardebooks.org), [Wikisource](https://wikisource.org), [Unglue.it](https://unglue.it), [OAPEN](https://www.oapen.org), [Wiktionary](https://www.wiktionary.org), the [Readium](https://readium.org) project, and [Piper](https://github.com/rhasspy/piper), [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) and [eSpeak NG](https://github.com/espeak-ng/espeak-ng) for the natural voices.
