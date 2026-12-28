@@ -6,6 +6,7 @@ import app.folio.settings.Appearance
 import android.app.Application
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.media.AudioManager
 import android.os.SystemClock
 import androidx.core.content.edit
 import androidx.lifecycle.ViewModel
@@ -248,6 +249,18 @@ class ReaderViewModel(
                     val failure = playback.state as? MediaNavigator.State.Failure
                     _readAloud.update { it?.copy(playing = playback.playWhenReady && failure == null, failed = failure?.let { "Read Aloud stopped: the voice couldn't continue." }) }
                     if (playback.state is MediaNavigator.State.Ended) stopReadAloud()
+                }
+            }
+            launch {
+                val audio = application.getSystemService(AudioManager::class.java)
+                val calls = CallPause(inCall = CallPause.isCall(audio.mode))
+                while (true) {
+                    when (calls.step(CallPause.isCall(audio.mode), navigator.playback.value.playWhenReady)) {
+                        CallPause.Action.Pause -> navigator.pause()
+                        CallPause.Action.Resume -> navigator.play()
+                        null -> Unit
+                    }
+                    delay(CallPause.CHECK_MILLIS)
                 }
             }
             val placer = SentencePlacer(publication)

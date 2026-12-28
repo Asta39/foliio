@@ -175,9 +175,9 @@ class PiperTtsPreferencesEditor(initial: PiperTtsPreferences) : PreferencesEdito
  * Readium still chooses the sentences, follows them on the page and owns the media controls;
  * this only says each sentence it's handed and reports when it starts and ends.
  *
- * Readium also asks for the phone's sound (audio focus) and pauses for calls, other apps and
- * unplugged headphones. Don't ask for it here too: the two requests take it from each other, and
- * Read Aloud pauses itself the moment it starts.
+ * Readium also asks for the phone's sound (audio focus) and pauses when another app starts playing
+ * or headphones are unplugged ([CallPause] covers calls). Don't ask for it here too: the two
+ * requests take it from each other, and Read Aloud pauses itself the moment it starts.
  */
 class PiperTtsEngine(
     private val speaker: PiperSpeaker,
