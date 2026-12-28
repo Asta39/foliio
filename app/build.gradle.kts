@@ -19,8 +19,8 @@ android {
         applicationId = "app.folio"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         // Where the weekly catalog job publishes its snapshot (a GitHub Release asset).
         buildConfigField(

@@ -42,7 +42,8 @@ Most free reading apps feel like file browsers. Folio puts the covers first and 
 **Reading**
 * Page curl, slide or continuous scroll, with themes (Original, Paper, Calm, Night), fonts, line spacing, margins and justified text
 * Highlights in five colours, notes, bookmarks, and search inside books, with highlights exportable as Markdown
-* Look Up any word (definitions from Wiktionary)
+* Look Up any word (definitions from Wiktionary), with a **Word List** that keeps the words you looked up and brings them back as flashcards
+* Every highlight and note from all your books in one searchable place
 * EPUB, fixed-layout EPUB (picture books, comics) with two-page spreads in landscape, and PDF
 
 **Listening**
@@ -54,9 +55,10 @@ Most free reading apps feel like file browsers. Folio puts the covers first and 
 * **For You** recommendations learned from what you read and finish, never sent anywhere
 * Collections, Want to Read, and "Open with" for EPUBs and PDFs from any app
 * Reading goals with daily minutes, streaks, rest days, a yearly books goal and **Your Year in Reading**
-* Home-screen widgets for Continue Reading and Reading Goals
+* **Reading Stats** for the week, the month and the year, with a year in review to share
+* Home-screen widgets for Continue Reading and Reading Goals, and a Quick Settings tile
 * Light, Dark or System appearance, and an optional photo banner on Home
-* Your library, places and highlights move to a new phone with Android's own backup
+* Your library, places and highlights move to a new phone with Android's own backup, or with a backup file you save yourself
 
 ## Screenshots
 
