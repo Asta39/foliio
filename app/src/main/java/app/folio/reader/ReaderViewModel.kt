@@ -52,9 +52,9 @@ import org.readium.navigator.web.reflowable.preferences.ReflowableWebPreferences
 import org.readium.r2.navigator.preferences.Color as ReadiumColor
 import org.readium.r2.navigator.preferences.FontFamily
 import org.readium.r2.navigator.preferences.TextAlign
-import org.readium.navigator.media.tts.AndroidTtsNavigator
 import org.readium.navigator.media.tts.AndroidTtsNavigatorFactory
 import org.readium.navigator.media.tts.TtsNavigator
+import org.readium.navigator.media.tts.TtsNavigatorFactory
 import org.readium.navigator.media.tts.android.AndroidTtsPreferences
 import org.readium.navigator.media.common.MediaNavigator
 import app.folio.widget.ContinueReadingWidget
@@ -68,12 +68,6 @@ enum class ReaderTheme(val label: String, val background: Int, val text: Int, va
     Paper("Paper", 0xFFF7F0E1.toInt(), 0xFF3A2F23.toInt(), false),
     Calm("Calm", 0xFFE9E2D0.toInt(), 0xFF2E2A24.toInt(), false),
     Night("Night", 0xFF121212.toInt(), 0xFFD6D3CD.toInt(), true),
-}
-
-enum class ReaderFont(val label: String, val family: FontFamily?) {
-    Book("Book", null),
-    Serif("Serif", FontFamily.SERIF),
-    Sans("Sans", FontFamily.SANS_SERIF),
 }
 
 /** Space between lines, as a multiple of the type size. */
@@ -124,7 +118,7 @@ data class ReaderAppearance(
         // Scrolling text has no page edge to frame it, so it takes more of the width.
         minMargins = margins.factor(scroll),
         maximalLineLength = if (scroll) SCROLL_MAX_LINE_LENGTH else null,
-        fontFamily = font.family,
+        fontFamily = font.family?.let { FontFamily(it) },
         fontSize = fontScale * textScale,
         scroll = scroll,
     )
@@ -206,7 +200,10 @@ class ReaderViewModel(
         loadAppearance(container.readerPrefs, if (_ownAppearance.value) bookPrefix(bookId) else ""),
     )
 
-    private var tts: AndroidTtsNavigator? = null
+    /** The Read Aloud in progress: Readium's navigator over the phone's voice or one of Folio's. */
+    private class ReadAloudVoice(val navigator: TtsNavigator<*, *, *, *>, val setSpeed: (Double) -> Unit)
+
+    private var tts: ReadAloudVoice? = null
     private var ttsJob: Job? = null
     private var lastLocator: Locator? = null
     private val _readAloud = MutableStateFlow<ReadAloud?>(null)
@@ -224,16 +221,27 @@ class ReaderViewModel(
         val speed = container.readerPrefs.getFloat("ttsSpeed", 1f).toDouble()
         _readAloud.value = ReadAloud(playing = false, sentence = null, speed = speed)
         ttsJob = viewModelScope.launch {
-            val factory = AndroidTtsNavigatorFactory(application, publication)
-                ?: return@launch failReadAloud("This book has no text to read aloud.")
-            val navigator = factory.createNavigator(
-                listener = object : TtsNavigator.Listener {
-                    override fun onStopRequested() = stopReadAloud()
-                },
-                initialLocator = lastLocator?.let { publication.readAloudStart(it) },
-                initialPreferences = ttsPreferences(speed),
-            ).getOrElse { return@launch failReadAloud("Read Aloud isn't available. Check that a text-to-speech engine is installed in Android's settings.") }
-            tts = navigator
+            val listener = object : TtsNavigator.Listener {
+                override fun onStopRequested() = stopReadAloud()
+            }
+            val start = lastLocator?.let { publication.readAloudStart(it) }
+            // One of Folio's natural voices if it's chosen and reads this book's language;
+            // otherwise, or if it can't start on this phone, the phone's own voice.
+            val voice = container.voices.voiceFor(publication.metadata.language?.code)?.let { installed ->
+                val provider = PiperTtsEngineProvider(installed)
+                TtsNavigatorFactory(application, publication, provider, provider.tokenizerFactory)
+                    ?.createNavigator(listener, start, PiperTtsPreferences(speed = speed))
+                    ?.getOrNull()
+                    ?.let { nav -> ReadAloudVoice(nav) { nav.submitPreferences(PiperTtsPreferences(speed = it)) } }
+            } ?: run {
+                val factory = AndroidTtsNavigatorFactory(application, publication)
+                    ?: return@launch failReadAloud("This book has no text to read aloud.")
+                val nav = factory.createNavigator(listener, start, ttsPreferences(speed))
+                    .getOrElse { return@launch failReadAloud("Read Aloud isn't available. Check that a text-to-speech engine is installed in Android's settings.") }
+                ReadAloudVoice(nav) { nav.submitPreferences(ttsPreferences(it)) }
+            }
+            val navigator = voice.navigator
+            tts = voice
             navigator.play()
             launch {
                 navigator.playback.collect { playback ->
@@ -251,19 +259,19 @@ class ReaderViewModel(
     }
 
     fun toggleReadAloud() {
-        val navigator = tts ?: return
+        val navigator = tts?.navigator ?: return
         if (navigator.playback.value.playWhenReady) navigator.pause() else navigator.play()
     }
 
-    fun nextSentence() { tts?.skipToNextUtterance() }
+    fun nextSentence() { tts?.navigator?.skipToNextUtterance() }
 
-    fun previousSentence() { tts?.skipToPreviousUtterance() }
+    fun previousSentence() { tts?.navigator?.skipToPreviousUtterance() }
 
     fun cycleReadAloudSpeed() {
         val current = _readAloud.value ?: return
         val next = ReadAloud.SPEEDS.firstOrNull { it > current.speed + 0.01 } ?: ReadAloud.SPEEDS.first()
         container.readerPrefs.edit { putFloat("ttsSpeed", next.toFloat()) }
-        tts?.submitPreferences(ttsPreferences(next))
+        tts?.setSpeed?.invoke(next)
         _readAloud.update { it?.copy(speed = next) }
     }
 
@@ -274,13 +282,13 @@ class ReaderViewModel(
     fun stopReadAloud() {
         ttsJob?.cancel()
         ttsJob = null
-        tts?.close()
+        tts?.navigator?.close()
         tts = null
         _readAloud.value = null
     }
 
     private fun failReadAloud(message: String) {
-        tts?.close()
+        tts?.navigator?.close()
         tts = null
         _readAloud.value = ReadAloud(playing = false, sentence = null, speed = 1.0, failed = message)
     }
@@ -354,7 +362,7 @@ class ReaderViewModel(
             return fail("Couldn't open this book: ${it.message}")
         }
         val saved = book.locatorJson?.let { json -> runCatching { Locator.fromJSON(JSONObject(json)) }.getOrNull() }
-        val factory = ReflowableWebRenditionFactory(application, publication)
+        val factory = ReflowableWebRenditionFactory(application, publication, readerWebConfiguration(_appearance.value.font))
             ?: return openFixed(book, publication, saved)
         val initial = saved?.let { locator ->
             ReflowableWebGoLocation(
@@ -797,7 +805,7 @@ class ReaderViewModel(
 
         fun loadAppearance(p: SharedPreferences, prefix: String = "") = ReaderAppearance(
             theme = ReaderTheme.entries.getOrElse(p.getInt(prefix + "theme", 0)) { ReaderTheme.Original },
-            font = ReaderFont.entries.getOrElse(p.getInt(prefix + "font", 0)) { ReaderFont.Book },
+            font = ReaderFont.byId(p.getInt(prefix + "font", 0)),
             fontScale = p.getFloat(prefix + "fontScale", 1f).toDouble(),
             scroll = p.getBoolean(prefix + "scroll", false),
             curl = p.getBoolean(prefix + "curl", true),
@@ -808,7 +816,7 @@ class ReaderViewModel(
 
         fun saveAppearance(p: SharedPreferences, a: ReaderAppearance, prefix: String = "") = p.edit {
             putInt(prefix + "theme", a.theme.ordinal)
-            putInt(prefix + "font", a.font.ordinal)
+            putInt(prefix + "font", a.font.id)
             putFloat(prefix + "fontScale", a.fontScale.toFloat())
             putBoolean(prefix + "scroll", a.scroll)
             putBoolean(prefix + "curl", a.curl)

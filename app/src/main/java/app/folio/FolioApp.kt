@@ -8,6 +8,7 @@ import androidx.work.ExistingWorkPolicy
 import app.folio.audio.AudioDownloads
 import app.folio.audio.AudioPlayer
 import app.folio.data.AppUpdates
+import app.folio.data.voice.FolioVoices
 import app.folio.data.Http
 import app.folio.data.books.BookRepository
 import app.folio.data.books.LibraryRestoreWorker
@@ -93,6 +94,8 @@ class AppContainer(app: Application) {
     val settings = AppSettings(app)
     /** Settings → Updates: checks GitHub for a newer Folio and hands it to Android's installer. */
     val updates = AppUpdates(app, appScope)
+    /** Read Aloud's natural voices: downloaded once, then spoken on the phone. */
+    val voices = FolioVoices(app, appScope, readerPrefs)
 
     /** Started activities; while any is, Folio is on screen. */
     private var started = 0
@@ -152,6 +155,8 @@ class AppContainer(app: Application) {
     fun resetPreferences() {
         settings.reset()
         readerPrefs.edit { clear() }
+        // Back to the phone's voice. Downloaded voices stay on the phone, ready to choose again.
+        voices.choose(null)
         _readerOptions.value = ReaderOptions()
         goals.resetSettings()
         audio.setSpeed(1f)

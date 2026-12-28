@@ -11,9 +11,9 @@ import androidx.compose.ui.unit.sp
 /**
  * Type scale modelled on Apple's text styles (Large Title 34, Body 17, Footnote 13...).
  *
- * Apple's SF Pro and New York fonts are licensed for Apple platforms only. Until open-licensed
- * fonts are bundled (planned: Inter for UI, Source Serif 4 for headings, Literata for reading,
- * all SIL OFL), headings use the system serif and everything else the system sans.
+ * Apple's SF Pro and New York fonts are licensed for Apple platforms only. Headings use the
+ * system serif and everything else the system sans. The reader has its own bundled fonts
+ * (reader/ReaderFonts.kt); Inter and Source Serif 4 from there could replace these two.
  * All sizes are in sp, so they follow the phone's font-size setting.
  */
 @Immutable

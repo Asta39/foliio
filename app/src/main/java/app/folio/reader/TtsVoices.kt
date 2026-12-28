@@ -146,6 +146,11 @@ class VoiceLibrary(context: Context) {
         engine.speak(voiceSample(language), TextToSpeech.QUEUE_FLUSH, null, "folio-voice-preview")
     }
 
+    /** Cuts a sample short, when another voice starts its own. */
+    fun stopPreview() {
+        tts?.stop()
+    }
+
     fun close() {
         tts?.stop()
         tts?.shutdown()

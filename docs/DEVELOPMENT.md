@@ -13,7 +13,7 @@ Everything a contributor or maintainer needs: how the app is put together, how t
 | Images | Coil 3, AndroidX Palette for cover-tinted cards |
 | Data | Room (library, reading signals), read-only SQLite (catalog, FTS4 search) |
 | Updates | WorkManager, weekly catalog download |
-| Audio | Media3 ExoPlayer + MediaSession (LibriVox streams); Readium TTS navigator over Android's text-to-speech for Read Aloud |
+| Audio | Media3 ExoPlayer + MediaSession (LibriVox streams); Readium TTS navigator for Read Aloud, over Android's text-to-speech or a Piper voice run by sherpa-onnx 1.13.8 |
 | Widget | `AppWidgetProvider` with RemoteViews (no Glance dependency) |
 
 Min SDK 26, target/compile SDK 37. AGP 9.5 with built-in Kotlin 2.5, Gradle 9.9.
@@ -30,16 +30,18 @@ app/src/main/java/app/folio/
     books/                 import from Files, download from Gutenberg and the other libraries, Readium parsing, restore after backup
     sources/               the other free libraries: feed parsers (SourceFeeds, unit tested) and fetching (OnlineSources)
     user/                  Room: library_book, reading_event, bookmark, highlight, collections
+    voice/                 Read Aloud's natural voices: the list, downloads and the chosen one (FolioVoices)
   recommend/
     Recommender.kt         pure-Kotlin recommender (unit tested)
     HomeFeed.kt            turns stored events into Home shelves
   goals/                   reading goals and streaks (pure logic, unit tested) and their Home card
   reader/                  Readium reader, themes, appearance, contents, search, highlights,
-                           Read Aloud (ReadAloudText.kt), Look Up (LookUp.kt)
+                           Read Aloud (ReadAloudText.kt, PiperTts.kt), Look Up (LookUp.kt)
   widget/                  Continue Reading home-screen widget
   ui/                      theme, tab bar, Home, Library, Search, book page, Listen
 design/icon/                     app icon artwork (PNG, 2048/1024/512)
 tools/catalog/build_catalog.py   builds the catalog SQLite
+tools/voices/pack_voices.py      packs Read Aloud's natural voices for a release
 .github/workflows/catalog.yml    runs it weekly, publishes a release asset
 ```
 
@@ -92,9 +94,16 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
    python3 tools/catalog/build_catalog.py --fetch --librivox --out app/src/main/assets/catalog/starter.sqlite
    ```
    That downloads Gutenberg's offline catalog (about 6 MB) and RDF archive (about 127 MB), and pages through the LibriVox API (about 10 minutes). An app update replaces the phone's copy only when the bundled one is newer.
-6. **Fonts.** Apple's SF Pro and New York are licensed for Apple platforms only. Add open-licensed fonts to `res/font` and point `ui/theme/Type.kt` at them (suggested: Inter for UI, Source Serif 4 for headings, Literata for reading; all SIL OFL).
-7. **App icon.** The artwork is in `design/icon/` (generated in Magnific; 1024 px for stores, 512 px for Google Play). The launcher icon is the artwork as the adaptive icon's background layer; the old outline drawing stays as the monochrome layer for Android 13's themed icons. Use the 512 px PNG as the Play Store icon.
-8. **Publishing a version.** Settings → Updates and stores such as Orion Store read this repository's GitHub releases. For each version:
+6. **Fonts.** Apple's SF Pro and New York are licensed for Apple platforms only, so Folio bundles open ones. The reader offers Literata, Source Serif 4 and Inter (`reader/ReaderFonts.kt`); the files are variable fonts in `app/src/main/assets/fonts`, taken unchanged from Google's fonts repository, each with its SIL Open Font License beside it. To add a font, put its upright and italic files and licence there and add a line to `ReaderFont` with a new id. The app's own screens still use the phone's serif and sans (`ui/theme/Type.kt`); Inter and Source Serif 4 are the candidates.
+7. **Read Aloud voices.** The natural voices aren't in the APK. `VOICES_URL` in `app/build.gradle.kts` points at this repository's `voices-1` release, which holds one zip per voice and `espeak-ng-data.zip` (pronunciation data every voice shares). That release must exist before a version with the voices ships; mark it a pre-release so it never becomes Latest. To build its files:
+   ```bash
+   gh release download tts-models --repo k2-fsa/sherpa-onnx --pattern 'vits-piper-en_US-ljspeech-medium-int8.tar.bz2' --pattern 'vits-piper-en_GB-cori-medium-int8.tar.bz2'
+   for f in vits-piper-*.tar.bz2; do tar -xjf "$f"; done
+   python3 tools/voices/pack_voices.py --out out vits-piper-en_US-ljspeech-medium-int8 vits-piper-en_GB-cori-medium-int8
+   ```
+   The script prints each zip's size and SHA-256, which must match `FolioVoice` and `EspeakData` in `data/voice/FolioVoices.kt`: the app refuses a download whose checksum differs. Packing the same input twice gives identical zips. To add a voice, read its `MODEL_CARD` first (many Piper voices were trained on recordings licensed for research only and can't ship), pack it, upload the zip and add a line to `FolioVoice`. A change to files already published needs a new release tag (`voices-2`) so installed versions keep working.
+8. **App icon.** The artwork is in `design/icon/` (generated in Magnific; 1024 px for stores, 512 px for Google Play). The launcher icon is the artwork as the adaptive icon's background layer; the old outline drawing stays as the monochrome layer for Android 13's themed icons. Use the 512 px PNG as the Play Store icon.
+9. **Publishing a version.** Settings → Updates and stores such as Orion Store read this repository's GitHub releases. For each version:
    * Raise `versionCode` and `versionName` in `app/build.gradle.kts`. Android only installs an update with a higher `versionCode`.
    * Build with the release key (`./gradlew :app:assembleRelease`) and check the signer.
    * Create a release tagged `v` + `versionName` (for example `v0.2.0`), mark it Latest, write the notes people will see in Settings, and attach the APK.
@@ -131,7 +140,7 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
 * **Audiobook player.** On a book page with a LibriVox recording, Listen opens the player. Behind the cover, title and progress bar is a blurred wash of the cover's own colours (`ui/listen/CoverWash.kt`: the cover shrunk to 12 × 18 px, saturated, stretched and blurred), fading into the page colour just above the controls. Behind the text the page colour is laid over it as thickly as that cover needs for 5.5:1 contrast (`veilFor`, unit tested). The player has chapters, 15 s back / 30 s forward, speed 0.75–2×, sleep timer (minutes or end of chapter), a mini player above the tab bar, and lock-screen and notification controls. Position is saved per audiobook.
 * **Offline audiobooks.** The download button on the player saves every chapter to the phone (the dialog shows the size, estimated at 64 kbps since LibriVox doesn't publish sizes, and an "Only over Wi-Fi" switch, on by default). It runs as a WorkManager job with a progress notification and a Cancel action, so it carries on when you leave the app, and retries if the network drops. Saved chapters play from the phone, with or without a connection; a tick marks them in the chapter list. The button's menu pauses or removes the download (`AudioDownloads.kt`).
 
-* **Reader settings.** The Aa sheet has line spacing (Tight, Normal, Loose), margins (Narrow, Normal, Wide) and Justify Text, alongside the theme, font and size. They're remembered for every book.
+* **Reader settings.** The Aa sheet has line spacing (Tight, Normal, Loose), margins (Narrow, Normal, Wide) and Justify Text, alongside the theme, font and size. The fonts are Book (the publisher's own), Literata, Source Serif and Inter, which ship with the app so they look the same on every phone; a PDF's text view uses them too, with Literata for Book. They're remembered for every book.
 * **Two-page spreads.** Fixed-layout books (picture books, comics) show two pages side by side whenever the window is wider than it is tall: in landscape, and on tablets and unfolded foldables. Turning the phone switches between one page and two.
 * **Look Up.** Select a word and pick Look Up (EPUB and PDF) for its definition: part of speech, numbered meanings and examples from Wiktionary's REST API, with Search the Web below. Wiktionary's content is CC BY-SA 4.0; the sheet credits it, as the licence requires. Offline, the sheet says so.
 * **Read Aloud.** The speaker button in a reflowable EPUB's top bar reads the book with Android's own text-to-speech, starting from the page on screen. The sentence being read is highlighted, and the page turns as the voice moves on. A small player at the bottom has back and forward a sentence, pause, speed (0.75–2×, remembered) and stop. Starting it pauses any audiobook. Readium reads the text; `ReadAloudText.kt` finds each sentence in the page's own text so the highlight lands exactly (see the notes in that file).
@@ -143,6 +152,7 @@ Measured on a 120 Hz phone (Android 17), scrolling Home: late frames fell from a
   * **Reading Goals and Notifications:** goals on/off, Count Audiobook Listening, Include PDFs, Goal Completion and Coaching (Android asks for notification permission only when one is switched on), and Clear Reading Goals Data.
   * **Reading:** Page Turns (Curl, Slide, Scroll), Tap Either Side to Turn Forward, Volume Buttons Turn Pages, Keep Screen On, Show Time and Battery, Show Time Left in Chapter (from your own pace in each book).
   * **Read Aloud:** speed, and **Voice** (`ui/settings/VoicesScreen.kt`): the phone's text-to-speech voices per language, grouped by region, with a sample when one is tapped. Voices are downloaded in the engine's own screen, and the list refreshes on return. The choice is kept per language (`ReadAloudVoices`) and handed to Readium, which falls back from "en-GB" to "en".
+  * **Natural voices** (top of the Voice screen, "Read Aloud With"): two English Piper voices, American and British, about 13 MB each plus 9 MB of shared pronunciation data the first time. `FolioVoices` downloads them from the `voices-1` release into `filesDir/voices`, checks each zip's SHA-256 and unpacks it; the folder is in no backup, because a voice downloads again in seconds. When one is chosen and the book is in English (or doesn't say), `ReaderViewModel` gives Readium a `PiperTtsEngine` instead of Android's: sherpa-onnx turns each sentence into sound on two threads and `PiperSpeaker` plays it through an `AudioTrack`. (Don't use the library's `generateWithCallback`: its native code needs a method Kotlin's lambdas don't have, and the app aborts.) The next sentence is made while the current one plays (`ReadAhead.kt`), so there's no wait between sentences. Readium still picks the sentences, moves the highlight, owns the media controls and holds audio focus; a second focus request in the engine makes Read Aloud pause itself. If the voice can't start, Read Aloud uses the phone's voice. sherpa-onnx is pinned to 1.13.8, the last version with eSpeak NG built in, which pronounces names and invented words; 2.x only looks words up in a list and skips the rest. eSpeak NG is GPL-3.0-or-later, which is why Folio is GPL-3.0. The library comes from the project's GitHub releases (an ivy repository in `settings.gradle.kts`), and only its JNI library and ONNX Runtime are packaged, for arm64-v8a and armeabi-v7a (debug builds add x86_64 for emulators).
   * **Scroll mode margins:** text runs to about 22dp from the edges (Narrow 11dp, Wide 40dp). Readium 3.4 divides the line length by the font size, which current WebViews don't undo, so Folio appends one rule to Readium CSS at build time (`src/main/readium-css/folio-after.css`, `patchReadiumCss` in `app/build.gradle.kts`). The patch is regenerated from whichever Readium version is in use.
   * **Audiobooks and Storage:** Download on Wi-Fi Only, downloaded audiobooks' size with Remove All Downloads, and the cover cache with Clear Cover Cache.
   * **Privacy:** Reset Recommendations (moved here from Home's ••• menu) and Clear Reading History.
@@ -164,7 +174,8 @@ Ideas for making people want to read more, and what Apple does, are in [reading-
 ## Known gaps
 
 * PDF text selection and search need Android 15 or later. On older phones PDFs can be read and bookmarked, but not searched or highlighted.
-* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. Its voice and languages are whatever text-to-speech engine the phone has.
+* Read Aloud works in reflowable EPUBs, not fixed-layout books or PDFs. The natural voices read English only; other languages are whatever the phone's text-to-speech engine has.
+* The natural voices don't highlight word by word (the phone's voices don't either), and the speech library is built for arm64-v8a and armeabi-v7a only. On other phone types Read Aloud falls back to the phone's voice.
 * On Android System WebView older than 128, with a text size other than 100%, highlights (including Read Aloud's) sit a little to the side on pages after a chapter's first. Phones that update WebView through Google Play are well past 128.
 * Imported books aren't in Google's cloud backup (see above). Re-importing one after a restore adds it as a new book rather than reattaching its old highlights.
 * Look Up in fixed-layout books hasn't been checked on a device.
