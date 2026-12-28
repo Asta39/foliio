@@ -33,8 +33,8 @@
 
 Most free reading apps feel like file browsers. Folio puts the covers first and keeps everything else quiet, so it feels like a bookshop shelf rather than a folder of downloads.
 
-* **78,518 Project Gutenberg books ship with the app.** Browsing and search work offline, and a book downloads the moment you tap **Get**.
-* **12,043 LibriVox audiobooks**, plus four more free libraries: Standard Ebooks, Wikisource, Unglue.it and OAPEN.
+* **78,572 Project Gutenberg books ship with the app.** Browsing and search work offline, and a book downloads the moment you tap **Get**.
+* **12,060 LibriVox audiobooks**, plus four more free libraries: Standard Ebooks, Wikisource, Unglue.it and OAPEN.
 * **Everything stays on your phone.** Recommendations are worked out on the device. There's no Folio server, no account and no analytics.
 
 ## Features
@@ -98,8 +98,8 @@ Folio only offers books that are in the public domain or openly licensed, from l
 
 | Library | What it offers | Rights |
 |---|---|---|
-| [Project Gutenberg](https://www.gutenberg.org) | 78,518 books, built into the app's catalog | Public domain in the United States; check your local law |
-| [LibriVox](https://librivox.org) | 12,043 audiobooks, read by volunteers and streamed from the Internet Archive | Public domain |
+| [Project Gutenberg](https://www.gutenberg.org) | 78,572 books, built into the app's catalog | Public domain in the United States; check your local law |
+| [LibriVox](https://librivox.org) | 12,060 audiobooks, read by volunteers and streamed from the Internet Archive | Public domain |
 | [Standard Ebooks](https://standardebooks.org) | Newest releases of their carefully produced editions | Public domain |
 | [Wikisource](https://en.wikisource.org) | About 700 complete, proofread works, plus search | Public domain texts; formatting CC BY-SA |
 | [Unglue.it](https://unglue.it) | Popular free EPUBs | Creative Commons, shown on each book |
