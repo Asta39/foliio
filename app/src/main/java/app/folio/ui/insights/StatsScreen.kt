@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -39,7 +40,6 @@ import app.folio.ui.Navigator
 import app.folio.ui.appContainer
 import app.folio.ui.theme.Folio
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -162,13 +162,15 @@ fun StatsScreen(navigator: Navigator) {
 private fun WeekChart(s: ReadingStats) {
     val max = s.lastSevenDays.maxOf { it.minutes }.coerceAtLeast(1.0)
     val total = s.lastSevenDays.sumOf { it.minutes }
+    // Read from the configuration, so the day names follow a change of language.
+    val locale = LocalConfiguration.current.locales[0]
     Card {
         Label("Last 7 Days")
         Text(formatMinutes(total), style = Folio.type.title2, color = Folio.colors.label)
         Spacer(Modifier.height(12.dp))
         Row(
             Modifier.fillMaxWidth().height(120.dp).semantics {
-                contentDescription = s.lastSevenDays.joinToString { "${it.day.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())} ${formatMinutes(it.minutes)}" }
+                contentDescription = s.lastSevenDays.joinToString { "${it.day.dayOfWeek.getDisplayName(TextStyle.FULL, locale)} ${formatMinutes(it.minutes)}" }
             },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Bottom,
@@ -179,7 +181,7 @@ private fun WeekChart(s: ReadingStats) {
                     Box(Modifier.width(18.dp).weight(1f, fill = false).fillMaxHeight(fraction).clip(RoundedCornerShape(4.dp))
                         .background(if (i == s.lastSevenDays.lastIndex) Folio.colors.accent else Folio.colors.accent.copy(alpha = 0.45f)))
                     Spacer(Modifier.height(6.dp))
-                    Text(d.day.dayOfWeek.getDisplayName(TextStyle.NARROW, Locale.getDefault()), style = Folio.type.footnote, color = Folio.colors.secondaryLabel)
+                    Text(d.day.dayOfWeek.getDisplayName(TextStyle.NARROW, locale), style = Folio.type.footnote, color = Folio.colors.secondaryLabel)
                 }
             }
         }
