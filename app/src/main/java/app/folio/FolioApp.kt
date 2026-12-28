@@ -21,6 +21,7 @@ import app.folio.data.user.UserDatabase
 import app.folio.goals.CoachingWorker
 import app.folio.goals.Goals
 import app.folio.reader.ReaderOptions
+import app.folio.data.Backup
 import app.folio.recommend.HomeFeed
 import app.folio.settings.AppSettings
 import coil3.ImageLoader
@@ -77,6 +78,7 @@ class AppContainer(app: Application) {
     val catalog = CatalogStore(app)
     val readium = ReadiumServices(app)
     val books = BookRepository(app, db, readium)
+    val backup = Backup(app, db)
     /** The free libraries besides Project Gutenberg: Standard Ebooks, Wikisource, Unglue.it, OAPEN. */
     val sources = OnlineSources()
     val readerPrefs = app.getSharedPreferences("reader", Application.MODE_PRIVATE)

@@ -76,7 +76,25 @@
                 <data android:mimeType="application/epub+zip" />
                 <data android:mimeType="application/pdf" />
             </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
         </activity>
+
+        <!-- Quick Settings tile: opens the book you were last reading. -->
+        <service
+            android:name=".widget.ContinueReadingTile"
+            android:exported="true"
+            android:icon="@drawable/ic_qs_book"
+            android:label="@string/tile_continue_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.ACTIVE_TILE"
+                android:value="false" />
+        </service>
 
         <service
             android:name=".audio.PlaybackService"

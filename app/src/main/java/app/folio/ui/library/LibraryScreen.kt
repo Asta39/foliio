@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -96,7 +97,15 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
         .map { entries -> entries.groupBy({ it.bookId }, { it.collectionId }).mapValues { it.value.toSet() } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
-    val books: StateFlow<List<LibraryBook>> = combine(container.db.library().observeRecent(), sort, selected, membership) { list, s, sel, members ->
+    /** A book the reader just removed: hidden at once, deleted only once the Undo bar has gone. */
+    val pendingRemoval = MutableStateFlow<LibraryBook?>(null)
+    private var removalJob: kotlinx.coroutines.Job? = null
+
+    private val visible = combine(container.db.library().observeRecent(), pendingRemoval) { list, gone ->
+        if (gone == null) list else list.filter { it.id != gone.id }
+    }
+
+    val books: StateFlow<List<LibraryBook>> = combine(visible, sort, selected, membership) { list, s, sel, members ->
         val shown = if (sel == null) list else list.filter { sel in members[it.id].orEmpty() }
         when (s) {
             LibrarySort.Recent -> shown
@@ -143,7 +152,40 @@ class LibraryViewModel(private val container: AppContainer) : ViewModel() {
     fun markFinished(book: LibraryBook) = viewModelScope.launch {
         if (container.books.markFinished(book)) container.goals.celebrate(book)
     }
-    fun remove(book: LibraryBook) = viewModelScope.launch { container.books.remove(book) }
+    /**
+     * Hides the book and offers Undo for a few seconds before deleting it. Removing a second book
+     * finishes the first removal straight away. If the app is closed first, the book simply stays.
+     */
+    fun remove(book: LibraryBook) {
+        commitRemoval()
+        pendingRemoval.value = book
+        removalJob = viewModelScope.launch {
+            kotlinx.coroutines.delay(UNDO_WINDOW_MS)
+            commitRemoval()
+        }
+    }
+
+    fun undoRemove() {
+        removalJob?.cancel()
+        removalJob = null
+        pendingRemoval.value = null
+    }
+
+    private fun commitRemoval() {
+        removalJob?.cancel()
+        removalJob = null
+        val book = pendingRemoval.value ?: return
+        pendingRemoval.value = null
+        // The app scope, so leaving the Library doesn't cancel a delete the reader already let go.
+        container.appScope.launch { container.books.remove(book) }
+    }
+
+    override fun onCleared() {
+        // Leaving the screen: the Undo bar is gone, so the removal stands.
+        commitRemoval()
+    }
+
+    companion object { const val UNDO_WINDOW_MS = 5_000L }
 }
 
 @Composable
@@ -156,6 +198,7 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
     val collections by vm.collections.collectAsStateWithLifecycle()
     val membership by vm.membership.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
+    val pendingRemoval by vm.pendingRemoval.collectAsStateWithLifecycle()
     val current = collections.firstOrNull { it.id == selected }
     val context = LocalContext.current
     var menu by remember { mutableStateOf(false) }
@@ -168,6 +211,7 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
     }
     val openPicker = { picker.launch(arrayOf("application/epub+zip", "application/pdf")) }
 
+    Box(Modifier.fillMaxSize()) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
         modifier = Modifier.fillMaxSize(),
@@ -183,6 +227,10 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text("Add Book or PDF from Files…") }, onClick = { menu = false; openPicker() })
                         DropdownMenuItem(text = { Text("New Collection…") }, onClick = { menu = false; naming = NameDialog.New(null) })
+                        HorizontalDivider()
+                        DropdownMenuItem(text = { Text("Highlights & Notes") }, onClick = { menu = false; navigator.openHighlights() })
+                        DropdownMenuItem(text = { Text("Word List") }, onClick = { menu = false; navigator.openWords() })
+                        DropdownMenuItem(text = { Text("Reading Stats") }, onClick = { menu = false; navigator.openStats() })
                         if (current != null) {
                             DropdownMenuItem(text = { Text("Rename Collection…") }, onClick = { menu = false; naming = NameDialog.Rename(current) })
                             DropdownMenuItem(
@@ -235,6 +283,15 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
         }
     }
 
+    pendingRemoval?.let { book ->
+        UndoBar(
+            text = "Removed “${book.title}”",
+            onUndo = vm::undoRemove,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 104.dp),
+        )
+    }
+    }
+
     choosingFor?.let { book ->
         CollectionPicker(
             book = book,
@@ -258,6 +315,28 @@ fun LibraryScreen(navigator: Navigator, onBrowse: () -> Unit) {
                 naming = null
             },
             onDismiss = { naming = null },
+        )
+    }
+}
+
+/** The bar that offers to bring a removed book back. */
+@Composable
+private fun UndoBar(text: String, onUndo: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(Folio.colors.label)
+            .semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }
+            .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text, style = Folio.type.subheadline, color = Folio.colors.groupedBackground, maxLines = 1, modifier = Modifier.weight(1f))
+        Text(
+            "Undo",
+            style = Folio.type.headline,
+            color = Folio.colors.accent,
+            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onUndo).padding(horizontal = 12.dp, vertical = 10.dp),
         )
     }
 }

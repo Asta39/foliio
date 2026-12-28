@@ -198,7 +198,13 @@ class ReaderViewModel(
     private val _state = MutableStateFlow<ReaderUiState>(ReaderUiState.Loading(null))
     val state: StateFlow<ReaderUiState> = _state.asStateFlow()
 
-    private val _appearance = MutableStateFlow(loadAppearance(container.readerPrefs))
+    /** True when this book keeps its own look instead of the one every other book shares. */
+    private val _ownAppearance = MutableStateFlow(container.readerPrefs.getBoolean(ownKey(bookId), false))
+    val ownAppearance: StateFlow<Boolean> = _ownAppearance.asStateFlow()
+
+    private val _appearance = MutableStateFlow(
+        loadAppearance(container.readerPrefs, if (_ownAppearance.value) bookPrefix(bookId) else ""),
+    )
 
     private var tts: AndroidTtsNavigator? = null
     private var ttsJob: Job? = null
@@ -641,8 +647,41 @@ class ReaderViewModel(
     fun updateAppearance(transform: (ReaderAppearance) -> ReaderAppearance) {
         val next = transform(_appearance.value)
         _appearance.value = next
-        saveAppearance(container.readerPrefs, next)
+        saveAppearance(container.readerPrefs, next, if (_ownAppearance.value) bookPrefix(bookId) else "")
         applyPreferences()
+    }
+
+    /** Keeps a looked-up word for the Word List; a word already there keeps its review progress. */
+    fun saveWord(word: String, sense: WordSense) = viewModelScope.launch {
+        val definition = sense.definitions.firstOrNull()?.text ?: return@launch
+        val book = container.db.library().get(bookId)
+        container.db.words().insert(
+            app.folio.data.user.SavedWord(
+                word = word.lowercase(),
+                definition = definition,
+                partOfSpeech = sense.partOfSpeech.lowercase(),
+                bookId = bookId,
+                bookTitle = book?.title,
+                createdAt = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    /**
+     * On: this book starts from the shared look and changes from then on stay with it. Off: it
+     * goes back to the shared look, and its own settings are forgotten.
+     */
+    fun setOwnAppearance(on: Boolean) {
+        val p = container.readerPrefs
+        if (on) {
+            saveAppearance(p, _appearance.value, bookPrefix(bookId))
+            p.edit { putBoolean(ownKey(bookId), true) }
+        } else {
+            forgetBookAppearance(p, bookId)
+            _appearance.value = loadAppearance(p)
+            applyPreferences()
+        }
+        _ownAppearance.value = on
     }
 
     /** Also called when the phone switches between light and dark. */
@@ -740,31 +779,42 @@ class ReaderViewModel(
         (state.value as? ReaderUiState.PdfReady)?.document?.let { container.appScope.launch { it.close() } }
     }
 
-    private companion object {
+    companion object {
         /** About how long the cover zoom takes to settle (see sharedBook's spring). */
         const val ZOOM_MILLIS = 550L
         const val MAX_RESULTS = 500
 
-        fun loadAppearance(p: SharedPreferences) = ReaderAppearance(
-            theme = ReaderTheme.entries.getOrElse(p.getInt("theme", 0)) { ReaderTheme.Original },
-            font = ReaderFont.entries.getOrElse(p.getInt("font", 0)) { ReaderFont.Book },
-            fontScale = p.getFloat("fontScale", 1f).toDouble(),
-            scroll = p.getBoolean("scroll", false),
-            curl = p.getBoolean("curl", true),
-            lineSpacing = LineSpacing.entries.getOrElse(p.getInt("lineSpacing", 1)) { LineSpacing.Normal },
-            margins = Margins.entries.getOrElse(p.getInt("margins", 1)) { Margins.Normal },
-            justify = p.getBoolean("justify", false),
+        /** Where one book's own look is stored, next to the shared keys. */
+        fun bookPrefix(bookId: Long) = "book-$bookId-"
+        private fun ownKey(bookId: Long) = "ownLook-$bookId"
+        private val APPEARANCE_KEYS = listOf("theme", "font", "fontScale", "scroll", "curl", "lineSpacing", "margins", "justify")
+
+        /** Drops a book's own look, when it's switched off or the book leaves the library. */
+        fun forgetBookAppearance(p: SharedPreferences, bookId: Long) = p.edit {
+            remove(ownKey(bookId))
+            APPEARANCE_KEYS.forEach { remove(bookPrefix(bookId) + it) }
+        }
+
+        fun loadAppearance(p: SharedPreferences, prefix: String = "") = ReaderAppearance(
+            theme = ReaderTheme.entries.getOrElse(p.getInt(prefix + "theme", 0)) { ReaderTheme.Original },
+            font = ReaderFont.entries.getOrElse(p.getInt(prefix + "font", 0)) { ReaderFont.Book },
+            fontScale = p.getFloat(prefix + "fontScale", 1f).toDouble(),
+            scroll = p.getBoolean(prefix + "scroll", false),
+            curl = p.getBoolean(prefix + "curl", true),
+            lineSpacing = LineSpacing.entries.getOrElse(p.getInt(prefix + "lineSpacing", 1)) { LineSpacing.Normal },
+            margins = Margins.entries.getOrElse(p.getInt(prefix + "margins", 1)) { Margins.Normal },
+            justify = p.getBoolean(prefix + "justify", false),
         )
 
-        fun saveAppearance(p: SharedPreferences, a: ReaderAppearance) = p.edit {
-            putInt("theme", a.theme.ordinal)
-            putInt("font", a.font.ordinal)
-            putFloat("fontScale", a.fontScale.toFloat())
-            putBoolean("scroll", a.scroll)
-            putBoolean("curl", a.curl)
-            putInt("lineSpacing", a.lineSpacing.ordinal)
-            putInt("margins", a.margins.ordinal)
-            putBoolean("justify", a.justify)
+        fun saveAppearance(p: SharedPreferences, a: ReaderAppearance, prefix: String = "") = p.edit {
+            putInt(prefix + "theme", a.theme.ordinal)
+            putInt(prefix + "font", a.font.ordinal)
+            putFloat(prefix + "fontScale", a.fontScale.toFloat())
+            putBoolean(prefix + "scroll", a.scroll)
+            putBoolean(prefix + "curl", a.curl)
+            putInt(prefix + "lineSpacing", a.lineSpacing.ordinal)
+            putInt(prefix + "margins", a.margins.ordinal)
+            putBoolean(prefix + "justify", a.justify)
         }
     }
 }

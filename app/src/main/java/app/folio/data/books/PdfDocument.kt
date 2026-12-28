@@ -88,6 +88,15 @@ class PdfDocument private constructor(
         }
     }
 
+    /** The text layer of page [index], or "" for a scanned page with none. */
+    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    suspend fun pageText(index: Int): String = lock.withLock {
+        if (closed) return@withLock ""
+        withContext(Dispatchers.IO) {
+            runCatching { renderer.openPage(index).use { page -> page.textContents.joinToString("") { it.text } } }.getOrDefault("")
+        }
+    }
+
     /**
      * The text between two points on page [index] (in page points). The same point twice selects
      * the word under it. Null where there's no text, as on a scanned page.

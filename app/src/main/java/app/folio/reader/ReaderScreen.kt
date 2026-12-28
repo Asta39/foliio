@@ -138,6 +138,9 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
     val vm: ReaderViewModel = viewModel(key = "reader-$libraryBookId") { ReaderViewModel(application, container, libraryBookId) }
     val state by vm.state.collectAsStateWithLifecycle()
     val appearance by vm.appearance.collectAsStateWithLifecycle()
+    val ownAppearance by vm.ownAppearance.collectAsStateWithLifecycle()
+    /** PDFs only: the page's text reflowed in the reader's theme instead of the printed page. */
+    var pdfTextMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var chromeVisible by remember { mutableStateOf(true) }
     var showAppearance by remember { mutableStateOf(false) }
     var pdfShown by remember { mutableStateOf(false) }
@@ -259,7 +262,17 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                 Spacer(Modifier.height(16.dp))
                 Text("Close", color = Folio.colors.accent, modifier = Modifier.clickable { navigator.back() }.padding(12.dp))
             }
-            is ReaderUiState.PdfReady -> PdfPages(
+            is ReaderUiState.PdfReady -> if (pdfTextMode && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                LaunchedEffect(Unit) { pdfShown = true }
+                PdfTextPages(
+                    document = s.document,
+                    startPage = pdfPage,
+                    theme = shown.theme,
+                    fontScale = appearance.fontScale,
+                    onPageChanged = { pdfPage = it; vm.onPdfPage(it) },
+                    onToggleChrome = { chromeVisible = !chromeVisible },
+                )
+            } else PdfPages(
                 document = s.document,
                 listState = pdfList,
                 startPage = s.startPage,
@@ -427,6 +440,17 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
                         )
                     }
                     Spacer(Modifier.width(8.dp))
+                }
+                // PDFs: switch between the pages as printed and their text, reflowed to fit.
+                if (isPdf && opened && app.folio.data.books.PdfDocument.canSelect) {
+                    ChromeButton(
+                        onClick = { pdfTextMode = !pdfTextMode },
+                        description = if (pdfTextMode) "Show pages" else "Show as text",
+                        page = pageColor,
+                        ink = inkColor,
+                    ) {
+                        Text(if (pdfTextMode) "Pg" else "Tt", color = if (pdfTextMode) Folio.colors.accent else inkColor, fontFamily = SerifDisplay, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    }
                 }
                 // Fixed-layout pages keep the publisher's type, so there's nothing to adjust.
                 if (!isPdf && fixed == null) {
@@ -596,7 +620,7 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
         }
     }
 
-    lookUp?.let { LookUpSheet(it, onDismiss = { lookUp = null }) }
+    lookUp?.let { LookUpSheet(it, onDismiss = { lookUp = null }, onFound = vm::saveWord) }
     openHighlight?.let { (id, editNote) ->
         val h = highlights.firstOrNull { it.id == id }
         if (h != null) {
@@ -612,7 +636,13 @@ fun ReaderScreen(libraryBookId: Long, sharedKey: String, cover: String?, navigat
     }
 
     if (showAppearance) {
-        AppearanceSheet(appearance, onChange = vm::updateAppearance, onDismiss = { showAppearance = false })
+        AppearanceSheet(
+            appearance,
+            onChange = vm::updateAppearance,
+            ownAppearance = ownAppearance,
+            onOwnAppearance = vm::setOwnAppearance,
+            onDismiss = { showAppearance = false },
+        )
     }
 }
 
@@ -980,7 +1010,13 @@ private fun Color.compositeOver(background: Color): Color {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AppearanceSheet(appearance: ReaderAppearance, onChange: ((ReaderAppearance) -> ReaderAppearance) -> Unit, onDismiss: () -> Unit) {
+private fun AppearanceSheet(
+    appearance: ReaderAppearance,
+    onChange: ((ReaderAppearance) -> ReaderAppearance) -> Unit,
+    ownAppearance: Boolean,
+    onOwnAppearance: (Boolean) -> Unit,
+    onDismiss: () -> Unit,
+) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
@@ -1021,6 +1057,15 @@ private fun AppearanceSheet(appearance: ReaderAppearance, onChange: ((ReaderAppe
             Spacer(Modifier.height(16.dp))
 
             SwitchRow("Justify Text", appearance.justify) { on -> onChange { it.copy(justify = on) } }
+            Spacer(Modifier.height(10.dp))
+            SwitchRow("Keep for This Book Only", ownAppearance, onOwnAppearance)
+            Text(
+                if (ownAppearance) "Changes here apply to this book. Turn off to go back to your usual settings."
+                else "Changes here apply to every book.",
+                style = Folio.type.footnote,
+                color = Folio.colors.secondaryLabel,
+                modifier = Modifier.padding(start = 4.dp, top = 4.dp),
+            )
             Spacer(Modifier.height(10.dp))
 
             Row(

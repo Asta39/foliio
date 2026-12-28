@@ -89,7 +89,8 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handle(intent: Intent?) {
-        if (intent?.getBooleanExtra(EXTRA_OPEN_PLAYER, false) == true) {
+        val container = (application as FolioApp).container
+        if (intent?.action == ACTION_OPEN_PLAYER || intent?.getBooleanExtra(EXTRA_OPEN_PLAYER, false) == true) {
             openPlayer++
             return
         }
@@ -98,8 +99,12 @@ class MainActivity : ComponentActivity() {
             openedBook = it
             return
         }
+        // App shortcut and Quick Settings tile: the book last read, or just the app if there's none.
+        if (intent?.action == ACTION_CONTINUE_READING) {
+            lifecycleScope.launch { container.db.library().continueReading()?.let { openedBook = it.id } }
+            return
+        }
         val uri = intent?.takeIf { it.action == Intent.ACTION_VIEW }?.data ?: return
-        val container = (application as FolioApp).container
         lifecycleScope.launch {
             container.books.import(uri)
                 .onSuccess { openedBook = it.book.id }
@@ -110,6 +115,8 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val EXTRA_OPEN_PLAYER = "app.folio.OPEN_PLAYER"
         const val EXTRA_OPEN_BOOK = "app.folio.OPEN_BOOK"
+        const val ACTION_CONTINUE_READING = "app.folio.CONTINUE_READING"
+        const val ACTION_OPEN_PLAYER = "app.folio.OPEN_PLAYER"
         private const val STATE_OPENED_BOOK = "openedBook"
     }
 }

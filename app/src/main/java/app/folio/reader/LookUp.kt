@@ -136,10 +136,15 @@ fun cleanDefinition(text: String): String =
 /** An Apple-style Look Up card: the word, its senses, and ways to look further. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LookUpSheet(selection: String, onDismiss: () -> Unit) {
+fun LookUpSheet(selection: String, onDismiss: () -> Unit, onFound: (word: String, sense: WordSense) -> Unit = { _, _ -> }) {
     val context = LocalContext.current
     var result by remember(selection) { mutableStateOf<Wiktionary.Result?>(null) }
-    LaunchedEffect(selection) { result = Wiktionary.define(selection) }
+    LaunchedEffect(selection) {
+        val r = Wiktionary.define(selection)
+        result = r
+        // Every word found goes on the Word List, for review later.
+        if (r is Wiktionary.Result.Found) r.senses.firstOrNull()?.let { onFound(r.word, it) }
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
@@ -186,7 +191,7 @@ fun LookUpSheet(selection: String, onDismiss: () -> Unit) {
             }
             if (result is Wiktionary.Result.Found) {
                 Text(
-                    "From Wiktionary, the free dictionary · CC BY-SA 4.0",
+                    "Saved to your Word List · From Wiktionary, the free dictionary · CC BY-SA 4.0",
                     style = Folio.type.footnote,
                     color = Folio.colors.secondaryLabel,
                     modifier = Modifier.padding(top = 10.dp, start = 4.dp),
